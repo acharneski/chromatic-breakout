@@ -10,7 +10,7 @@ export class AudioManager {
   constructor(playerElement) {
     defineTartletPlayer();
     this.player = playerElement;
-    this.sfx = new SfxEngine();
+    this.sfx = new SfxEngine(playerElement);
     this.unlocked = false;
     this.muted = false;
     this.musicEnabled = true;

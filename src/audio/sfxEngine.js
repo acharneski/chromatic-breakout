@@ -22,7 +22,8 @@ const OPTS = { documentId: 'chromatic-sfx', blobIndex: '0' };
 const SCALE_NOTES = [50, 53, 55, 57, 60, 62, 65, 67, 69, 72, 74, 77, 79, 81];
 
 export class SfxEngine {
-  constructor() {
+  constructor(player = null) {
+    this.player = player;
     this.engine = null;
     this.muted = false;
     this.volume = 0.85;
@@ -61,9 +62,13 @@ export class SfxEngine {
    */
   _triggerVoice(controls, dur = 0.16, delayOffset = 0) {
     if (this.muted || !this.engine || this.volume <= 0.01) return;
-    const now = this.engine.now() + 0.006 + delayOffset;
+    const now = this.engine.ctx.currentTime + 0.006 + delayOffset;
     const gain = Math.min(0.65, (controls.gain ?? 0.25) * this.volume);
-    this.engine.trigger({ ...controls, gain }, now, dur);
+    const normalized = { ...controls, gain };
+    if (typeof normalized.note === 'number') {
+      normalized.note = { kind: 'midi', value: normalized.note };
+    }
+    this.engine.play(normalized, now, dur);
   }
 
   /**
@@ -81,7 +86,7 @@ export class SfxEngine {
       this._cache.set(source, compiled);
     }
 
-    const now = this.engine.now() + 0.01;
+    const now = this.engine.ctx.currentTime + 0.01;
     const { program, cps } = compiled;
     const events = program.query({ begin: rat(0), end: rat(1) }, { provenance: false }).events;
     for (const ev of events) {
@@ -92,7 +97,7 @@ export class SfxEngine {
         ...ev.value,
         gain: Math.min(0.65, (ev.value.gain ?? 0.28) * this.volume * gainScale),
       };
-      this.engine.trigger(val, at, dur);
+      this.engine.play(val, at, dur);
     }
   }
 
@@ -302,10 +307,10 @@ export class SfxEngine {
   }
 
   /**
-   * Sustained gravity-well hum modulated continuously via Tartlet's noteOn/updateVoice/noteOff.
+   * Sustained gravity-well hum modulated continuously via `<tartlet-player>` noteOn/updateVoice/noteOff.
    */
   updateGravityHum(influence, speedNorm = 0) {
-    if (this.muted || !this.engine || this.volume <= 0.01 || influence < 0.05) {
+    if (this.muted || !this.player || this.volume <= 0.01 || influence < 0.05) {
       this.stopGravityHum();
       return;
     }
@@ -319,18 +324,20 @@ export class SfxEngine {
     };
 
     if (!this._gravityVoiceActive) {
-      if (typeof this.engine.noteOn === 'function') {
-        this.engine.noteOn(this._gravityVoiceId, controls);
+      if (typeof this.player.noteOn === 'function') {
         this._gravityVoiceActive = true;
+        this.player.noteOn(this._gravityVoiceId, controls).catch(() => {
+          this._gravityVoiceActive = false;
+        });
       }
-    } else if (typeof this.engine.updateVoice === 'function') {
-      this.engine.updateVoice(this._gravityVoiceId, controls, 0.06);
+    } else if (typeof this.player.updateVoice === 'function') {
+      this.player.updateVoice(this._gravityVoiceId, controls, 0.06);
     }
   }
 
   stopGravityHum() {
-    if (this._gravityVoiceActive && this.engine && typeof this.engine.noteOff === 'function') {
-      this.engine.noteOff(this._gravityVoiceId);
+    if (this._gravityVoiceActive && this.player && typeof this.player.noteOff === 'function') {
+      this.player.noteOff(this._gravityVoiceId);
     }
     this._gravityVoiceActive = false;
   }

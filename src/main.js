@@ -95,8 +95,8 @@ lockThemeToggle.addEventListener('change', (e) => {
 });
 
 // Overlay management
-function syncOverlay() {
-  const { phase, levelConfig, score, highScore } = game;
+function syncOverlay(state = game) {
+  const { phase, levelConfig, score, highScore } = state;
   if (phase === 'playing') {
     overlay.hidden = true;
     pauseBtn.textContent = 'Pause';
@@ -114,7 +114,7 @@ function syncOverlay() {
   } else if (phase === 'levelIntro') {
     overlayTitle.textContent = `Level ${levelConfig.id}: ${levelConfig.title}`;
     overlaySubtitle.textContent = levelConfig.subtitle;
-    overlayMeta.textContent = `${game.gravity.getLabel()}  •  ${game.boundaries.getLabel()}  •  ${game.formation.getLabel()}`;
+    overlayMeta.textContent = `${state.gravity.getLabel()}  •  ${state.boundaries.getLabel()}  •  ${state.formation.getLabel()}`;
     primaryBtn.hidden = true;
   } else if (phase === 'paused') {
     overlayTitle.textContent = 'Paused';
@@ -139,6 +139,7 @@ function syncOverlay() {
 
 // Primary action button (also serves as Web Audio user gesture)
 primaryBtn.addEventListener('click', async () => {
+  primaryBtn.blur();
   await audio.unlockAndStartMusic();
   if (game.phase === 'title' || game.phase === 'gameOver') {
     game.startNewGame(1);
@@ -198,7 +199,8 @@ window.addEventListener('keydown', async (e) => {
     game.keys.right = true;
     game.pointerX = null;
   } else if (e.key === ' ' || e.key === 'Enter') {
-    if (document.activeElement?.tagName === 'BUTTON') return;
+    const active = document.activeElement;
+    if (active?.tagName === 'BUTTON' && !active.hidden && active.offsetParent !== null) return;
     e.preventDefault();
     await audio.unlockAndStartMusic();
     if (game.phase === 'title' || game.phase === 'gameOver') {
@@ -256,5 +258,8 @@ const loop = new GameLoop({
   },
 });
 
-syncOverlay();
+syncOverlay(game);
 loop.start();
+
+// Expose state for automated Playwright testing and inspection
+window.__chromatic = { game, colorGraph, audio };
