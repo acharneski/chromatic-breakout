@@ -1,0 +1,50 @@
+setcpm(116 / 4);
+
+const filterHz = param('cutoff', 1200, 350, 4200);
+const spaceAmt = param('space', 0.28, 0.05, 0.72);
+const energyLvl = param('energy', 0.45, 0.15, 0.95);
+const tensionLvl = param('tension', 0.2, 0.1, 0.9);
+
+drums: s('bd(3,8), [~ sd]*2, hh*8')
+  .gain(0.62)
+  .room(0.12);
+
+bass: note('<d2 d2 f2 c2 bb1 bb1 a1 a1>')
+  .s('sawtooth')
+  .lpf(filterHz)
+  .lpq(3)
+  .attack(0.01)
+  .decay(0.22)
+  .sustain(0.4)
+  .release(0.18)
+  .gain(0.46);
+
+chords: note('<[d3,f3,a3,c4] [f3,a3,c4,e4] [g3,bb3,d4,f4] [a3,c4,e4,g4]>')
+  .s('triangle')
+  .lpf(1900)
+  .attack(0.08)
+  .release(0.55)
+  .room(spaceAmt)
+  .gain(0.26)
+  .slow(2);
+
+arp: n('<0 2 4 7 6 4 2 1>*2')
+  .scale('D:minor')
+  .s('sine')
+  .lpf(filterHz)
+  .delay(0.28)
+  .delaytime(0.25)
+  .delayfeedback(0.32)
+  .pan(sine.range(0.2, 0.8).slow(6))
+  .gain(energyLvl)
+  .every(4, (p) => p.rev());
+
+tension: n('<7 5 7 8>*2')
+  .scale('D:minor')
+  .s('triangle')
+  .lpf(filterHz)
+  .room(spaceAmt)
+  .attack(0.02)
+  .release(0.18)
+  .gain(tensionLvl)
+  .slow(2);

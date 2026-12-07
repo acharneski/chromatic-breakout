@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'"
+    />
+    <title>Chromatic Breakout</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-group">
+        <h1>Chromatic Breakout</h1>
+        <span id="hud-level" class="level-badge">1 · First Light</span>
+      </div>
+
+      <div class="stats-bar" aria-live="polite">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Best</span>
+          <strong id="hud-high">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Combo</span>
+          <strong id="hud-combo">—</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Lives</span>
+          <strong id="hud-lives" class="lives-dots">●●●</strong>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="btn-pause" type="button" class="btn-subtle">Pause</button>
+        <button id="btn-mute" type="button" class="btn-subtle" aria-pressed="false">
+          Sound: On
+        </button>
+        <button
+          id="btn-audio-drawer"
+          type="button"
+          class="btn-subtle"
+          aria-expanded="false"
+        >
+          Synth
+        </button>
+        <details class="theme-dropdown">
+          <summary class="btn-subtle">Spectrum</summary>
+          <div class="theme-panel">
+            <label class="lock-row">
+              <input id="toggle-lock-theme" type="checkbox" />
+              <span>Lock Theme (disable drift)</span>
+            </label>
+            <div id="theme-list" class="theme-list"></div>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main class="arena-shell">
+      <div class="rule-strip">
+        <span id="pill-gravity" class="rule-pill pill-gravity">ZERO-G</span>
+        <span id="pill-walls" class="rule-pill pill-portal">BOUNCE WALLS</span>
+        <span id="pill-advance" class="rule-pill pill-danger">STATIC GRID</span>
+        <span id="pill-spectrum" class="rule-pill pill-spectrum">Synthwave</span>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas
+          id="game-canvas"
+          width="800"
+          height="960"
+          aria-label="Chromatic Breakout Playfield"
+        ></canvas>
+
+        <section id="game-overlay" class="overlay" aria-live="assertive">
+          <div class="overlay-card">
+            <h2 id="overlay-title">Chromatic Breakout</h2>
+            <p id="overlay-subtitle"></p>
+            <p id="overlay-meta" class="overlay-meta"></p>
+            <button id="btn-primary" type="button" class="btn-primary">
+              Play Campaign
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <section id="audio-drawer" class="audio-drawer" hidden>
+        <div class="drawer-header">
+          <strong>Tartlet Adaptive Soundtrack</strong>
+          <span class="drawer-hint">Parameters morph live with combo, danger &amp; gravity</span>
+        </div>
+        <tartlet-player
+          id="soundtrack-player"
+          document-id="chromatic-breakout"
+          blob-index="soundtrack"
+        ></tartlet-player>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

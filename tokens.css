@@ -1,0 +1,400 @@
+/* Point-CAD theme — 19 colours, themes: synthwave, blueprint, forest, rosewood, amberCrt, solstice, terracotta, matcha, highContrast */
+:root {
+  --color-canvas: oklch(14% 0.05 292);
+  --color-brand: oklch(74% 0.14 328);
+  --color-surface-1: oklch(18.5% 0.046 292);
+  --color-surface-2: oklch(23% 0.046 292);
+  --color-text: oklch(93% 0.015 292);
+  --color-text-muted: oklch(74% 0.015 292);
+  --color-border: oklch(54% 0.015 292);
+  --color-link: oklch(74% 0.14 328);
+  --color-accent: oklch(74% 0.12 148);
+  --color-paddle: oklch(91% 0.05 328);
+  --color-ball: oklch(91% 0.04 148);
+  --color-brick-1: oklch(74% 0.10937 3);
+  --color-brick-2: oklch(74% 0.10991 63);
+  --color-brick-3: oklch(74% 0.10994 233);
+  --color-brick-4: oklch(74% 0.10989 293);
+  --color-gravity: oklch(74% 0.10976 103);
+  --color-portal: oklch(74% 0.10976 193);
+  --color-danger: oklch(74% 0.14 25);
+  --color-success: oklch(74% 0.13 148);
+}
+[data-theme="synthwave"] {
+  --color-canvas: oklch(14% 0.05 292);
+  --color-brand: oklch(74% 0.14 328);
+  --color-surface-1: oklch(18.5% 0.046 292);
+  --color-surface-2: oklch(23% 0.046 292);
+  --color-text: oklch(93% 0.015 292);
+  --color-text-muted: oklch(74% 0.015 292);
+  --color-border: oklch(54% 0.015 292);
+  --color-link: oklch(74% 0.14 328);
+  --color-accent: oklch(74% 0.12 148);
+  --color-paddle: oklch(91% 0.05 328);
+  --color-ball: oklch(91% 0.04 148);
+  --color-brick-1: oklch(74% 0.10937 3);
+  --color-brick-2: oklch(74% 0.10991 63);
+  --color-brick-3: oklch(74% 0.10994 233);
+  --color-brick-4: oklch(74% 0.10989 293);
+  --color-gravity: oklch(74% 0.10976 103);
+  --color-portal: oklch(74% 0.10976 193);
+  --color-danger: oklch(74% 0.14 25);
+  --color-success: oklch(74% 0.13 148);
+}
+.theme-synthwave {
+  --color-canvas: oklch(14% 0.05 292);
+  --color-brand: oklch(74% 0.14 328);
+  --color-surface-1: oklch(18.5% 0.046 292);
+  --color-surface-2: oklch(23% 0.046 292);
+  --color-text: oklch(93% 0.015 292);
+  --color-text-muted: oklch(74% 0.015 292);
+  --color-border: oklch(54% 0.015 292);
+  --color-link: oklch(74% 0.14 328);
+  --color-accent: oklch(74% 0.12 148);
+  --color-paddle: oklch(91% 0.05 328);
+  --color-ball: oklch(91% 0.04 148);
+  --color-brick-1: oklch(74% 0.10937 3);
+  --color-brick-2: oklch(74% 0.10991 63);
+  --color-brick-3: oklch(74% 0.10994 233);
+  --color-brick-4: oklch(74% 0.10989 293);
+  --color-gravity: oklch(74% 0.10976 103);
+  --color-portal: oklch(74% 0.10976 193);
+  --color-danger: oklch(74% 0.14 25);
+  --color-success: oklch(74% 0.13 148);
+}
+[data-theme="blueprint"] {
+  --color-canvas: oklch(16% 0.055 252);
+  --color-brand: oklch(76% 0.13 72);
+  --color-surface-1: oklch(19.5% 0.02145 252);
+  --color-surface-2: oklch(23% 0.00389 252);
+  --color-text: oklch(93% 0.00557 248);
+  --color-text-muted: oklch(74% 0.00557 248);
+  --color-border: oklch(54% 0.00557 248);
+  --color-link: oklch(76% 0.15063 72);
+  --color-accent: oklch(76% 0.12 252);
+  --color-paddle: oklch(85.436% 0.0821 72);
+  --color-ball: oklch(85.436% 0.06828 252);
+  --color-brick-1: oklch(76% 0.10984 107);
+  --color-brick-2: oklch(76% 0.10976 167);
+  --color-brick-3: oklch(76% 0.10989 337);
+  --color-brick-4: oklch(76% 0.10994 37);
+  --color-gravity: oklch(76% 0.10991 207);
+  --color-portal: oklch(76% 0.10991 297);
+  --color-danger: oklch(76% 0.14 25);
+  --color-success: oklch(76% 0.13 148);
+}
+.theme-blueprint {
+  --color-canvas: oklch(16% 0.055 252);
+  --color-brand: oklch(76% 0.13 72);
+  --color-surface-1: oklch(19.5% 0.02145 252);
+  --color-surface-2: oklch(23% 0.00389 252);
+  --color-text: oklch(93% 0.00557 248);
+  --color-text-muted: oklch(74% 0.00557 248);
+  --color-border: oklch(54% 0.00557 248);
+  --color-link: oklch(76% 0.15063 72);
+  --color-accent: oklch(76% 0.12 252);
+  --color-paddle: oklch(85.436% 0.0821 72);
+  --color-ball: oklch(85.436% 0.06828 252);
+  --color-brick-1: oklch(76% 0.10984 107);
+  --color-brick-2: oklch(76% 0.10976 167);
+  --color-brick-3: oklch(76% 0.10989 337);
+  --color-brick-4: oklch(76% 0.10994 37);
+  --color-gravity: oklch(76% 0.10991 207);
+  --color-portal: oklch(76% 0.10991 297);
+  --color-danger: oklch(76% 0.14 25);
+  --color-success: oklch(76% 0.13 148);
+}
+[data-theme="forest"] {
+  --color-canvas: oklch(15% 0.04 155);
+  --color-brand: oklch(76% 0.13 132);
+  --color-surface-1: oklch(6.128% 0.08808 155);
+  --color-surface-2: oklch(-2.742% 0.07275 155);
+  --color-text: oklch(93.009% 0.01541 150);
+  --color-text-muted: oklch(73.868% 0.01759 150);
+  --color-border: oklch(53.988% 0.01447 150);
+  --color-link: oklch(76% 0.19803 132);
+  --color-accent: oklch(76% 0.12 312);
+  --color-paddle: oklch(69.659% 0.0713 132);
+  --color-ball: oklch(69.659% 0.07866 312);
+  --color-brick-1: oklch(76% 0.10976 167);
+  --color-brick-2: oklch(76% 0.10994 227);
+  --color-brick-3: oklch(76% 0.10994 37);
+  --color-brick-4: oklch(76% 0.10953 97);
+  --color-gravity: oklch(76% 0.10937 267);
+  --color-portal: oklch(76% 0.10937 357);
+  --color-danger: oklch(76% 0.14 25);
+  --color-success: oklch(76% 0.13 148);
+}
+.theme-forest {
+  --color-canvas: oklch(15% 0.04 155);
+  --color-brand: oklch(76% 0.13 132);
+  --color-surface-1: oklch(6.128% 0.08808 155);
+  --color-surface-2: oklch(-2.742% 0.07275 155);
+  --color-text: oklch(93.009% 0.01541 150);
+  --color-text-muted: oklch(73.868% 0.01759 150);
+  --color-border: oklch(53.988% 0.01447 150);
+  --color-link: oklch(76% 0.19803 132);
+  --color-accent: oklch(76% 0.12 312);
+  --color-paddle: oklch(69.659% 0.0713 132);
+  --color-ball: oklch(69.659% 0.07866 312);
+  --color-brick-1: oklch(76% 0.10976 167);
+  --color-brick-2: oklch(76% 0.10994 227);
+  --color-brick-3: oklch(76% 0.10994 37);
+  --color-brick-4: oklch(76% 0.10953 97);
+  --color-gravity: oklch(76% 0.10937 267);
+  --color-portal: oklch(76% 0.10937 357);
+  --color-danger: oklch(76% 0.14 25);
+  --color-success: oklch(76% 0.13 148);
+}
+[data-theme="rosewood"] {
+  --color-canvas: oklch(14% 0.048 350);
+  --color-brand: oklch(75% 0.14 22);
+  --color-surface-1: oklch(18.493% 0.04946 350);
+  --color-surface-2: oklch(22.986% 0.04776 350);
+  --color-text: oklch(93% 0.03208 10);
+  --color-text-muted: oklch(74% 0.03208 10);
+  --color-border: oklch(54% 0.03208 10);
+  --color-link: oklch(75% 0.05106 22);
+  --color-accent: oklch(75% 0.12 202);
+  --color-paddle: oklch(91.008% 0.01424 22);
+  --color-ball: oklch(91.008% 0.01089 202);
+  --color-brick-1: oklch(75% 0.10993 57);
+  --color-brick-2: oklch(75% 0.10991 117);
+  --color-brick-3: oklch(75% 0.10984 287);
+  --color-brick-4: oklch(75% 0.10976 347);
+  --color-gravity: oklch(75% 0.10989 157);
+  --color-portal: oklch(75% 0.10989 247);
+  --color-danger: oklch(75% 0.14 25);
+  --color-success: oklch(75% 0.13 148);
+}
+.theme-rosewood {
+  --color-canvas: oklch(14% 0.048 350);
+  --color-brand: oklch(75% 0.14 22);
+  --color-surface-1: oklch(18.493% 0.04946 350);
+  --color-surface-2: oklch(22.986% 0.04776 350);
+  --color-text: oklch(93% 0.03208 10);
+  --color-text-muted: oklch(74% 0.03208 10);
+  --color-border: oklch(54% 0.03208 10);
+  --color-link: oklch(75% 0.05106 22);
+  --color-accent: oklch(75% 0.12 202);
+  --color-paddle: oklch(91.008% 0.01424 22);
+  --color-ball: oklch(91.008% 0.01089 202);
+  --color-brick-1: oklch(75% 0.10993 57);
+  --color-brick-2: oklch(75% 0.10991 117);
+  --color-brick-3: oklch(75% 0.10984 287);
+  --color-brick-4: oklch(75% 0.10976 347);
+  --color-gravity: oklch(75% 0.10989 157);
+  --color-portal: oklch(75% 0.10989 247);
+  --color-danger: oklch(75% 0.14 25);
+  --color-success: oklch(75% 0.13 148);
+}
+[data-theme="amberCrt"] {
+  --color-canvas: oklch(14% 0.028 68);
+  --color-brand: oklch(76% 0.13 74);
+  --color-surface-1: oklch(8.903% 0.11035 68);
+  --color-surface-2: oklch(3.809% 0.08437 68);
+  --color-text: oklch(92.822% 0.05197 74);
+  --color-text-muted: oklch(74% 0.05197 74);
+  --color-border: oklch(54% 0.05197 74);
+  --color-link: oklch(76% 0.14689 74);
+  --color-accent: oklch(76% 0.12 254);
+  --color-paddle: oklch(84.348% 0.08362 74);
+  --color-ball: oklch(84.348% 0.07049 254);
+  --color-brick-1: oklch(76% 0.10986 109);
+  --color-brick-2: oklch(76% 0.1097 169);
+  --color-brick-3: oklch(76% 0.10988 339);
+  --color-brick-4: oklch(76% 0.10994 39);
+  --color-gravity: oklch(76% 0.10992 209);
+  --color-portal: oklch(76% 0.10992 299);
+  --color-danger: oklch(76% 0.14 25);
+  --color-success: oklch(76% 0.13 148);
+}
+.theme-amberCrt {
+  --color-canvas: oklch(14% 0.028 68);
+  --color-brand: oklch(76% 0.13 74);
+  --color-surface-1: oklch(8.903% 0.11035 68);
+  --color-surface-2: oklch(3.809% 0.08437 68);
+  --color-text: oklch(92.822% 0.05197 74);
+  --color-text-muted: oklch(74% 0.05197 74);
+  --color-border: oklch(54% 0.05197 74);
+  --color-link: oklch(76% 0.14689 74);
+  --color-accent: oklch(76% 0.12 254);
+  --color-paddle: oklch(84.348% 0.08362 74);
+  --color-ball: oklch(84.348% 0.07049 254);
+  --color-brick-1: oklch(76% 0.10986 109);
+  --color-brick-2: oklch(76% 0.1097 169);
+  --color-brick-3: oklch(76% 0.10988 339);
+  --color-brick-4: oklch(76% 0.10994 39);
+  --color-gravity: oklch(76% 0.10992 209);
+  --color-portal: oklch(76% 0.10992 299);
+  --color-danger: oklch(76% 0.14 25);
+  --color-success: oklch(76% 0.13 148);
+}
+[data-theme="solstice"] {
+  --color-canvas: oklch(15% 0.05 274);
+  --color-brand: oklch(75% 0.14 42);
+  --color-surface-1: oklch(19% 0.04878 274);
+  --color-surface-2: oklch(23% 0.04773 274);
+  --color-text: oklch(93% 0.02395 274);
+  --color-text-muted: oklch(74% 0.02395 274);
+  --color-border: oklch(54% 0.02395 274);
+  --color-link: oklch(75% 0.12727 42);
+  --color-accent: oklch(75% 0.12 222);
+  --color-paddle: oklch(90.866% 0.04397 42);
+  --color-ball: oklch(90.866% 0.03508 222);
+  --color-brick-1: oklch(75% 0.10976 77);
+  --color-brick-2: oklch(75% 0.10994 137);
+  --color-brick-3: oklch(75% 0.10994 307);
+  --color-brick-4: oklch(75% 0.10953 7);
+  --color-gravity: oklch(75% 0.10937 177);
+  --color-portal: oklch(75% 0.10937 267);
+  --color-danger: oklch(75% 0.14 25);
+  --color-success: oklch(75% 0.13 148);
+}
+.theme-solstice {
+  --color-canvas: oklch(15% 0.05 274);
+  --color-brand: oklch(75% 0.14 42);
+  --color-surface-1: oklch(19% 0.04878 274);
+  --color-surface-2: oklch(23% 0.04773 274);
+  --color-text: oklch(93% 0.02395 274);
+  --color-text-muted: oklch(74% 0.02395 274);
+  --color-border: oklch(54% 0.02395 274);
+  --color-link: oklch(75% 0.12727 42);
+  --color-accent: oklch(75% 0.12 222);
+  --color-paddle: oklch(90.866% 0.04397 42);
+  --color-ball: oklch(90.866% 0.03508 222);
+  --color-brick-1: oklch(75% 0.10976 77);
+  --color-brick-2: oklch(75% 0.10994 137);
+  --color-brick-3: oklch(75% 0.10994 307);
+  --color-brick-4: oklch(75% 0.10953 7);
+  --color-gravity: oklch(75% 0.10937 177);
+  --color-portal: oklch(75% 0.10937 267);
+  --color-danger: oklch(75% 0.14 25);
+  --color-success: oklch(75% 0.13 148);
+}
+[data-theme="terracotta"] {
+  --color-canvas: oklch(95% 0.025 68);
+  --color-brand: oklch(44% 0.13 262);
+  --color-surface-1: oklch(91% 0.021 68);
+  --color-surface-2: oklch(87% 0.021 68);
+  --color-text: oklch(22% 0.015 52);
+  --color-text-muted: oklch(44% 0.015 52);
+  --color-border: oklch(56% 0.015 52);
+  --color-link: oklch(44% 0.13 262);
+  --color-accent: oklch(44.046% 0.11843 82);
+  --color-paddle: oklch(24% 0.05 262);
+  --color-ball: oklch(24% 0.04 82);
+  --color-brick-1: oklch(44% 0.10991 297);
+  --color-brick-2: oklch(44% 0.10937 357);
+  --color-brick-3: oklch(44.148% 0.10323 167);
+  --color-brick-4: oklch(44.146% 0.10729 227);
+  --color-gravity: oklch(44% 0.10994 37);
+  --color-portal: oklch(44% 0.10994 127);
+  --color-danger: oklch(44% 0.14 25);
+  --color-success: oklch(44.025% 0.12976 148);
+}
+.theme-terracotta {
+  --color-canvas: oklch(95% 0.025 68);
+  --color-brand: oklch(44% 0.13 262);
+  --color-surface-1: oklch(91% 0.021 68);
+  --color-surface-2: oklch(87% 0.021 68);
+  --color-text: oklch(22% 0.015 52);
+  --color-text-muted: oklch(44% 0.015 52);
+  --color-border: oklch(56% 0.015 52);
+  --color-link: oklch(44% 0.13 262);
+  --color-accent: oklch(44.046% 0.11843 82);
+  --color-paddle: oklch(24% 0.05 262);
+  --color-ball: oklch(24% 0.04 82);
+  --color-brick-1: oklch(44% 0.10991 297);
+  --color-brick-2: oklch(44% 0.10937 357);
+  --color-brick-3: oklch(44.148% 0.10323 167);
+  --color-brick-4: oklch(44.146% 0.10729 227);
+  --color-gravity: oklch(44% 0.10994 37);
+  --color-portal: oklch(44% 0.10994 127);
+  --color-danger: oklch(44% 0.14 25);
+  --color-success: oklch(44.025% 0.12976 148);
+}
+[data-theme="matcha"] {
+  --color-canvas: oklch(95% 0.024 128);
+  --color-brand: oklch(44% 0.13 332);
+  --color-surface-1: oklch(91% 0.02 128);
+  --color-surface-2: oklch(87% 0.02 128);
+  --color-text: oklch(22% 0.015 132);
+  --color-text-muted: oklch(44% 0.015 132);
+  --color-border: oklch(56% 0.015 132);
+  --color-link: oklch(44% 0.13 332);
+  --color-accent: oklch(44.048% 0.12 152);
+  --color-paddle: oklch(24% 0.05 332);
+  --color-ball: oklch(24% 0.04 152);
+  --color-brick-1: oklch(44% 0.10953 7);
+  --color-brick-2: oklch(44.061% 0.10883 67);
+  --color-brick-3: oklch(44.112% 0.10861 237);
+  --color-brick-4: oklch(44% 0.10991 297);
+  --color-gravity: oklch(44.071% 0.10776 107);
+  --color-portal: oklch(44.151% 0.09869 197);
+  --color-danger: oklch(44% 0.14 25);
+  --color-success: oklch(44.025% 0.12976 148);
+}
+.theme-matcha {
+  --color-canvas: oklch(95% 0.024 128);
+  --color-brand: oklch(44% 0.13 332);
+  --color-surface-1: oklch(91% 0.02 128);
+  --color-surface-2: oklch(87% 0.02 128);
+  --color-text: oklch(22% 0.015 132);
+  --color-text-muted: oklch(44% 0.015 132);
+  --color-border: oklch(56% 0.015 132);
+  --color-link: oklch(44% 0.13 332);
+  --color-accent: oklch(44.048% 0.12 152);
+  --color-paddle: oklch(24% 0.05 332);
+  --color-ball: oklch(24% 0.04 152);
+  --color-brick-1: oklch(44% 0.10953 7);
+  --color-brick-2: oklch(44.061% 0.10883 67);
+  --color-brick-3: oklch(44.112% 0.10861 237);
+  --color-brick-4: oklch(44% 0.10991 297);
+  --color-gravity: oklch(44.071% 0.10776 107);
+  --color-portal: oklch(44.151% 0.09869 197);
+  --color-danger: oklch(44% 0.14 25);
+  --color-success: oklch(44.025% 0.12976 148);
+}
+[data-theme="highContrast"] {
+  --color-canvas: oklch(8% 0.005 260);
+  --color-brand: oklch(78% 0.13 98);
+  --color-surface-1: oklch(2.931% 0.06601 260);
+  --color-surface-2: oklch(-2.137% 0.0469 260);
+  --color-text: oklch(84.387% 0.05149 260);
+  --color-text-muted: oklch(64.068% 0.064 260);
+  --color-border: oklch(58.289% 0.06395 260);
+  --color-link: oklch(78% 0.13183 98);
+  --color-accent: oklch(76.86% 0.12 278);
+  --color-paddle: oklch(73.766% 0.07317 98);
+  --color-ball: oklch(73.766% 0.06718 278);
+  --color-brick-1: oklch(78% 0.10994 133);
+  --color-brick-2: oklch(78% 0.10976 193);
+  --color-brick-3: oklch(78% 0.10937 3);
+  --color-brick-4: oklch(78% 0.10991 63);
+  --color-gravity: oklch(78% 0.10994 233);
+  --color-portal: oklch(78% 0.10994 323);
+  --color-danger: oklch(77.169% 0.13497 25);
+  --color-success: oklch(78% 0.13 148);
+}
+.theme-highContrast {
+  --color-canvas: oklch(8% 0.005 260);
+  --color-brand: oklch(78% 0.13 98);
+  --color-surface-1: oklch(2.931% 0.06601 260);
+  --color-surface-2: oklch(-2.137% 0.0469 260);
+  --color-text: oklch(84.387% 0.05149 260);
+  --color-text-muted: oklch(64.068% 0.064 260);
+  --color-border: oklch(58.289% 0.06395 260);
+  --color-link: oklch(78% 0.13183 98);
+  --color-accent: oklch(76.86% 0.12 278);
+  --color-paddle: oklch(73.766% 0.07317 98);
+  --color-ball: oklch(73.766% 0.06718 278);
+  --color-brick-1: oklch(78% 0.10994 133);
+  --color-brick-2: oklch(78% 0.10976 193);
+  --color-brick-3: oklch(78% 0.10937 3);
+  --color-brick-4: oklch(78% 0.10991 63);
+  --color-gravity: oklch(78% 0.10994 233);
+  --color-portal: oklch(78% 0.10994 323);
+  --color-danger: oklch(77.169% 0.13497 25);
+  --color-success: oklch(78% 0.13 148);
+}
