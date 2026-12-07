@@ -57,6 +57,33 @@ export function lerpOklab(c1, c2, t) {
 }
 
 /**
+ * Polar OKLCH shortest-arc interpolation between two OKLab colors.
+ * Preserves chroma around the color wheel instead of cutting through achromatic gray
+ * when hues differ significantly. Falls back to Cartesian OKLab for near-achromatic colors.
+ */
+export function lerpOklch(c1, c2, t) {
+  const k = t <= 0 ? 0 : t >= 1 ? 1 : t;
+  const C1 = Math.hypot(c1.a, c1.b);
+  const C2 = Math.hypot(c2.a, c2.b);
+  if (C1 < 0.01 || C2 < 0.01) {
+    return lerpOklab(c1, c2, k);
+  }
+  const h1 = Math.atan2(c1.b, c1.a);
+  const h2 = Math.atan2(c2.b, c2.a);
+  let dh = h2 - h1;
+  if (dh > Math.PI) dh -= 2 * Math.PI;
+  else if (dh < -Math.PI) dh += 2 * Math.PI;
+  const L = c1.L + (c2.L - c1.L) * k;
+  const C = C1 + (C2 - C1) * k;
+  const h = h1 + dh * k;
+  return {
+    L,
+    a: C * Math.cos(h),
+    b: C * Math.sin(h),
+  };
+}
+
+/**
  * Blend an array of { color, weight } entries in Cartesian OKLab space.
  */
 export function blendOklab(entries) {

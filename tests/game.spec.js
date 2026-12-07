@@ -1,27 +1,33 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Helper to collect runtime errors (ignoring the known upstream Tartlet worker
- * fallback warning when running without Vite's /assets/eval-worker-*.js).
+ * Helper to collect runtime errors, Tartlet worker fallback warnings, and failed
+ * HTTP requests (4xx/5xx, e.g. root-relative /assets/* or /favicon.ico).
  */
 function attachErrorTrackers(page) {
   const pageErrors = [];
   const consoleErrors = [];
+  const failedResponses = [];
   page.on('pageerror', (err) => pageErrors.push(err.message));
   page.on('console', (msg) => {
+    const text = msg.text();
     if (msg.type() === 'error') {
-      const text = msg.text();
-      // Ignore 404 for upstream Tartlet optional worker bundle
-      if (text.includes('eval-worker-')) return;
+      consoleErrors.push(text);
+    } else if (msg.type() === 'warning' && text.includes('Tartlet worker unavailable')) {
       consoleErrors.push(text);
     }
   });
-  return { pageErrors, consoleErrors };
+  page.on('response', (res) => {
+    if (res.status() >= 400) {
+      failedResponses.push(`${res.status()} ${res.url()}`);
+    }
+  });
+  return { pageErrors, consoleErrors, failedResponses };
 }
 
 test.describe('Chromatic Breakout E2E Suite', () => {
   test('boots cleanly with zero uncaught errors and renders canvas + HUD', async ({ page }) => {
-    const { pageErrors, consoleErrors } = attachErrorTrackers(page);
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
     await page.goto('/');
 
     await expect(page.locator('#overlay-title')).toHaveText('Chromatic Breakout');
@@ -45,6 +51,7 @@ test.describe('Chromatic Breakout E2E Suite', () => {
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
   });
 
   test('Spectrum theme picker lists all 9 ThemeCAD themes and supports Lock Theme', async ({ page }) => {
@@ -72,7 +79,7 @@ test.describe('Chromatic Breakout E2E Suite', () => {
   });
 
   test('Tartlet soundtrack loads cleanly and Synth drawer / Mute toggle work', async ({ page }) => {
-    const { pageErrors, consoleErrors } = attachErrorTrackers(page);
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
     await page.goto('/');
 
     // Click Play Campaign (user gesture unlocks Web Audio)
@@ -103,6 +110,7 @@ test.describe('Chromatic Breakout E2E Suite', () => {
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
   });
 
   test('core gameplay: launch ball, move paddle, pause/resume, and break bricks', async ({ page }) => {
@@ -266,6 +274,127 @@ test.describe('Chromatic Breakout E2E Suite', () => {
     expect(result.scoreAfterClear).toBeGreaterThanOrEqual(500);
     await expect(page.locator('#overlay-title')).toHaveText('Level 1 Clear!');
 
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('theme transitions maintain WCAG contrast, high chroma, and smooth continuity with no abrupt jumps', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    const report = await page.evaluate(() => {
+      function oklabToLin(c) {
+        const l_ = c.L + 0.3963377774 * c.a + 0.2158037573 * c.b;
+        const m_ = c.L - 0.1055613458 * c.a - 0.0638541728 * c.b;
+        const s_ = c.L - 0.0894841775 * c.a - 1.2914855480 * c.b;
+        const l = l_ * l_ * l_;
+        const m = m_ * m_ * m_;
+        const s = s_ * s_ * s_;
+        return [
+          +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+          -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+          -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+        ];
+      }
+      function lum(c) {
+        const [r, g, b] = oklabToLin(c);
+        const cl = (v) => Math.max(0, Math.min(1, v));
+        return 0.2126 * cl(r) + 0.7152 * cl(g) + 0.0722 * cl(b);
+      }
+      function contrast(a, b) {
+        const la = lum(a);
+        const lb = lum(b);
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+      }
+      function oklabDist(a, b) {
+        return Math.hypot(a.L - b.L, a.a - b.a, a.b - b.b);
+      }
+
+      const cg = window.__chromatic.colorGraph;
+      const g = window.__chromatic.game;
+      const levelsToCheck = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      let minTextCanvas = Infinity;
+      let minTextSurface1 = Infinity;
+      let minPaddleCanvas = Infinity;
+      let minBrickCanvas = Infinity;
+      let minCanvasChroma = Infinity;
+      let maxCanvasStep = 0;
+      let maxTextStep = 0;
+
+      for (const lvl of levelsToCheck) {
+        g.loadLevel(lvl, 'playing');
+        cg.setLocked(false);
+        for (const danger of [0, 0.8]) {
+          let prevCanvas = null;
+          let prevText = null;
+          for (let step = 0; step <= 40; step++) {
+            cg.edgeProgress = step / 40;
+            cg.update(0.0001, { combo: danger > 0 ? 10 : 0, danger });
+            const c = cg.current;
+            const crText = contrast(c.text, c.canvas);
+            const crSurf = contrast(c.text, c.surface1);
+            const crPaddle = contrast(c.paddle, c.canvas);
+            const crBrick = Math.min(
+              contrast(c.brick1, c.canvas),
+              contrast(c.brick2, c.canvas),
+              contrast(c.brick3, c.canvas),
+              contrast(c.brick4, c.canvas)
+            );
+            const canvasChroma = Math.hypot(c.canvas.a, c.canvas.b);
+            if (crText < minTextCanvas) minTextCanvas = crText;
+            if (crSurf < minTextSurface1) minTextSurface1 = crSurf;
+            if (crPaddle < minPaddleCanvas) minPaddleCanvas = crPaddle;
+            if (crBrick < minBrickCanvas) minBrickCanvas = crBrick;
+            if (canvasChroma < minCanvasChroma) minCanvasChroma = canvasChroma;
+            if (prevCanvas) {
+              maxCanvasStep = Math.max(maxCanvasStep, oklabDist(prevCanvas, c.canvas));
+              maxTextStep = Math.max(maxTextStep, oklabDist(prevText, c.text));
+            }
+            prevCanvas = { ...c.canvas };
+            prevText = { ...c.text };
+          }
+        }
+      }
+
+      // Verify Prism shift glides smoothly from current palette (zero single-frame jump)
+      g.loadLevel(1, 'playing');
+      cg.dangerWeight = 0;
+      cg.comboEnergy = 0;
+      cg.edgeProgress = 0.35;
+      cg.update(0.0001, { combo: 0, danger: 0 });
+      const beforePrism = { ...cg.current.canvas };
+      cg.triggerPrismShift();
+      cg.update(0.0001, { combo: 0, danger: 0 });
+      const prismJump = oklabDist(beforePrism, cg.current.canvas);
+
+      // Verify forbidden cross-polarity biome is rejected and replaced with a smooth neighbor
+      cg.setBiome(['blueprint', 'matcha']);
+      const forbiddenAllowed = cg.isTransitionAllowed('blueprint', 'matcha');
+      const resolvedTarget = cg.targetVertex;
+
+      return {
+        minTextCanvas,
+        minTextSurface1,
+        minPaddleCanvas,
+        minBrickCanvas,
+        minCanvasChroma,
+        maxCanvasStep,
+        maxTextStep,
+        prismJump,
+        forbiddenAllowed,
+        resolvedTarget,
+      };
+    });
+
+    expect(report.minTextCanvas).toBeGreaterThanOrEqual(7.0);
+    expect(report.minTextSurface1).toBeGreaterThanOrEqual(5.5);
+    expect(report.minPaddleCanvas).toBeGreaterThanOrEqual(7.0);
+    expect(report.minBrickCanvas).toBeGreaterThanOrEqual(4.5);
+    expect(report.minCanvasChroma).toBeGreaterThanOrEqual(0.065);
+    expect(report.maxCanvasStep).toBeLessThan(0.04);
+    expect(report.maxTextStep).toBeLessThan(0.04);
+    expect(report.prismJump).toBeLessThan(0.01);
+    expect(report.forbiddenAllowed).toBe(false);
+    expect(report.resolvedTarget).not.toBe('matcha');
     expect(pageErrors).toEqual([]);
   });
 });

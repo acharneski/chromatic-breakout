@@ -16,276 +16,443 @@ export default {
 units none deg
 gamut srgb
 
-var stepL    = 0.045
-var textL    = 0.93
-var mutedL   = 0.74
-var borderL  = 0.54
-var focalL   = 0.91
-var accentC  = 0.12  shared
-var brickC   = 0.11  shared
+var canvasL  = 0.27  locked
+var canvasC  = 0.13  locked
+var canvasH  = 305   locked
+var brandL   = 0.80  locked
+var brandC   = 0.17  locked
+var brandH   = 340   locked
+var stepL    = 0.06  locked
+var textL    = 0.94  locked
+var mutedL   = 0.80  locked
+var borderL  = 0.68  locked
+var focalL   = 0.93  locked
+var accentC  = 0.16  locked
+var brickC   = 0.15  locked
 
-# inputs
-point canvas      at oklch(14% 0.05 292)   anchor
-point brand       at oklch(74% 0.14 328)   anchor
-point warmth      at oklch(35% 0.05 292)   orientation
-point readingGray at oklch(84% 0.015 292)  orientation
-point dangerRef   at oklch(74% 0.14 25)    orientation
-point successRef  at oklch(74% 0.13 148)   orientation
+# orientation references (not exported)
+point readingGray at oklch(86% 0.04 315)   orientation
+point dangerRef   at oklch(78% 0.16 25)    orientation
+point successRef  at oklch(80% 0.15 148)   orientation
 
-# derived UI tokens
-point surface1  at oklch(18.5% 0.046 292) derived
-point surface2  at oklch(23% 0.046 292)   derived
-point text      at oklch(93% 0.015 292)   derived
-point textMuted at oklch(74% 0.015 292)   derived
-point border    at oklch(54% 0.015 292)   derived
-point link      at oklch(74% 0.14 328)    derived
+# primary tokens (derived so perceptual contrast + gamut hold along transitions)
+point canvas      at oklch(27% 0.13 305)   derived
+point brand       at oklch(80% 0.17 340)   derived
+
+# derived UI tokens (chromatic analogous surface ramp + tinted ink + colorful borders)
+point surface1  at oklch(33% 0.13 315)   derived
+point surface2  at oklch(39% 0.13 325)   derived
+point text      at oklch(94% 0.04 315)   derived
+point textMuted at oklch(80% 0.04 315)   derived
+point border    at oklch(68% 0.11 340)   derived
+point link      at oklch(80% 0.17 340)   derived
 
 # derived game spectrum tokens
-point accent    at oklch(74% 0.12 148)    derived
-point paddle    at oklch(91% 0.05 328)    derived
-point ball      at oklch(91% 0.04 148)    derived
-point brick1    at oklch(74% 0.11 3)      derived
-point brick2    at oklch(74% 0.11 63)     derived
-point brick3    at oklch(74% 0.11 233)    derived
-point brick4    at oklch(74% 0.11 293)    derived
-point gravity   at oklch(74% 0.11 103)    derived
-point portal    at oklch(74% 0.11 193)    derived
-point danger    at oklch(74% 0.14 25)     derived
-point success   at oklch(74% 0.13 148)    derived
+point accent    at oklch(80% 0.16 155)   derived
+point paddle    at oklch(93% 0.10 340)   derived
+point ball      at oklch(93% 0.09 155)   derived
+point brick1    at oklch(80% 0.15 15)    derived
+point brick2    at oklch(80% 0.15 75)    derived
+point brick3    at oklch(80% 0.15 245)   derived
+point brick4    at oklch(80% 0.15 305)   derived
+point gravity   at oklch(80% 0.15 115)   derived
+point portal    at oklch(80% 0.15 205)   derived
+point danger    at oklch(80% 0.16 25)    derived
+point success   at oklch(80% 0.15 148)   derived
 
-# surfaces
-dL canvas surface1 = stepL
-dL surface1 surface2 = stepL
-lock H warmth surface1 surface2 weight 0.3
-lock C surface1 surface2
-dC canvas surface2 = -0.004
+# anchor targets (soft in L so contrast wins over mid-gray saddles; strong in C/H to stay vivid)
+L canvas = canvasL weight 0.6
+C canvas = canvasC weight 6
+H canvas = canvasH weight 5
+L brand  = brandL  weight 0.6
+C brand  = brandC  weight 4
+H brand  = brandH  weight 5
 
-# reading family
-lock H readingGray text textMuted border
-lock C readingGray text textMuted border
-L text = textL weight 0.4
-L textMuted = mutedL weight 0.4
-L border = borderL weight 0.4
-contrast text canvas      >= 7
-contrast textMuted canvas >= 4.5
-contrast border canvas    >= 3
+# strict sRGB gamut enforcement on all exported tokens
+gamut canvas    <= 0 weight 30
+gamut brand     <= 0 weight 30
+gamut surface1  <= 0 weight 30
+gamut surface2  <= 0 weight 30
+gamut text      <= 0 weight 30
+gamut textMuted <= 0 weight 30
+gamut border    <= 0 weight 30
+gamut link      <= 0 weight 30
+gamut accent    <= 0 weight 30
+gamut paddle    <= 0 weight 30
+gamut ball      <= 0 weight 30
+gamut brick1    <= 0 weight 30
+gamut brick2    <= 0 weight 30
+gamut brick3    <= 0 weight 30
+gamut brick4    <= 0 weight 30
+gamut gravity   <= 0 weight 30
+gamut portal    <= 0 weight 30
+gamut danger    <= 0 weight 30
+gamut success   <= 0 weight 30
+
+# chromatic surface ramp (analogous hue rotation + minimum separation so surfaces never collapse)
+dL canvas surface1   = stepL weight 2.5
+dL surface1 surface2 = stepL weight 2.5
+distance canvas surface1   >= 0.05 weight 5
+distance surface1 surface2 >= 0.05 weight 5
+dH canvas surface1   = 10 weight 0.6
+dH surface1 surface2 = 10 weight 0.6
+lock C canvas surface1 surface2 weight 1.2
+
+# reading family (tinted chromatic ink with strong contrast against canvas AND elevated surfaces)
+lock H readingGray text textMuted
+lock C readingGray text textMuted weight 1.5
+L text = textL weight 0.3
+L textMuted = mutedL weight 0.3
+contrast text canvas        >= 7   weight 5
+contrast text surface1      >= 5.5 weight 4
+contrast text surface2      >= 4.5 weight 4
+contrast textMuted canvas   >= 4.5 weight 4
+contrast textMuted surface1 >= 4   weight 3
+contrast textMuted surface2 >= 3.5 weight 3
+
+# colorful borders aligned to brand hue
+lock H brand border weight 1.5
+C border = 0.11 weight 1.5
+L border = borderL weight 0.3
+contrast border canvas >= 3 weight 3
 
 # brand, link, accent
+contrast brand canvas >= 4.5 weight 4
 lock H brand link
-lock L brand link
-lock C brand link
-contrast link canvas >= 4.5
+lock L brand link weight 0.5
+lock C brand link weight 0.5
+contrast link canvas   >= 4.5 weight 4
+contrast link surface1 >= 4   weight 3
 
-dH brand accent = 180
-lock L brand accent
-C accent = accentC
-contrast accent canvas >= 4.5
+dH brand accent = 175
+lock L brand accent weight 0.5
+C accent = accentC weight 2
+contrast accent canvas >= 4.5 weight 4
 
-# focal entities (paddle & ball)
+# focal entities (vivid glowing paddle & ball)
 lock H brand paddle
-L paddle = focalL weight 0.4
-C paddle = 0.05
-contrast paddle canvas >= 7
+L paddle = focalL weight 0.3
+C paddle = 0.10 weight 1.5
+contrast paddle canvas >= 7 weight 5
 
 lock H accent ball
-L ball = focalL weight 0.4
-C ball = 0.04
-contrast ball canvas >= 7
+L ball = focalL weight 0.3
+C ball = 0.09 weight 1.5
+contrast ball canvas >= 7 weight 5
 
-# brick chord (harmonic spectrum distributed around brand)
+# brick chord (vivid harmonic spectrum distributed around brand)
 dH brand brick1 = 35
 dH brand brick2 = 95
 dH brand brick3 = -95
 dH brand brick4 = -35
-lock L brand brick1
-lock L brand brick2
-lock L brand brick3
-lock L brand brick4
-C brick1 = brickC
-C brick2 = brickC
-C brick3 = brickC
-C brick4 = brickC
-contrast brick1 canvas >= 4.5
-contrast brick2 canvas >= 4.5
-contrast brick3 canvas >= 4.5
-contrast brick4 canvas >= 4.5
+lock L brand brick1 weight 0.5
+lock L brand brick2 weight 0.5
+lock L brand brick3 weight 0.5
+lock L brand brick4 weight 0.5
+C brick1 = brickC weight 2
+C brick2 = brickC weight 2
+C brick3 = brickC weight 2
+C brick4 = brickC weight 2
+contrast brick1 canvas >= 4.5 weight 4
+contrast brick2 canvas >= 4.5 weight 4
+contrast brick3 canvas >= 4.5 weight 4
+contrast brick4 canvas >= 4.5 weight 4
 
 # special rule indicators
 dH brand gravity = 135
 dH brand portal  = -135
-lock L brand gravity
-lock L brand portal
-C gravity = brickC
-C portal  = brickC
-contrast gravity canvas >= 4.5
-contrast portal  canvas >= 4.5
+lock L brand gravity weight 0.5
+lock L brand portal  weight 0.5
+C gravity = brickC weight 2
+C portal  = brickC weight 2
+contrast gravity canvas >= 4.5 weight 4
+contrast portal  canvas >= 4.5 weight 4
 
 # semantic status
 lock H dangerRef danger
-lock L brand danger
-C danger = 0.14
-contrast danger canvas >= 4.5
+lock L brand danger weight 0.5
+C danger = 0.16 weight 2
+contrast danger canvas >= 4.5 weight 4
 
 lock H successRef success
-lock L brand success
-C success = 0.13
-contrast success canvas >= 4.5
+lock L brand success weight 0.5
+C success = 0.15 weight 2
+contrast success canvas >= 4.5 weight 4
+
+# ---- 9 bold, colorful, unconventional themes ----------------------------
 
 theme synthwave {
-  canvas      at oklch(14% 0.05 292)
-  brand       at oklch(74% 0.14 328)
-  warmth      at oklch(35% 0.05 292)
-  readingGray at oklch(84% 0.015 292)
+  # Ultraviolet Arcade: lush violet canvas, hot magenta-coral brand, electric cyan-mint accent
+  var canvasL = 0.27
+  var canvasC = 0.13
+  var canvasH = 305
+  var brandL  = 0.80
+  var brandC  = 0.17
+  var brandH  = 340
+  canvas      at oklch(27% 0.13 305)
+  brand       at oklch(80% 0.17 340)
+  readingGray at oklch(86% 0.04 315)
+  surface1    at oklch(33% 0.13 315)
+  surface2    at oklch(39% 0.13 325)
+  text        at oklch(94% 0.04 315)
+  textMuted   at oklch(80% 0.04 315)
+  border      at oklch(68% 0.11 340)
+  link        at oklch(80% 0.17 340)
+  accent      at oklch(80% 0.16 155)
+  paddle      at oklch(93% 0.10 340)
+  ball        at oklch(93% 0.09 155)
+  brick1      at oklch(80% 0.15 15)
+  brick2      at oklch(80% 0.15 75)
+  brick3      at oklch(80% 0.15 245)
+  brick4      at oklch(80% 0.15 305)
+  gravity     at oklch(80% 0.15 115)
+  portal      at oklch(80% 0.15 205)
 }
 
 theme blueprint {
-  canvas      at oklch(16% 0.055 252)
-  brand       at oklch(76% 0.13 72)
-  warmth      at oklch(34% 0.05 252)
-  readingGray at oklch(88% 0.015 248)
-  accent      at oklch(76% 0.12 252)
-  brick1      at oklch(76% 0.11 107)
-  brick2      at oklch(76% 0.11 167)
-  brick3      at oklch(76% 0.11 337)
-  brick4      at oklch(76% 0.11 37)
-  gravity     at oklch(76% 0.11 207)
-  portal      at oklch(76% 0.11 297)
+  # Electric Cobalt: saturated royal ultramarine canvas, blazing marigold brand, aqua accents
+  var canvasL = 0.28
+  var canvasC = 0.135
+  var canvasH = 262
+  var brandL  = 0.82
+  var brandC  = 0.16
+  var brandH  = 78
+  canvas      at oklch(28% 0.135 262)
+  brand       at oklch(82% 0.16 78)
+  readingGray at oklch(88% 0.04 220)
+  surface1    at oklch(34% 0.135 272)
+  surface2    at oklch(40% 0.135 282)
+  text        at oklch(95% 0.04 220)
+  textMuted   at oklch(82% 0.04 220)
+  border      at oklch(70% 0.11 78)
+  link        at oklch(82% 0.16 78)
+  accent      at oklch(82% 0.15 253)
+  paddle      at oklch(93% 0.10 78)
+  ball        at oklch(93% 0.09 253)
+  brick1      at oklch(82% 0.15 113)
+  brick2      at oklch(82% 0.15 173)
+  brick3      at oklch(82% 0.15 343)
+  brick4      at oklch(82% 0.15 43)
+  gravity     at oklch(82% 0.15 213)
+  portal      at oklch(82% 0.15 303)
 }
 
 theme forest {
-  canvas      at oklch(15% 0.04 155)
-  brand       at oklch(76% 0.13 132)
-  warmth      at oklch(34% 0.04 155)
-  readingGray at oklch(88% 0.015 150)
-  accent      at oklch(76% 0.12 312)
-  brick1      at oklch(76% 0.11 167)
-  brick2      at oklch(76% 0.11 227)
-  brick3      at oklch(76% 0.11 37)
-  brick4      at oklch(76% 0.11 97)
-  gravity     at oklch(76% 0.11 267)
-  portal      at oklch(76% 0.11 357)
+  # Emerald Canopy: rich jade-emerald canvas, electric lime brand, orchid-violet accents
+  var canvasL = 0.27
+  var canvasC = 0.075
+  var canvasH = 165
+  var brandL  = 0.82
+  var brandC  = 0.16
+  var brandH  = 128
+  canvas      at oklch(27% 0.075 165)
+  brand       at oklch(82% 0.16 128)
+  readingGray at oklch(88% 0.04 145)
+  surface1    at oklch(33% 0.075 175)
+  surface2    at oklch(39% 0.075 185)
+  text        at oklch(95% 0.04 145)
+  textMuted   at oklch(82% 0.04 145)
+  border      at oklch(70% 0.11 128)
+  link        at oklch(82% 0.16 128)
+  accent      at oklch(82% 0.15 303)
+  paddle      at oklch(93% 0.10 128)
+  ball        at oklch(93% 0.09 303)
+  brick1      at oklch(82% 0.15 163)
+  brick2      at oklch(82% 0.15 223)
+  brick3      at oklch(82% 0.15 33)
+  brick4      at oklch(82% 0.15 93)
+  gravity     at oklch(82% 0.15 263)
+  portal      at oklch(82% 0.15 353)
 }
 
 theme rosewood {
-  canvas      at oklch(14% 0.048 350)
-  brand       at oklch(75% 0.14 22)
-  warmth      at oklch(32% 0.045 350)
-  readingGray at oklch(88% 0.015 10)
-  accent      at oklch(75% 0.12 202)
-  brick1      at oklch(75% 0.11 57)
-  brick2      at oklch(75% 0.11 117)
-  brick3      at oklch(75% 0.11 287)
-  brick4      at oklch(75% 0.11 347)
-  gravity     at oklch(75% 0.11 157)
-  portal      at oklch(75% 0.11 247)
+  # Crimson Velvet: saturated carmine-ruby canvas, bright peach-coral brand, turquoise accent
+  var canvasL = 0.26
+  var canvasC = 0.105
+  var canvasH = 18
+  var brandL  = 0.81
+  var brandC  = 0.16
+  var brandH  = 34
+  canvas      at oklch(26% 0.105 18)
+  brand       at oklch(81% 0.16 34)
+  readingGray at oklch(88% 0.04 42)
+  surface1    at oklch(32% 0.105 28)
+  surface2    at oklch(38% 0.105 38)
+  text        at oklch(95% 0.04 42)
+  textMuted   at oklch(82% 0.04 42)
+  border      at oklch(70% 0.11 34)
+  link        at oklch(81% 0.16 34)
+  accent      at oklch(81% 0.15 209)
+  paddle      at oklch(93% 0.10 34)
+  ball        at oklch(93% 0.09 209)
+  brick1      at oklch(81% 0.15 69)
+  brick2      at oklch(81% 0.15 129)
+  brick3      at oklch(81% 0.15 299)
+  brick4      at oklch(81% 0.15 359)
+  gravity     at oklch(81% 0.15 169)
+  portal      at oklch(81% 0.15 259)
 }
 
 theme amberCrt {
-  canvas      at oklch(14% 0.028 68)
-  brand       at oklch(76% 0.13 74)
-  warmth      at oklch(32% 0.03 68)
-  readingGray at oklch(88% 0.015 74)
-  accent      at oklch(76% 0.12 254)
-  brick1      at oklch(76% 0.11 109)
-  brick2      at oklch(76% 0.11 169)
-  brick3      at oklch(76% 0.11 339)
-  brick4      at oklch(76% 0.11 39)
-  gravity     at oklch(76% 0.11 209)
-  portal      at oklch(76% 0.11 299)
+  # Molten Ochre: rich warm copper-bronze canvas, solar gold brand, electric azure accent
+  var canvasL = 0.26
+  var canvasC = 0.072
+  var canvasH = 58
+  var brandL  = 0.83
+  var brandC  = 0.16
+  var brandH  = 86
+  canvas      at oklch(26% 0.072 58)
+  brand       at oklch(83% 0.16 86)
+  readingGray at oklch(88% 0.045 82)
+  surface1    at oklch(32% 0.072 68)
+  surface2    at oklch(38% 0.072 78)
+  text        at oklch(95% 0.045 82)
+  textMuted   at oklch(82% 0.045 82)
+  border      at oklch(70% 0.11 86)
+  link        at oklch(83% 0.16 86)
+  accent      at oklch(83% 0.15 261)
+  paddle      at oklch(93% 0.10 86)
+  ball        at oklch(93% 0.09 261)
+  brick1      at oklch(83% 0.15 121)
+  brick2      at oklch(83% 0.15 181)
+  brick3      at oklch(83% 0.15 351)
+  brick4      at oklch(83% 0.15 51)
+  gravity     at oklch(83% 0.15 221)
+  portal      at oklch(83% 0.15 311)
 }
 
 theme solstice {
-  canvas      at oklch(15% 0.05 274)
-  brand       at oklch(75% 0.14 42)
-  warmth      at oklch(34% 0.045 274)
-  readingGray at oklch(88% 0.015 274)
-  accent      at oklch(75% 0.12 222)
-  brick1      at oklch(75% 0.11 77)
-  brick2      at oklch(75% 0.11 137)
-  brick3      at oklch(75% 0.11 307)
-  brick4      at oklch(75% 0.11 7)
-  gravity     at oklch(75% 0.11 177)
-  portal      at oklch(75% 0.11 267)
+  # Deep Peacock Teal: vivid oceanic teal canvas, blazing tangerine brand, periwinkle accent
+  var canvasL = 0.28
+  var canvasC = 0.078
+  var canvasH = 212
+  var brandL  = 0.81
+  var brandC  = 0.16
+  var brandH  = 48
+  canvas      at oklch(28% 0.078 212)
+  brand       at oklch(81% 0.16 48)
+  readingGray at oklch(88% 0.04 195)
+  surface1    at oklch(34% 0.078 222)
+  surface2    at oklch(40% 0.078 232)
+  text        at oklch(95% 0.04 195)
+  textMuted   at oklch(82% 0.04 195)
+  border      at oklch(70% 0.11 48)
+  link        at oklch(81% 0.16 48)
+  accent      at oklch(81% 0.15 223)
+  paddle      at oklch(93% 0.10 48)
+  ball        at oklch(93% 0.09 223)
+  brick1      at oklch(81% 0.15 83)
+  brick2      at oklch(81% 0.15 143)
+  brick3      at oklch(81% 0.15 313)
+  brick4      at oklch(81% 0.15 13)
+  gravity     at oklch(81% 0.15 183)
+  portal      at oklch(81% 0.15 273)
 }
 
 theme terracotta {
-  canvas      at oklch(95% 0.025 68)
-  brand       at oklch(44% 0.13 262)
-  warmth      at oklch(75% 0.03 68)
-  readingGray at oklch(30% 0.015 52)
-  dangerRef   at oklch(44% 0.14 25)
-  successRef  at oklch(44% 0.13 148)
-  var stepL   = -0.04
-  var textL   = 0.22
-  var mutedL  = 0.44
-  var borderL = 0.56
-  var focalL  = 0.24
-  surface1    at oklch(91% 0.021 68)
-  surface2    at oklch(87% 0.021 68)
-  text        at oklch(22% 0.015 52)
-  textMuted   at oklch(44% 0.015 52)
-  border      at oklch(56% 0.015 52)
-  link        at oklch(44% 0.13 262)
-  accent      at oklch(44% 0.12 82)
-  paddle      at oklch(24% 0.05 262)
-  ball        at oklch(24% 0.04 82)
-  brick1      at oklch(44% 0.11 297)
-  brick2      at oklch(44% 0.11 357)
-  brick3      at oklch(44% 0.11 167)
-  brick4      at oklch(44% 0.11 227)
-  gravity     at oklch(44% 0.11 37)
-  portal      at oklch(44% 0.11 127)
-  danger      at oklch(44% 0.14 25)
-  success     at oklch(44% 0.13 148)
+  # Sunlit Marigold Pop: vibrant mango-apricot canvas, deep royal cobalt brand & jewel bricks
+  var canvasL = 0.87
+  var canvasC = 0.11
+  var canvasH = 76
+  var brandL  = 0.42
+  var brandC  = 0.17
+  var brandH  = 264
+  var stepL   = -0.055
+  var textL   = 0.20
+  var mutedL  = 0.36
+  var borderL = 0.46
+  var focalL  = 0.22
+  canvas      at oklch(87% 0.11 76)
+  brand       at oklch(42% 0.17 264)
+  readingGray at oklch(26% 0.05 268)
+  dangerRef   at oklch(42% 0.16 25)
+  successRef  at oklch(42% 0.14 148)
+  surface1    at oklch(81.5% 0.11 86)
+  surface2    at oklch(76% 0.11 96)
+  text        at oklch(20% 0.05 268)
+  textMuted   at oklch(36% 0.05 268)
+  border      at oklch(46% 0.12 264)
+  link        at oklch(42% 0.17 264)
+  accent      at oklch(42% 0.14 79)
+  paddle      at oklch(22% 0.11 264)
+  ball        at oklch(22% 0.09 79)
+  brick1      at oklch(42% 0.15 299)
+  brick2      at oklch(42% 0.15 359)
+  brick3      at oklch(42% 0.14 169)
+  brick4      at oklch(42% 0.14 229)
+  gravity     at oklch(42% 0.14 39)
+  portal      at oklch(42% 0.14 129)
+  danger      at oklch(42% 0.16 25)
+  success     at oklch(42% 0.14 148)
 }
 
 theme matcha {
-  canvas      at oklch(95% 0.024 128)
-  brand       at oklch(44% 0.13 332)
-  warmth      at oklch(76% 0.028 128)
-  readingGray at oklch(28% 0.015 132)
-  dangerRef   at oklch(44% 0.14 25)
-  successRef  at oklch(44% 0.13 148)
-  var stepL   = -0.04
-  var textL   = 0.22
-  var mutedL  = 0.44
-  var borderL = 0.56
-  var focalL  = 0.24
-  surface1    at oklch(91% 0.02 128)
-  surface2    at oklch(87% 0.02 128)
-  text        at oklch(22% 0.015 132)
-  textMuted   at oklch(44% 0.015 132)
-  border      at oklch(56% 0.015 132)
-  link        at oklch(44% 0.13 332)
-  accent      at oklch(44% 0.12 152)
-  paddle      at oklch(24% 0.05 332)
-  ball        at oklch(24% 0.04 152)
-  brick1      at oklch(44% 0.11 7)
-  brick2      at oklch(44% 0.11 67)
-  brick3      at oklch(44% 0.11 237)
-  brick4      at oklch(44% 0.11 297)
-  gravity     at oklch(44% 0.11 107)
-  portal      at oklch(44% 0.11 197)
-  danger      at oklch(44% 0.14 25)
-  success     at oklch(44% 0.13 148)
+  # Electric Chartreuse Pop: vibrant spring lime canvas, vivid magenta-plum brand & jewel bricks
+  var canvasL = 0.88
+  var canvasC = 0.12
+  var canvasH = 132
+  var brandL  = 0.42
+  var brandC  = 0.17
+  var brandH  = 330
+  var stepL   = -0.055
+  var textL   = 0.20
+  var mutedL  = 0.36
+  var borderL = 0.46
+  var focalL  = 0.22
+  canvas      at oklch(88% 0.12 132)
+  brand       at oklch(42% 0.17 330)
+  readingGray at oklch(26% 0.05 322)
+  dangerRef   at oklch(42% 0.16 25)
+  successRef  at oklch(42% 0.14 148)
+  surface1    at oklch(82.5% 0.12 142)
+  surface2    at oklch(77% 0.12 152)
+  text        at oklch(20% 0.05 322)
+  textMuted   at oklch(36% 0.05 322)
+  border      at oklch(46% 0.12 330)
+  link        at oklch(42% 0.17 330)
+  accent      at oklch(42% 0.14 145)
+  paddle      at oklch(22% 0.11 330)
+  ball        at oklch(22% 0.09 145)
+  brick1      at oklch(42% 0.15 5)
+  brick2      at oklch(42% 0.14 65)
+  brick3      at oklch(42% 0.15 235)
+  brick4      at oklch(42% 0.15 295)
+  gravity     at oklch(42% 0.14 105)
+  portal      at oklch(42% 0.14 195)
+  danger      at oklch(42% 0.16 25)
+  success     at oklch(42% 0.14 148)
 }
 
 theme highContrast {
-  canvas      at oklch(8% 0.005 260)
-  brand       at oklch(78% 0.13 98)
-  warmth      at oklch(24% 0.008 260)
-  readingGray at oklch(96% 0.005 260)
-  var textL   = 0.96
-  var mutedL  = 0.80
-  var borderL = 0.62
-  var focalL  = 0.94
-  accent      at oklch(78% 0.12 278)
-  brick1      at oklch(78% 0.11 133)
-  brick2      at oklch(78% 0.11 193)
-  brick3      at oklch(78% 0.11 3)
-  brick4      at oklch(78% 0.11 63)
-  gravity     at oklch(78% 0.11 233)
-  portal      at oklch(78% 0.11 323)
+  # Bauhaus Acid: deep sapphire-ink canvas, blazing acid-yellow brand, maximum contrast
+  var canvasL = 0.18
+  var canvasC = 0.07
+  var canvasH = 265
+  var brandL  = 0.86
+  var brandC  = 0.17
+  var brandH  = 100
+  var textL   = 0.97
+  var mutedL  = 0.84
+  var borderL = 0.72
+  var focalL  = 0.95
+  canvas      at oklch(18% 0.07 265)
+  brand       at oklch(86% 0.17 100)
+  readingGray at oklch(96% 0.025 230)
+  surface1    at oklch(24% 0.07 275)
+  surface2    at oklch(30% 0.07 285)
+  text        at oklch(97% 0.025 230)
+  textMuted   at oklch(84% 0.025 230)
+  border      at oklch(72% 0.12 100)
+  link        at oklch(86% 0.17 100)
+  accent      at oklch(86% 0.16 275)
+  paddle      at oklch(95% 0.10 100)
+  ball        at oklch(95% 0.09 275)
+  brick1      at oklch(86% 0.15 135)
+  brick2      at oklch(86% 0.15 195)
+  brick3      at oklch(86% 0.15 5)
+  brick4      at oklch(86% 0.15 65)
+  gravity     at oklch(86% 0.15 235)
+  portal      at oklch(86% 0.15 325)
 }
 
 solver gauss-newton iterations 200 tolerance 1e-6`,

@@ -1,0 +1,12 @@
+{
+    "id": "chromatic-breakout",
+    "title": "Chromatic Breakout",
+    "category": "game",
+    "href": "index.html",
+    "readme": "README.md",
+    "order": 15,
+    "section": "games",
+    "icon": "CB",
+    "launchLabel": "Play Chromatic Breakout",
+    "pitch": "A Breakout remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with combos, danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, dynamic gravity fields, wrap-around portals, and Space Invaders-style advancing brick formations."
+}

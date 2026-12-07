@@ -7,6 +7,7 @@
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json",
+    "solve:paths": "node scripts/build-theme-paths.mjs",
     "check:audio": "node .tartlet/tartlet.mjs check audio/soundtrack.tartlet --json && node .tartlet/tartlet.mjs sanity audio/soundtrack.tartlet --cycles 8"
   },
   "devDependencies": {
