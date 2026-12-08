@@ -1,0 +1,14 @@
+{
+  "name": "chromatic-breakout-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo:series": "DEMO_VIDEO=1 playwright test --config ./playwright.config.ts demos/ && node --experimental-strip-types buildSeriesIndex.ts",
+    "demo:series:fast": "DEMO_VIDEO=0 playwright test --config ./playwright.config.ts demos/ && node --experimental-strip-types buildSeriesIndex.ts",
+    "demo:ep": "DEMO_VIDEO=1 playwright test --config ./playwright.config.ts",
+    "demo:index": "node --experimental-strip-types buildSeriesIndex.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

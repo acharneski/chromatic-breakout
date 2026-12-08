@@ -120,6 +120,12 @@ body {
   color: var(--color-brand);
 }
 
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .btn-primary {
   padding: 11px 24px;
   font-size: 14px;
@@ -207,6 +213,22 @@ body {
   height: 10px;
   border-radius: 3px;
   border: 1px solid var(--color-border);
+}
+
+.panel-doc-link {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 8px 2px;
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.panel-doc-link:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
 }
 
 .arena-shell {
@@ -341,6 +363,17 @@ body {
 
 .drawer-hint {
   color: var(--color-text-muted);
+}
+
+.drawer-doc-link {
+  color: var(--color-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.drawer-doc-link:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
 }
 
 /* Map Tartlet player CSS variables directly to ThemeCAD tokens */

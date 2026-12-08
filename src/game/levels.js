@@ -5,7 +5,7 @@ import { createBrick, WORLD_WIDTH } from './entities.js';
  *
  * Grid legend:
  *   '.' = empty
- *   '1','2','3','4' = standard brick (color slot 0..3)
+ *   '1'..'6' = standard brick (color slot 0..5)
  *   'A' = armored brick (2 HP)
  *   'H' = heavy armored brick (3 HP)
  *   'P' = prism brick (shifts Chromatic Graph + reactive gravity)
@@ -18,16 +18,16 @@ export const LEVELS = [
     id: 1,
     title: 'First Light',
     subtitle: 'Classic zero-G arena — build your combo to shift the spectrum',
-    biome: ['synthwave', 'blueprint'],
+    biome: ['synthwave', 'blueprint', 'solstice'],
     gravity: { type: 'none' },
     walls: { mode: 'bounce' },
     advance: { mode: 'none' },
     layout: [
-      '1111P1111',
-      '222222222',
-      '333N3N333',
-      '444444444',
-      '.112P211.',
+      '1122P5566',
+      '223344556',
+      '334N5N433',
+      '445566544',
+      '.123P456.',
     ],
   },
   {
@@ -39,42 +39,42 @@ export const LEVELS = [
     walls: { mode: 'wrap' },
     advance: { mode: 'none' },
     layout: [
-      '222.P.222',
-      '11A111A11',
-      '3333N3333',
-      '44P444P44',
-      '111.2.111',
+      '225.P.662',
+      '11A343A11',
+      '3355N6633',
+      '44P565P44',
+      '612.5.436',
     ],
   },
   {
     id: 3,
     title: 'Heavy Arc',
     subtitle: 'Planetary gravity bends every shot into a parabolic arc',
-    biome: ['amberCrt', 'rosewood'],
+    biome: ['amberCrt', 'rosewood', 'synthwave'],
     gravity: { type: 'uniform', gx: 0, gy: 240 },
     walls: { mode: 'bounce' },
     advance: { mode: 'none' },
     layout: [
-      'AA11P11AA',
-      '2222N2222',
-      '33A333A33',
-      '4444P4444',
-      '.111.111.',
+      'AA15P61AA',
+      '2234N4322',
+      '35A656A53',
+      '4466P5544',
+      '.125.631.',
     ],
   },
   {
     id: 4,
     title: 'March of Prisms',
     subtitle: 'The formation advances rhythmically — stop them before the danger line',
-    biome: ['forest', 'synthwave'],
+    biome: ['forest', 'synthwave', 'blueprint'],
     gravity: { type: 'none' },
     walls: { mode: 'bounce' },
     advance: { mode: 'step', stepInterval: 4.0, stepSize: 20, swayAmplitude: 18, swaySpeed: 0.9 },
     layout: [
-      '.111P111.',
-      '22A222A22',
-      '333N3N333',
-      '444444444',
+      '.125P652.',
+      '23A454A32',
+      '356N4N653',
+      '456121654',
     ],
   },
   {
@@ -89,11 +89,11 @@ export const LEVELS = [
     walls: { mode: 'wrap' },
     advance: { mode: 'none' },
     layout: [
-      '111A.A111',
-      '22P2.2P22',
-      '3333N3333',
-      '44.444.44',
-      '11.APA.11',
+      '156A.A651',
+      '23P4.4P32',
+      '3456N6543',
+      '45.616.54',
+      '61.APA.16',
     ],
   },
   {
@@ -105,11 +105,11 @@ export const LEVELS = [
     walls: { mode: 'phased', phaseInterval: 6.5 },
     advance: { mode: 'creep', speed: 6.5, swayAmplitude: 12, swaySpeed: 0.6 },
     layout: [
-      'A111P111A',
-      '222N2N222',
-      '33A333A33',
-      '444P4P444',
-      '..11211..',
+      'A125P631A',
+      '234N5N432',
+      '35A616A53',
+      '465P2P564',
+      '..13542..',
     ],
   },
   {
@@ -127,10 +127,10 @@ export const LEVELS = [
     walls: { mode: 'wrap' },
     advance: { mode: 'step', stepInterval: 4.2, stepSize: 18, swayAmplitude: 20, swaySpeed: 0.85 },
     layout: [
-      'H111P111H',
-      '222A2A222',
-      '33N333N33',
-      '4444P4444',
+      'H156P651H',
+      '234A5A432',
+      '35N464N53',
+      '4612P3564',
     ],
   },
   {
@@ -142,11 +142,11 @@ export const LEVELS = [
     walls: { mode: 'phased', phaseInterval: 6.0 },
     advance: { mode: 'creep', speed: 7.5 },
     layout: [
-      '11A1P1A11',
-      '222N2N222',
-      '3A33H33A3',
-      '444P.P444',
-      '.X.121.X.',
+      '15A2P3A61',
+      '236N4N532',
+      '3A56H65A3',
+      '456P.P654',
+      '.X.156.X.',
     ],
   },
   {
@@ -158,11 +158,11 @@ export const LEVELS = [
     walls: { mode: 'wrap' },
     advance: { mode: 'step', stepInterval: 3.4, stepSize: 22, swayAmplitude: 24, swaySpeed: 1.1 },
     layout: [
-      'AA1P1P1AA',
-      '222N2N222',
-      '33H3P3H33',
-      '444444444',
-      '.11.P.11.',
+      'AA1P5P6AA',
+      '234N6N432',
+      '35H4P4H53',
+      '465123564',
+      '.15.P.62.',
     ],
   },
   {
@@ -179,11 +179,11 @@ export const LEVELS = [
     walls: { mode: 'phased', phaseInterval: 5.5 },
     advance: { mode: 'step', stepInterval: 3.8, stepSize: 18, swayAmplitude: 20, swaySpeed: 0.95 },
     layout: [
-      'H11APA11H',
-      '22N2H2N22',
-      '33A3P3A33',
-      '444N4N444',
-      '.1A1P1A1.',
+      'H15APA62H',
+      '23N4H5N32',
+      '36A5P6A43',
+      '456N1N654',
+      '.1A2P5A6.',
     ],
   },
 ];
@@ -237,18 +237,18 @@ export function buildLevelBricks(levelConfig) {
 
       let type = 'standard';
       let hp = 1;
-      let slot = (r + c) % 4;
+      let slot = (r + c) % 6;
 
-      if (ch === '1' || ch === '2' || ch === '3' || ch === '4') {
+      if (ch >= '1' && ch <= '6') {
         slot = Number(ch) - 1;
       } else if (ch === 'A') {
         type = 'armored';
         hp = 2;
-        slot = r % 4;
+        slot = r % 6;
       } else if (ch === 'H') {
         type = 'armored';
         hp = 3;
-        slot = (r + 2) % 4;
+        slot = (r + 3) % 6;
       } else if (ch === 'P') {
         type = 'prism';
         hp = 1;

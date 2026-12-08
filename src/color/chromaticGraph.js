@@ -33,6 +33,8 @@ const TOKEN_MAP = {
   brick2: '--color-brick-2',
   brick3: '--color-brick-3',
   brick4: '--color-brick-4',
+  brick5: '--color-brick-5',
+  brick6: '--color-brick-6',
   gravity: '--color-gravity',
   portal: '--color-portal',
   danger: '--color-danger',
@@ -122,6 +124,11 @@ export class ChromaticGraph {
     this.dangerWeight = 0;
     this.prismFlash = 0;
     this.powerupBoost = 0;
+    this.paddleFlash = 0;
+    this.portalWarp = 0;
+    this.novaFlash = 0;
+    this.transitionBoost = 0;
+    this._paddleShiftCooldown = 0;
     this.time = 0;
 
     // Current interpolated OKLab palette and cached CSS strings
@@ -228,19 +235,92 @@ export class ChromaticGraph {
   }
 
   /**
+   * Begin a smooth, zero-jump glide from the current palette to `nextTarget`.
+   */
+  _beginSmoothShift(nextTarget, { boost = 0.45 } = {}) {
+    if (!nextTarget || !this.nodes.has(nextTarget)) return false;
+    if (!this.isTransitionAllowed(this.activeVertex, nextTarget)) return false;
+    this._fromPalette = clonePalette(this.current);
+    this.targetVertex = nextTarget;
+    this.edgeProgress = 0;
+    this.transitionBoost = Math.max(this.transitionBoost, boost);
+    return true;
+  }
+
+  /**
+   * Pick a smooth neighboring vertex, optionally stepping forward (+1) or backward (-1).
+   */
+  _pickNextVertex({ direction = 0, excludeTarget = true } = {}) {
+    const neighbors = this.getAllowedNeighbors(this.activeVertex);
+    if (neighbors.length === 0) return null;
+    const pool = excludeTarget ? neighbors.filter((n) => n !== this.targetVertex) : neighbors;
+    const candidates = pool.length > 0 ? pool : neighbors;
+    if (direction !== 0) {
+      const idx = candidates.indexOf(this.targetVertex);
+      const step = direction > 0 ? 1 : -1;
+      const nextIdx =
+        idx >= 0
+          ? (idx + step + candidates.length) % candidates.length
+          : direction > 0
+            ? 0
+            : candidates.length - 1;
+      return candidates[nextIdx];
+    }
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+
+  /**
+   * Trigger a snappy chromatic transition whenever the ball bounces off the paddle.
+   * Hit offset steers direction: left edge steps backward, right edge steps forward.
+   */
+  triggerPaddleShift(hitOffset = 0) {
+    this.paddleFlash = 0.75;
+    if (this.locked || this._paddleShiftCooldown > 0) return false;
+    this._paddleShiftCooldown = 0.18;
+    const dir = hitOffset < -0.2 ? -1 : hitOffset > 0.2 ? 1 : 0;
+    const next = this._pickNextVertex({ direction: dir, excludeTarget: true });
+    return this._beginSmoothShift(next, { boost: 0.48 });
+  }
+
+  /**
    * Trigger a smooth chromatic glide to a valid neighboring graph vertex (e.g. Prism brick break).
    * Snapshots the current palette as the starting state so there is never a single-frame jump.
    */
   triggerPrismShift() {
     this.prismFlash = 1.0;
-    if (this.locked) return;
-    const neighbors = this.getAllowedNeighbors(this.activeVertex);
-    const choices = neighbors.filter((n) => n !== this.targetVertex);
-    const pool = choices.length > 0 ? choices : neighbors;
-    if (pool.length === 0) return;
-    this._fromPalette = clonePalette(this.current);
-    this.targetVertex = pool[Math.floor(Math.random() * pool.length)];
-    this.edgeProgress = 0;
+    if (this.locked) return false;
+    const next = this._pickNextVertex({ direction: 0, excludeTarget: true });
+    return this._beginSmoothShift(next, { boost: 0.65 });
+  }
+
+  /**
+   * Trigger a high-impact chromatic jump on Nova brick detonation.
+   */
+  triggerNovaShift() {
+    this.novaFlash = 1.0;
+    if (this.locked) return false;
+    const next = this._pickNextVertex({ direction: 0, excludeTarget: true });
+    return this._beginSmoothShift(next, { boost: 0.78 });
+  }
+
+  /**
+   * Trigger a chromatic warp pulse when a ball passes through a wrap portal.
+   */
+  triggerPortalWarp() {
+    this.portalWarp = 1.0;
+    if (!this.locked) {
+      this.transitionBoost = Math.max(this.transitionBoost, 0.25);
+    }
+  }
+
+  /**
+   * Trigger a celebratory chromatic surge on combo milestones (e.g. 5x, 10x, 15x).
+   */
+  triggerComboSurge() {
+    this.powerupBoost = 1.0;
+    if (this.locked) return false;
+    const next = this._pickNextVertex({ direction: 1, excludeTarget: true });
+    return this._beginSmoothShift(next, { boost: 0.58 });
   }
 
   triggerPowerupPulse() {
@@ -321,6 +401,11 @@ export class ChromaticGraph {
     if (this.locked) {
       this.prismFlash = Math.max(0, this.prismFlash - dt * 2.5);
       this.powerupBoost = Math.max(0, this.powerupBoost - dt * 2.0);
+      this.paddleFlash = Math.max(0, this.paddleFlash - dt * 3.0);
+      this.portalWarp = Math.max(0, this.portalWarp - dt * 2.8);
+      this.novaFlash = Math.max(0, this.novaFlash - dt * 2.2);
+      this.transitionBoost = Math.max(0, this.transitionBoost - dt * 1.4);
+      this._paddleShiftCooldown = Math.max(0, this._paddleShiftCooldown - dt);
       return;
     }
 
@@ -332,9 +417,15 @@ export class ChromaticGraph {
     this.dangerWeight += (targetDanger - this.dangerWeight) * Math.min(1, dt * rate);
     this.prismFlash = Math.max(0, this.prismFlash - dt * 2.2);
     this.powerupBoost = Math.max(0, this.powerupBoost - dt * 1.6);
+    this.paddleFlash = Math.max(0, this.paddleFlash - dt * 2.8);
+    this.portalWarp = Math.max(0, this.portalWarp - dt * 2.4);
+    this.novaFlash = Math.max(0, this.novaFlash - dt * 2.0);
+    this.transitionBoost = Math.max(0, this.transitionBoost - dt * 0.55);
+    this._paddleShiftCooldown = Math.max(0, this._paddleShiftCooldown - dt);
 
-    // Ambient + combo-accelerated traversal along current graph edge
-    const driftSpeed = (reducedMotion ? 0.025 : 0.065) + this.comboEnergy * 0.08;
+    // Ambient + combo + event-boosted traversal along current graph edge
+    const boost = reducedMotion ? this.transitionBoost * 0.35 : this.transitionBoost;
+    const driftSpeed = (reducedMotion ? 0.03 : 0.085) + this.comboEnergy * 0.12 + boost;
     this.edgeProgress += dt * driftSpeed;
     if (this.edgeProgress >= 1) {
       this.edgeProgress -= 1;
@@ -382,9 +473,15 @@ export class ChromaticGraph {
       if (wDanger > 0.005) blended = lerpOklch(blended, dangerNode.tokens[key], wDanger);
       if (wCombo > 0.005) blended = lerpOklch(blended, highEnergyNode.tokens[key], wCombo);
 
-      // Subtle feedback boosts for prism flash & powerup pulse
+      // Subtle feedback boosts for prism flash, paddle hit, portal warp, nova blast & powerups
       if (this.prismFlash > 0.01 && (key === 'accent' || key === 'ball' || key === 'brand')) {
         blended = tweakOklab(blended, this.prismFlash * (isLight ? -0.06 : 0.08), 1 + this.prismFlash * 0.15, this.prismFlash * 24);
+      } else if (this.novaFlash > 0.01 && (key === 'danger' || key === 'brand' || key === 'ball')) {
+        blended = tweakOklab(blended, this.novaFlash * (isLight ? -0.05 : 0.07), 1 + this.novaFlash * 0.14, -this.novaFlash * 16);
+      } else if (this.portalWarp > 0.01 && (key === 'portal' || key === 'accent')) {
+        blended = tweakOklab(blended, this.portalWarp * (isLight ? -0.04 : 0.06), 1 + this.portalWarp * 0.12, this.portalWarp * 20);
+      } else if (this.paddleFlash > 0.01 && (key === 'paddle' || key === 'brand')) {
+        blended = tweakOklab(blended, this.paddleFlash * (isLight ? -0.04 : 0.05), 1 + this.paddleFlash * 0.1, this.paddleFlash * 10);
       } else if (this.powerupBoost > 0.01 && (key === 'paddle' || key === 'accent')) {
         blended = tweakOklab(blended, this.powerupBoost * (isLight ? -0.05 : 0.06), 1 + this.powerupBoost * 0.12, 0);
       }
@@ -426,7 +523,7 @@ export class ChromaticGraph {
    * Get a brick color with optional lightness/chroma tweak (e.g. for armored damage states).
    */
   getBrickColor(slotIndex, hpRatio = 1, alpha = 1) {
-    const keys = ['brick1', 'brick2', 'brick3', 'brick4'];
+    const keys = ['brick1', 'brick2', 'brick3', 'brick4', 'brick5', 'brick6'];
     const base = this.current[keys[slotIndex % keys.length]] || this.current.brand;
     const dL = (1 - hpRatio) * (this.current.canvas.L > 0.55 ? 0.12 : -0.14);
     const c = tweakOklab(base, dL, 0.85 + hpRatio * 0.15, 0);

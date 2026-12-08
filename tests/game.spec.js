@@ -337,7 +337,9 @@ test.describe('Chromatic Breakout E2E Suite', () => {
               contrast(c.brick1, c.canvas),
               contrast(c.brick2, c.canvas),
               contrast(c.brick3, c.canvas),
-              contrast(c.brick4, c.canvas)
+              contrast(c.brick4, c.canvas),
+              contrast(c.brick5, c.canvas),
+              contrast(c.brick6, c.canvas)
             );
             const canvasChroma = Math.hypot(c.canvas.a, c.canvas.b);
             if (crText < minTextCanvas) minTextCanvas = crText;
@@ -366,6 +368,15 @@ test.describe('Chromatic Breakout E2E Suite', () => {
       cg.update(0.0001, { combo: 0, danger: 0 });
       const prismJump = oklabDist(beforePrism, cg.current.canvas);
 
+      // Verify paddle bounce triggers a smooth, boosted theme transition
+      cg.update(0.25, { combo: 0, danger: 0 }); // clear cooldown
+      const beforePaddleTarget = cg.targetVertex;
+      const beforePaddleCanvas = { ...cg.current.canvas };
+      const paddleShifted = cg.triggerPaddleShift(0.6);
+      cg.update(0.0001, { combo: 0, danger: 0 });
+      const paddleJump = oklabDist(beforePaddleCanvas, cg.current.canvas);
+      const afterPaddleTarget = cg.targetVertex;
+
       // Verify forbidden cross-polarity biome is rejected and replaced with a smooth neighbor
       cg.setBiome(['blueprint', 'matcha']);
       const forbiddenAllowed = cg.isTransitionAllowed('blueprint', 'matcha');
@@ -380,6 +391,9 @@ test.describe('Chromatic Breakout E2E Suite', () => {
         maxCanvasStep,
         maxTextStep,
         prismJump,
+        paddleShifted,
+        paddleJump,
+        paddleChangedTarget: afterPaddleTarget !== beforePaddleTarget,
         forbiddenAllowed,
         resolvedTarget,
       };
@@ -393,8 +407,165 @@ test.describe('Chromatic Breakout E2E Suite', () => {
     expect(report.maxCanvasStep).toBeLessThan(0.04);
     expect(report.maxTextStep).toBeLessThan(0.04);
     expect(report.prismJump).toBeLessThan(0.01);
+    expect(report.paddleShifted).toBe(true);
+    expect(report.paddleChangedTarget).toBe(true);
+    expect(report.paddleJump).toBeLessThan(0.01);
     expect(report.forbiddenAllowed).toBe(false);
     expect(report.resolvedTarget).not.toBe('matcha');
     expect(pageErrors).toEqual([]);
+  });
+
+  test('ThemeCAD & Tartlet documentation is wired into the game UI and renders cleanly', async ({ page }) => {
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    // Header Docs button, Spectrum dropdown link, and Synth drawer link
+    const docsLink = page.locator('#link-docs');
+    await expect(docsLink).toBeVisible();
+    await expect(docsLink).toHaveAttribute('href', './docs/tartlet-and-themecad.html');
+
+    await page.locator('.theme-dropdown summary').click();
+    await expect(page.locator('.panel-doc-link')).toHaveAttribute(
+      'href',
+      './docs/tartlet-and-themecad.html#themecad'
+    );
+
+    await page.locator('#btn-audio-drawer').click();
+    await expect(page.locator('.drawer-doc-link')).toHaveAttribute(
+      'href',
+      './docs/tartlet-and-themecad.html#tartlet'
+    );
+
+    // Navigate to docs page and verify ThemeCAD styling + interactive theme preview
+    await docsLink.click();
+    await expect(page).toHaveURL(/\/docs\/tartlet-and-themecad\.html$/);
+    await expect(page.locator('h1')).toContainText('ThemeCAD & Tartlet');
+    await expect(page.locator('#theme-swatch-grid .swatch-card')).toHaveCount(9);
+
+    await page.locator('#theme-swatch-grid .swatch-card[data-theme-id="matcha"]').click();
+    const appliedTheme = await page.evaluate(() =>
+      document.documentElement.getAttribute('data-theme')
+    );
+    expect(appliedTheme).toBe('matcha');
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
+  });
+
+  test('foreground ball track multiplies on multiball, rotates voices on powerup, and varies block SFX', async ({ page }) => {
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    // Start game (unlocks Web Audio and starts Tartlet soundtrack)
+    await page.locator('#btn-primary').click();
+    await page.keyboard.press('Space');
+
+    // Wait for Tartlet soundtrack to be playing with ball & multiball tracks
+    await page.waitForFunction(() => {
+      const p = document.getElementById('soundtrack-player');
+      return p && p.playing && p.source.includes('ball:') && p.source.includes('multiball:');
+    });
+
+    const report = await page.evaluate(() => {
+      const { game, audio } = window.__chromatic;
+      if (game.phase !== 'playing') game.launchBalls();
+      const stepAudio = (steps = 8) => {
+        for (let i = 0; i < steps; i++) {
+          game.update(0.05);
+        }
+      };
+
+      // 1. Single ball baseline
+      stepAudio(8);
+      const singleParams = audio.getLastParams();
+      const initialVoice = audio.ballVoiceIndex;
+      const flushesBeforeIdle = audio.paramFlushCount;
+      // Steady state with 10 tiny steps should be heavily batched/debounced
+      for (let i = 0; i < 10; i++) {
+        audio.update(0.016, { combo: 0, danger: 0, ballCount: 1, activeBallCount: 1, ballXNorm: 0.5, ballYNorm: 0.5 });
+      }
+      const flushesDuringSteady = audio.paramFlushCount - flushesBeforeIdle;
+
+      // 2. Collect MULTIBALL -> voice rotates & ball track multiplies / echoes
+      game._collectPowerup({ type: 'MULTIBALL', x: 400, y: 700, name: 'Multi-Ball', token: 'accent' });
+      stepAudio(10);
+      const multiVoice = audio.ballVoiceIndex;
+      const multiParams = audio.getLastParams();
+
+      // 3. Collect PIERCE -> voice rotates again & harmonic overdrive / fshift engages
+      game._collectPowerup({ type: 'PIERCE', x: 400, y: 700, name: 'Prism Pierce', token: 'brand' });
+      stepAudio(10);
+      const pierceVoice = audio.ballVoiceIndex;
+      const pierceParams = audio.getLastParams();
+
+      // 4. Collect SHIELD -> voice rotates & ringmod halo engages
+      game._collectPowerup({ type: 'SHIELD', x: 400, y: 700, name: 'Phase Shield', token: 'portal' });
+      stepAudio(10);
+      const shieldVoice = audio.ballVoiceIndex;
+      const shieldParams = audio.getLastParams();
+
+      // 5. Collect SLOW -> voice wraps around & tremolo/delay/shape engage
+      game._collectPowerup({ type: 'SLOW', x: 400, y: 700, name: 'Time Dilation', token: 'success' });
+      stepAudio(10);
+      const slowVoice = audio.ballVoiceIndex;
+      const slowParams = audio.getLastParams();
+
+      // 6. Exercise varied block SFX burst across all 6 standard slots + armored/prism/nova/bumper
+      for (let slot = 0; slot < 6; slot++) {
+        audio.sfx.playBrickHit({ combo: slot + 1, xNorm: slot / 5, type: 'standard', slot, row: slot % 4, broken: true });
+      }
+      audio.sfx.playBrickHit({ combo: 2, xNorm: 0.3, type: 'armored', hp: 2, maxHp: 3, broken: false });
+      audio.sfx.playBrickHit({ combo: 3, xNorm: 0.4, type: 'armored', hp: 1, maxHp: 3, broken: false });
+      audio.sfx.playBrickHit({ combo: 4, xNorm: 0.5, type: 'armored', hp: 0, maxHp: 3, broken: true });
+      audio.sfx.playBrickHit({ combo: 5, xNorm: 0.6, type: 'prism', broken: true });
+      audio.sfx.playBrickHit({ combo: 6, xNorm: 0.7, type: 'nova', broken: true });
+      audio.sfx.playBumperHit({ xNorm: 0.5 });
+
+      return {
+        initialVoice,
+        multiVoice,
+        pierceVoice,
+        shieldVoice,
+        slowVoice,
+        flushesDuringSteady,
+        ballCount: game.balls.length,
+        singleParams,
+        multiParams,
+        pierceParams,
+        shieldParams,
+        slowParams,
+      };
+    });
+
+    // Base voice rotates through all 4 timbres and wraps back to 0
+    expect(report.initialVoice).toBe(0);
+    expect(report.multiVoice).toBe(1);
+    expect(report.pierceVoice).toBe(2);
+    expect(report.shieldVoice).toBe(3);
+    expect(report.slowVoice).toBe(0);
+
+    // Debouncing/batching keeps steady-state worker param flushes minimal
+    expect(report.flushesDuringSteady).toBeLessThanOrEqual(2);
+
+    // Single ball vs Multiball multiplication & echo
+    expect(report.singleParams.ballPly).toBe(1);
+    expect(report.singleParams.multiGain).toBe(0);
+    expect(report.ballCount).toBeGreaterThan(1);
+    expect(report.multiParams.ballPly).toBeGreaterThanOrEqual(2);
+    expect(report.multiParams.ballUnison).toBeGreaterThanOrEqual(2);
+    expect(report.multiParams.multiGain).toBeGreaterThan(0.05);
+    expect(report.multiParams.ballDelay).toBeGreaterThan(report.singleParams.ballDelay);
+
+    // Powerup-specific DSP effects
+    expect(report.pierceParams.ballShape).toBeGreaterThan(0.1);
+    expect(report.pierceParams.ballFshift).toBeGreaterThan(20);
+    expect(report.shieldParams.ballRingFreq).toBeGreaterThanOrEqual(200);
+    expect(report.slowParams.ballTremDepth).toBeGreaterThan(0.1);
+    expect(report.slowParams.ballLpf).toBeLessThan(report.pierceParams.ballLpf);
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
   });
 });

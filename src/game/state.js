@@ -85,6 +85,7 @@ export class GameState {
     this.lives = 3;
     this.combo = 0;
     this.nextExtraLifeScore = 5000;
+    this.audio.resetBallVoice?.();
     this.loadLevel(startLevel, 'levelIntro');
   }
 
@@ -243,12 +244,43 @@ export class GameState {
 
     // Steer Tartlet soundtrack & sustained gravity hum
     const gravityInfo = this.gravity.nearestWellInfluence(this.balls);
+    const activeBalls = this.balls.filter((b) => !b.stuck);
+    const trackedBalls = activeBalls.length > 0 ? activeBalls : this.balls;
+    let ballXNorm = 0.5;
+    let ballYNorm = 0.5;
+    let ballSpeedNorm = 0;
+    if (trackedBalls.length > 0) {
+      let sumX = 0;
+      let sumY = 0;
+      let sumSpd = 0;
+      for (const b of trackedBalls) {
+        sumX += b.x;
+        sumY += b.y;
+        sumSpd += Math.hypot(b.vx, b.vy);
+      }
+      ballXNorm = sumX / (trackedBalls.length * WORLD_WIDTH);
+      ballYNorm = sumY / (trackedBalls.length * WORLD_HEIGHT);
+      const avgSpd = sumSpd / trackedBalls.length;
+      ballSpeedNorm = Math.max(
+        0,
+        Math.min(1, (avgSpd - MIN_BALL_SPEED) / Math.max(1, MAX_BALL_SPEED - MIN_BALL_SPEED))
+      );
+    }
     this.audio.update(dt, {
       combo: this.combo,
       danger: this.formation.dangerLevel,
       slowMo: this.slowTimer > 0,
       wrapActive: this.boundaries.isWrapActive(),
       gravityInfo,
+      ballCount: this.balls.length,
+      activeBallCount: activeBalls.length,
+      ballXNorm,
+      ballYNorm,
+      ballSpeedNorm,
+      wideActive: this.paddle.wideTimer > 0,
+      pierceActive: this.balls.some((b) => b.pierceTimer > 0),
+      shieldActive: this.shieldActive,
+      zeroGActive: this.gravity.dampenerTimer > 0,
     });
   }
 
@@ -314,8 +346,10 @@ export class GameState {
         if (wallEvt) {
           if (wallEvt.type === 'wrap') {
             ball.trail.length = 0; // Avoid drawing trail across whole arena on wrap
+            this.colorGraph.triggerPortalWarp();
             this.audio.sfx.playWrapWhoosh({ side: wallEvt.side });
             this.effects.spawnBurst(ball.x, ball.y, 'portal', 8, 150);
+            this.effects.spawnShockwave(ball.x, ball.y, 'portal', 64, 0.28);
           } else {
             this.audio.sfx.playWallBounce({ side: wallEvt.side });
           }
@@ -326,12 +360,14 @@ export class GameState {
         if (padHit) {
           this.paddle.hitFlash = 1;
           this.combo = 0;
+          this.colorGraph.triggerPaddleShift(padHit.offset);
           this.audio.sfx.playPaddleBounce({
             offset: padHit.offset,
             xNorm: ball.x / WORLD_WIDTH,
             wide: this.paddle.wideTimer > 0,
           });
           this.effects.spawnBurst(ball.x, this.paddle.y, 'paddle', 7, 130);
+          this.effects.spawnShockwave(ball.x, this.paddle.y, 'brand', 74, 0.28);
         }
 
         // Phase shield bounce
@@ -376,7 +412,7 @@ export class GameState {
 
       if (brick.type === 'bumper') {
         brick.hitFlash = 1;
-        this.audio.sfx.playWallBounce({ side: 'top' });
+        this.audio.sfx.playBumperHit({ xNorm: (brick.x + brick.w * 0.5) / WORLD_WIDTH });
         this.effects.spawnBurst(ball.x, ball.y, 'border', 6, 140);
         return;
       }
@@ -408,11 +444,17 @@ export class GameState {
           ? 'accent'
           : brick.type === 'nova'
             ? 'danger'
-            : `brick${(brick.slot % 4) + 1}`;
+            : `brick${(brick.slot % 6) + 1}`;
       this.effects.spawnBurst(cx, cy, token, brick.type === 'nova' ? 24 : 12, 230);
 
       if (mult > 1) {
         this.effects.spawnPopup(cx, cy, `+${pts} ×${mult}`, 'accent');
+      }
+
+      if (this.combo > 0 && this.combo % 5 === 0) {
+        this.colorGraph.triggerComboSurge();
+        this.effects.spawnShockwave(cx, cy, 'accent', 120, 0.36);
+        this.effects.spawnPopup(cx, cy - 22, `${this.combo}× SURGE!`, 'brand');
       }
 
       if (brick.type === 'prism') {
@@ -424,6 +466,7 @@ export class GameState {
           this.effects.spawnPopup(cx, cy - 22, 'GRAVITY FLIP!', 'gravity');
         }
       } else if (brick.type === 'nova') {
+        this.colorGraph.triggerNovaShift();
         this.effects.spawnShockwave(cx, cy, 'danger', 165, 0.42);
         this.effects.addShake(8, 0.2);
         this._detonateNova(brick);
@@ -441,9 +484,14 @@ export class GameState {
       combo: Math.max(1, this.combo),
       xNorm: cx / WORLD_WIDTH,
       type: brick.type,
+      slot: brick.slot,
+      row: brick.row,
+      hp: brick.hp,
+      maxHp: brick.maxHp,
       broken,
       danger: this.formation.dangerLevel,
       slowMo: this.slowTimer > 0,
+      piercing: ball.pierceTimer > 0,
     });
   }
 
@@ -458,14 +506,18 @@ export class GameState {
         other.hp = 0;
         other.alive = false;
         this._addScore(other.points);
-        this.effects.spawnBurst(ox, oy, `brick${(other.slot % 4) + 1}`, 8, 190);
+        this.effects.spawnBurst(ox, oy, `brick${(other.slot % 6) + 1}`, 8, 190);
       }
     }
   }
 
   _collectPowerup(p) {
     this.colorGraph.triggerPowerupPulse();
-    this.audio.sfx.playPowerup(p.type);
+    if (typeof this.audio.onPowerupCollected === 'function') {
+      this.audio.onPowerupCollected(p.type);
+    } else {
+      this.audio.sfx.playPowerup(p.type);
+    }
     this.effects.spawnBurst(p.x, p.y, p.token, 14, 190);
     this.effects.spawnPopup(p.x, p.y - 16, p.name.toUpperCase(), p.token);
 

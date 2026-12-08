@@ -51,10 +51,12 @@ point link      at oklch(80% 0.17 340)   derived
 point accent    at oklch(80% 0.16 155)   derived
 point paddle    at oklch(93% 0.10 340)   derived
 point ball      at oklch(93% 0.09 155)   derived
-point brick1    at oklch(80% 0.15 15)    derived
-point brick2    at oklch(80% 0.15 75)    derived
-point brick3    at oklch(80% 0.15 245)   derived
-point brick4    at oklch(80% 0.15 305)   derived
+point brick1    at oklch(80% 0.15 10)    derived
+point brick2    at oklch(80% 0.15 70)    derived
+point brick3    at oklch(80% 0.15 130)   derived
+point brick4    at oklch(80% 0.15 190)   derived
+point brick5    at oklch(80% 0.15 250)   derived
+point brick6    at oklch(80% 0.15 310)   derived
 point gravity   at oklch(80% 0.15 115)   derived
 point portal    at oklch(80% 0.15 205)   derived
 point danger    at oklch(80% 0.16 25)    derived
@@ -84,6 +86,8 @@ gamut brick1    <= 0 weight 30
 gamut brick2    <= 0 weight 30
 gamut brick3    <= 0 weight 30
 gamut brick4    <= 0 weight 30
+gamut brick5    <= 0 weight 30
+gamut brick6    <= 0 weight 30
 gamut gravity   <= 0 weight 30
 gamut portal    <= 0 weight 30
 gamut danger    <= 0 weight 30
@@ -140,23 +144,31 @@ L ball = focalL weight 0.3
 C ball = 0.09 weight 1.5
 contrast ball canvas >= 7 weight 5
 
-# brick chord (vivid harmonic spectrum distributed around brand)
-dH brand brick1 = 35
-dH brand brick2 = 95
-dH brand brick3 = -95
-dH brand brick4 = -35
+# brick chord (6-color hexagonal harmonic spectrum distributed every 60° around brand)
+dH brand brick1 = 30
+dH brand brick2 = 90
+dH brand brick3 = 150
+dH brand brick4 = -150
+dH brand brick5 = -90
+dH brand brick6 = -30
 lock L brand brick1 weight 0.5
 lock L brand brick2 weight 0.5
 lock L brand brick3 weight 0.5
 lock L brand brick4 weight 0.5
+lock L brand brick5 weight 0.5
+lock L brand brick6 weight 0.5
 C brick1 = brickC weight 2
 C brick2 = brickC weight 2
 C brick3 = brickC weight 2
 C brick4 = brickC weight 2
+C brick5 = brickC weight 2
+C brick6 = brickC weight 2
 contrast brick1 canvas >= 4.5 weight 4
 contrast brick2 canvas >= 4.5 weight 4
 contrast brick3 canvas >= 4.5 weight 4
 contrast brick4 canvas >= 4.5 weight 4
+contrast brick5 canvas >= 4.5 weight 4
+contrast brick6 canvas >= 4.5 weight 4
 
 # special rule indicators
 dH brand gravity = 135
@@ -201,10 +213,12 @@ theme synthwave {
   accent      at oklch(80% 0.16 155)
   paddle      at oklch(93% 0.10 340)
   ball        at oklch(93% 0.09 155)
-  brick1      at oklch(80% 0.15 15)
-  brick2      at oklch(80% 0.15 75)
-  brick3      at oklch(80% 0.15 245)
-  brick4      at oklch(80% 0.15 305)
+  brick1      at oklch(80% 0.15 10)
+  brick2      at oklch(80% 0.15 70)
+  brick3      at oklch(80% 0.15 130)
+  brick4      at oklch(80% 0.15 190)
+  brick5      at oklch(80% 0.15 250)
+  brick6      at oklch(80% 0.15 310)
   gravity     at oklch(80% 0.15 115)
   portal      at oklch(80% 0.15 205)
 }
@@ -229,10 +243,12 @@ theme blueprint {
   accent      at oklch(82% 0.15 253)
   paddle      at oklch(93% 0.10 78)
   ball        at oklch(93% 0.09 253)
-  brick1      at oklch(82% 0.15 113)
-  brick2      at oklch(82% 0.15 173)
-  brick3      at oklch(82% 0.15 343)
-  brick4      at oklch(82% 0.15 43)
+  brick1      at oklch(82% 0.15 108)
+  brick2      at oklch(82% 0.15 168)
+  brick3      at oklch(82% 0.15 228)
+  brick4      at oklch(82% 0.15 288)
+  brick5      at oklch(82% 0.15 348)
+  brick6      at oklch(82% 0.15 48)
   gravity     at oklch(82% 0.15 213)
   portal      at oklch(82% 0.15 303)
 }
@@ -257,10 +273,12 @@ theme forest {
   accent      at oklch(82% 0.15 303)
   paddle      at oklch(93% 0.10 128)
   ball        at oklch(93% 0.09 303)
-  brick1      at oklch(82% 0.15 163)
-  brick2      at oklch(82% 0.15 223)
-  brick3      at oklch(82% 0.15 33)
-  brick4      at oklch(82% 0.15 93)
+  brick1      at oklch(82% 0.15 158)
+  brick2      at oklch(82% 0.15 218)
+  brick3      at oklch(82% 0.15 278)
+  brick4      at oklch(82% 0.15 338)
+  brick5      at oklch(82% 0.15 38)
+  brick6      at oklch(82% 0.15 98)
   gravity     at oklch(82% 0.15 263)
   portal      at oklch(82% 0.15 353)
 }
@@ -285,10 +303,12 @@ theme rosewood {
   accent      at oklch(81% 0.15 209)
   paddle      at oklch(93% 0.10 34)
   ball        at oklch(93% 0.09 209)
-  brick1      at oklch(81% 0.15 69)
-  brick2      at oklch(81% 0.15 129)
-  brick3      at oklch(81% 0.15 299)
-  brick4      at oklch(81% 0.15 359)
+  brick1      at oklch(81% 0.15 64)
+  brick2      at oklch(81% 0.15 124)
+  brick3      at oklch(81% 0.15 184)
+  brick4      at oklch(81% 0.15 244)
+  brick5      at oklch(81% 0.15 304)
+  brick6      at oklch(81% 0.15 4)
   gravity     at oklch(81% 0.15 169)
   portal      at oklch(81% 0.15 259)
 }
@@ -313,10 +333,12 @@ theme amberCrt {
   accent      at oklch(83% 0.15 261)
   paddle      at oklch(93% 0.10 86)
   ball        at oklch(93% 0.09 261)
-  brick1      at oklch(83% 0.15 121)
-  brick2      at oklch(83% 0.15 181)
-  brick3      at oklch(83% 0.15 351)
-  brick4      at oklch(83% 0.15 51)
+  brick1      at oklch(83% 0.15 116)
+  brick2      at oklch(83% 0.15 176)
+  brick3      at oklch(83% 0.15 236)
+  brick4      at oklch(83% 0.15 296)
+  brick5      at oklch(83% 0.15 356)
+  brick6      at oklch(83% 0.15 56)
   gravity     at oklch(83% 0.15 221)
   portal      at oklch(83% 0.15 311)
 }
@@ -341,10 +363,12 @@ theme solstice {
   accent      at oklch(81% 0.15 223)
   paddle      at oklch(93% 0.10 48)
   ball        at oklch(93% 0.09 223)
-  brick1      at oklch(81% 0.15 83)
-  brick2      at oklch(81% 0.15 143)
-  brick3      at oklch(81% 0.15 313)
-  brick4      at oklch(81% 0.15 13)
+  brick1      at oklch(81% 0.15 78)
+  brick2      at oklch(81% 0.15 138)
+  brick3      at oklch(81% 0.15 198)
+  brick4      at oklch(81% 0.15 258)
+  brick5      at oklch(81% 0.15 318)
+  brick6      at oklch(81% 0.15 18)
   gravity     at oklch(81% 0.15 183)
   portal      at oklch(81% 0.15 273)
 }
@@ -376,10 +400,12 @@ theme terracotta {
   accent      at oklch(42% 0.14 79)
   paddle      at oklch(22% 0.11 264)
   ball        at oklch(22% 0.09 79)
-  brick1      at oklch(42% 0.15 299)
-  brick2      at oklch(42% 0.15 359)
-  brick3      at oklch(42% 0.14 169)
-  brick4      at oklch(42% 0.14 229)
+  brick1      at oklch(42% 0.15 294)
+  brick2      at oklch(42% 0.15 354)
+  brick3      at oklch(42% 0.14 54)
+  brick4      at oklch(42% 0.14 114)
+  brick5      at oklch(42% 0.14 174)
+  brick6      at oklch(42% 0.14 234)
   gravity     at oklch(42% 0.14 39)
   portal      at oklch(42% 0.14 129)
   danger      at oklch(42% 0.16 25)
@@ -413,10 +439,12 @@ theme matcha {
   accent      at oklch(42% 0.14 145)
   paddle      at oklch(22% 0.11 330)
   ball        at oklch(22% 0.09 145)
-  brick1      at oklch(42% 0.15 5)
-  brick2      at oklch(42% 0.14 65)
-  brick3      at oklch(42% 0.15 235)
-  brick4      at oklch(42% 0.15 295)
+  brick1      at oklch(42% 0.15 0)
+  brick2      at oklch(42% 0.14 60)
+  brick3      at oklch(42% 0.14 120)
+  brick4      at oklch(42% 0.14 180)
+  brick5      at oklch(42% 0.15 240)
+  brick6      at oklch(42% 0.15 300)
   gravity     at oklch(42% 0.14 105)
   portal      at oklch(42% 0.14 195)
   danger      at oklch(42% 0.16 25)
@@ -447,10 +475,12 @@ theme highContrast {
   accent      at oklch(86% 0.16 275)
   paddle      at oklch(95% 0.10 100)
   ball        at oklch(95% 0.09 275)
-  brick1      at oklch(86% 0.15 135)
-  brick2      at oklch(86% 0.15 195)
-  brick3      at oklch(86% 0.15 5)
-  brick4      at oklch(86% 0.15 65)
+  brick1      at oklch(86% 0.15 130)
+  brick2      at oklch(86% 0.15 190)
+  brick3      at oklch(86% 0.15 250)
+  brick4      at oklch(86% 0.15 310)
+  brick5      at oklch(86% 0.15 10)
+  brick6      at oklch(86% 0.15 70)
   gravity     at oklch(86% 0.15 235)
   portal      at oklch(86% 0.15 325)
 }
@@ -460,10 +490,10 @@ solver gauss-newton iterations 200 tolerance 1e-6`,
   preview: {
     html: `<h2>Chromatic Breakout</h2>
 <p>Dynamic OKLab palette solved by ThemeCAD.</p>
-<div class="card"><span class="chip b1"></span><span class="chip b2"></span><span class="chip b3"></span><span class="chip b4"></span></div>`,
+<div class="card"><span class="chip b1"></span><span class="chip b2"></span><span class="chip b3"></span><span class="chip b4"></span><span class="chip b5"></span><span class="chip b6"></span></div>`,
     css: `body { margin: 0; padding: 20px; background: var(--color-canvas); color: var(--color-text); font: 14px/1.5 system-ui, sans-serif; }
 .card { background: var(--color-surface-1); border: 1px solid var(--color-border); padding: 12px; border-radius: 8px; display: flex; gap: 8px; }
 .chip { width: 32px; height: 18px; border-radius: 4px; display: inline-block; }
-.b1 { background: var(--color-brick-1); } .b2 { background: var(--color-brick-2); } .b3 { background: var(--color-brick-3); } .b4 { background: var(--color-brick-4); }`,
+.b1 { background: var(--color-brick-1); } .b2 { background: var(--color-brick-2); } .b3 { background: var(--color-brick-3); } .b4 { background: var(--color-brick-4); } .b5 { background: var(--color-brick-5); } .b6 { background: var(--color-brick-6); }`,
   },
 };

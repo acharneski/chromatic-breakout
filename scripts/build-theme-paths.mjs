@@ -32,6 +32,8 @@ const TOKEN_KEYS = [
   'brick2',
   'brick3',
   'brick4',
+  'brick5',
+  'brick6',
   'gravity',
   'portal',
   'danger',
@@ -82,7 +84,7 @@ function isHealthyKeyframe(tokens) {
   if (wcagContrast(tokens.text, tokens.surface1) < 5.0) return false;
   if (wcagContrast(tokens.paddle, tokens.canvas) < 6.0) return false;
   if (Math.hypot(tokens.canvas[1], tokens.canvas[2]) < 0.045) return false;
-  for (const b of ['brick1', 'brick2', 'brick3', 'brick4']) {
+  for (const b of ['brick1', 'brick2', 'brick3', 'brick4', 'brick5', 'brick6']) {
     if (wcagContrast(tokens[b], tokens.canvas) < 4.0) return false;
   }
   return true;

@@ -1,50 +1,175 @@
-setcpm(116 / 4);
+// Chromatic Breakout — Cosmic Synthwave Arcade Soundtrack (A minor, 118 BPM)
+setcpm(118 / 4);
 
+// --- Global soundtrack parameters ---
 const filterHz = param('cutoff', 1200, 350, 4200);
 const spaceAmt = param('space', 0.28, 0.05, 0.72);
 const energyLvl = param('energy', 0.45, 0.15, 0.95);
 const tensionLvl = param('tension', 0.2, 0.1, 0.9);
 
-drums: s('bd(3,8), [~ sd]*2, hh*8')
-  .gain(0.62)
-  .room(0.12);
+// --- Foreground ball track parameters (position, motion, multiball, powerup rotation & FX) ---
+const ballPan = param('ballPan', 0.5, 0.08, 0.92);
+const ballDegree = param('ballDegree', 0, -2, 7);
+const ballLpf = param('ballLpf', 2100, 450, 6200);
+const ballLpq = param('ballLpq', 2, 0.5, 12);
+const ballRoom = param('ballRoom', 0.24, 0.05, 0.85);
+const ballPly = param('ballPly', 1, 1, 2);
+const ballUnison = param('ballUnison', 1, 1, 3);
+const ballDetune = param('ballDetune', 0, 0, 35);
+const ballDelay = param('ballDelay', 0.14, 0, 0.82);
+const ballDelayTime = param('ballDelayTime', 0.1875, 0.08, 0.5);
+const ballDelayFb = param('ballDelayFb', 0.22, 0, 0.75);
+const ballFm = param('ballFm', 0.9, 0, 4.5);
+const ballVib = param('ballVib', 0, 0, 10);
+const ballVibDepth = param('ballVibDepth', 0, 0, 1.2);
+const ballTrem = param('ballTrem', 0, 0, 10);
+const ballTremDepth = param('ballTremDepth', 0, 0, 0.85);
+const ballShape = param('ballShape', 0, 0, 0.75);
+const ballRingFreq = param('ballRingFreq', 0, 0, 880);
+const ballFshift = param('ballFshift', 0, -300, 300);
 
-bass: note('<d2 d2 f2 c2 bb1 bb1 a1 a1>')
+// Rotating base-voice crossfade weights (cycled on each powerup pickup)
+const ballV0 = param('ballV0', 0.34, 0, 0.65); // Cosmic Glass Bell
+const ballV1 = param('ballV1', 0, 0, 0.65); // Synthwave Brass
+const ballV2 = param('ballV2', 0, 0, 0.65); // Neon Pulse
+const ballV3 = param('ballV3', 0, 0, 0.65); // Tube Lead
+
+// Multiball stereo echo / multiplication layer gain
+const multiGain = param('multiGain', 0, 0, 0.42);
+
+// --- Backing bed (orbit 0): Cosmic Synthwave ---
+// Four-on-the-floor kick, gated-reverb 80s snare, driving 16th-note hats
+drums: stack(
+  s('bd*4').curve('soft').drive(6).gain(0.56),
+  s('~ sd ~ sd').room(0.42).size(0.6).gain(0.42),
+  s('hh*16').hpf(7200).gain('[.18 .08 .14 .08]*4')
+)
+  .orbit(0)
+  .every(8, (p) => p.within(0.75, 1, (x) => x.ply(2)));
+
+// Classic 80s Moog-style octave-pumping bass (Am -> F -> C -> G)
+bass: note('<[a1 a2]*4 [f1 f2]*4 [c2 c3]*4 [g1 g2]*4>')
   .s('sawtooth')
+  .orbit(0)
   .lpf(filterHz)
-  .lpq(3)
-  .attack(0.01)
-  .decay(0.22)
-  .sustain(0.4)
-  .release(0.18)
-  .gain(0.46);
+  .lpq(3.2)
+  .lpenv(1.8)
+  .lpdecay(0.11)
+  .attack(0.005)
+  .decay(0.14)
+  .sustain(0.24)
+  .release(0.08)
+  .gain(0.4);
 
-chords: note('<[d3,f3,a3,c4] [f3,a3,c4,e4] [g3,bb3,d4,f4] [a3,c4,e4,g4]>')
-  .s('triangle')
-  .lpf(1900)
-  .attack(0.08)
-  .release(0.55)
+// Lush wide Juno-style unison saw pad
+chords: note('<[a3,c4,e4,g4] [f3,a3,c4,e4] [c3,e3,g3,b3] [g3,b3,d4,f#4]>')
+  .s('sawtooth')
+  .unison(3)
+  .detune(14)
+  .orbit(0)
+  .lpf(1650)
+  .attack(0.18)
+  .sustain(0.72)
+  .release(0.85)
   .room(spaceAmt)
-  .gain(0.26)
+  .size(0.75)
+  .gain(0.16)
   .slow(2);
 
-arp: n('<0 2 4 7 6 4 2 1>*2')
-  .scale('D:minor')
-  .s('sine')
-  .lpf(filterHz)
-  .delay(0.28)
-  .delaytime(0.25)
-  .delayfeedback(0.32)
-  .pan(sine.range(0.2, 0.8).slow(6))
-  .gain(energyLvl)
-  .every(4, (p) => p.rev());
-
-tension: n('<7 5 7 8>*2')
-  .scale('D:minor')
-  .s('triangle')
+// Urgent neon laser-arpeggio tension pulse in A minor
+tension: n('<4 7 9 7 4 7 11 9>*2')
+  .scale('A4:minor')
+  .s('square')
+  .pw(0.22)
+  .orbit(0)
   .lpf(filterHz)
   .room(spaceAmt)
-  .attack(0.02)
-  .release(0.18)
+  .attack(0.004)
+  .decay(0.1)
+  .sustain(0.06)
+  .release(0.12)
   .gain(tensionLvl)
+  .velocity(0.42)
   .slow(2);
+
+// --- Foreground Ball Track (orbit 1) ---
+// Rotating A-minor synthwave lead whose pitch, pan, density, timbre, and DSP FX
+// respond live to the ball and active powerups.
+const ballMotif = n('0 4 7 9 7 4 2 5')
+  .iter(4)
+  .add(ballDegree)
+  .scale('A4:minor')
+  .ply(ballPly);
+
+const ballFx = (x) =>
+  x
+    .orbit(1)
+    .unison(ballUnison)
+    .detune(ballDetune)
+    .lpf(ballLpf)
+    .lpq(ballLpq)
+    .pan(ballPan)
+    .room(ballRoom)
+    .delay(ballDelay)
+    .delaytime(ballDelayTime)
+    .delayfeedback(ballDelayFb)
+    .vib(ballVib)
+    .vibdepth(ballVibDepth)
+    .trem(ballTrem)
+    .tremdepth(ballTremDepth)
+    .shape(ballShape)
+    .ringmod(ballRingFreq)
+    .ringmix(0.28)
+    .fshift(ballFshift)
+    .attack(0.004)
+    .decay(0.15)
+    .sustain(0.1)
+    .release(0.14);
+
+ball: stack(
+  // Voice 0: Cosmic Glass Bell (bright triangle + glass timbre + bell FM)
+  ballMotif.s('triangle').timbre('glass').fm(ballFm).fmh(2.76).ballFx().gain(ballV0),
+  // Voice 1: Synthwave Brass (bright saw with punchy brass filter envelope)
+  ballMotif.s('sawtooth').timbre('bright').lpenv(2.4).lpattack(0.015).lpdecay(0.16).ballFx().gain(ballV1),
+  // Voice 2: Neon Pulse (narrow PWM square with crisp pitch kick)
+  ballMotif.s('square').pw(0.2).penv(2).pdecay(0.025).lpenv(1.8).lpdecay(0.11).ballFx().gain(ballV2),
+  // Voice 3: Tube Lead (warm tube-driven sawtooth)
+  ballMotif.s('sawtooth').curve('tube').drive(10).peak(4).peakfreq(1500).ballFx().gain(ballV3)
+);
+
+// --- Multiball Echo / Multiplication Layer (orbit 2) ---
+multiball: n('<[0 4 7 9] [7 4 2 5]>')
+  .iter(4)
+  .add(ballDegree)
+  .scale('A4:minor')
+  .off(1 / 8, (x) => x.add(7).pan(0.84))
+  .s('triangle')
+  .timbre('glass')
+  .orbit(2)
+  .lpf(ballLpf)
+  .pan(0.18)
+  .delay(0.58)
+  .delaytime(ballDelayTime)
+  .delayfeedback(0.54)
+  .room(0.42)
+  .attack(0.004)
+  .decay(0.13)
+  .sustain(0.06)
+  .release(0.15)
+  .gain(multiGain);
+
+// Shimmering tubular-bell sparkle riding with combo/energy
+sparkle: n('<0 ~ 4 ~ 7 ~ 9 ~>')
+  .scale('A5:minor pentatonic')
+  .s('sine')
+  .fm(1.6)
+  .fmh(2.76)
+  .orbit(0)
+  .lpf(filterHz)
+  .pan(sine.range(0.22, 0.78).slow(6))
+  .attack(0.004)
+  .decay(0.16)
+  .sustain(0)
+  .release(0.18)
+  .gain(energyLvl)
+  .velocity(0.32);

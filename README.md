@@ -15,12 +15,13 @@ Rather than picking a single static palette, Chromatic Breakout treats nine Them
 
 As you play, the renderer and HUD continuously interpolate along graph edges in OKLab space so contrast stays legible even mid-transition:
 
-- **Level biomes** anchor each stage in its own pair or triad of palettes that gently drift over time.
-- **Combo momentum** pulls the spectrum toward higher-energy neighboring vertices and speeds up traversal.
-- **Danger proximity** smoothly warms the arena toward Rosewood as advancing blocks approach the paddle line.
-- **Prism bricks** trigger an immediate chromatic leap to a new neighboring vertex in the graph.
+- **Level biomes** anchor each stage in its own pair or triad of palettes that drift over time, with a 6-color hexagonal brick chord solved per theme.
+- **Paddle bounces** smoothly transition to a neighboring palette (left/right edge hits steer direction around the graph) with a subtle chromatic ripple.
+- **Combo momentum & surges** accelerate traversal, pull toward higher-energy vertices, and trigger a chromatic surge every 5× combo.
+- **Danger proximity** smoothly warms the arena toward Rosewood (or Terracotta in light themes) as advancing blocks approach the paddle line.
+- **Prism bricks, Nova blasts & wrap portals** trigger immediate smooth chromatic glides and color-wave pulses across the arena.
 
-Open the **Spectrum** menu in the top bar at any time to jump to a specific theme or enable **Lock Theme** to disable dynamic drift (including a dedicated High Contrast preset).
+Open the **Spectrum** menu in the top bar at any time to jump to a specific theme or enable **Lock Theme** to disable dynamic drift (including a dedicated High Contrast preset). For constraint rules, OKLCH interpolation, and graph details, see [ThemeCAD & Tartlet Architecture](./docs/tartlet-and-themecad.md#part-1-themecad--constraint-solved-perceptual-color).
 
 ## Adaptive Tartlet audio
 
@@ -28,7 +29,7 @@ Audio unlocks on your first click or keypress and runs entirely in the browser:
 
 - The background soundtrack is driven by a live `<tartlet-player>` instance whose `cutoff`, `energy`, `space`, and `tension` parameters update continuously from gameplay state — opening up as combos climb, darkening during Time Dilation, widening through wrap portals, and building tension as blocks close in.
 - A procedural Web Audio SFX layer adds pitch-scaled combo hits, prism chimes, nova blasts, portal warps, and a continuous hum that tracks gravity-well pull.
-- Click **Synth** in the header to open the live Tartlet drawer and watch (or tweak) the adaptive soundtrack while you play, or press `M` to toggle sound.
+- Click **Synth** in the header to open the live Tartlet drawer and watch (or tweak) the adaptive soundtrack while you play, or press `M` to toggle sound. For parameter formulas, procedural SFX synthesis, and the ThemeCAD ↔ Tartlet styling bridge, see [ThemeCAD & Tartlet Architecture](./docs/tartlet-and-themecad.md#part-2-tartlet--adaptive-soundtrack--procedural-sfx).
 
 ## Special rules & mechanics
 
@@ -63,5 +64,12 @@ Clearing Level 10 transitions seamlessly into the **Endless Chromatic Loop**, cy
 - **Launch Ball / Start**: Click, tap, `Space`, or `Enter`
 - **Pause / Resume**: `P` or `Esc`
 - **Mute / Unmute**: `M`
+
+## Architecture & Technical Docs
+
+For a deep dive into how Chromatic Breakout integrates **ThemeCAD** (constraint-solved OKLab palettes, `theme-paths.js`, and live `ChromaticGraph` interpolation) and **Tartlet** (adaptive `soundtrack.tartlet` parameter steering, headless procedural SFX, and CSS token bridging), plus CLI commands (`solve:theme`, `solve:paths`, `check:audio`), read:
+
+- **[ThemeCAD & Tartlet Architecture (Markdown)](./docs/tartlet-and-themecad.md)**
+- **[Interactive ThemeCAD-Styled Guide (HTML)](./docs/tartlet-and-themecad.html)** — also linked directly from the **Docs** button, **Spectrum** menu, and **Synth** drawer in the game UI.
 
 No build step or external backend is required — Chromatic Breakout runs entirely client-side in any modern web browser.
