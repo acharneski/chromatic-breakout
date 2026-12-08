@@ -25,8 +25,10 @@ const TOKEN_MAP = {
   textMuted: '--color-text-muted',
   border: '--color-border',
   brand: '--color-brand',
+  brandHover: '--color-brand-hover',
   link: '--color-link',
   accent: '--color-accent',
+  onAccent: '--color-on-accent',
   paddle: '--color-paddle',
   ball: '--color-ball',
   brick1: '--color-brick-1',
@@ -38,6 +40,7 @@ const TOKEN_MAP = {
   gravity: '--color-gravity',
   portal: '--color-portal',
   danger: '--color-danger',
+  warning: '--color-warning',
   success: '--color-success',
 };
 
@@ -47,15 +50,17 @@ const TOKEN_KEYS = Object.keys(TOKEN_MAP);
 // Cross-polarity (dark <-> light) transitions are forbidden because the WCAG
 // contrast manifold is topologically disconnected across mid-gray.
 const GRAPH_EDGES = {
-  synthwave: ['blueprint', 'solstice', 'forest', 'rosewood'],
-  blueprint: ['synthwave', 'solstice', 'amberCrt', 'forest'],
-  forest: ['synthwave', 'solstice', 'blueprint', 'amberCrt'],
+  mainMenu: ['synthwave', 'hydroZone', 'solstice', 'jungleBiome'],
+  synthwave: ['hydroZone', 'solstice', 'jungleBiome', 'rosewood', 'mainMenu'],
+  hydroZone: ['synthwave', 'solstice', 'amberCrt', 'jungleBiome', 'mainMenu'],
+  jungleBiome: ['synthwave', 'solstice', 'hydroZone', 'amberCrt', 'mainMenu'],
   rosewood: ['synthwave', 'amberCrt', 'solstice'],
-  amberCrt: ['rosewood', 'blueprint', 'forest', 'solstice'],
-  solstice: ['synthwave', 'blueprint', 'forest', 'rosewood', 'amberCrt'],
-  terracotta: ['matcha'],
-  matcha: ['terracotta'],
-  highContrast: ['synthwave', 'blueprint'],
+  amberCrt: ['rosewood', 'hydroZone', 'jungleBiome', 'solstice'],
+  solstice: ['synthwave', 'hydroZone', 'jungleBiome', 'rosewood', 'amberCrt', 'mainMenu'],
+  newGame: ['questLog', 'powerUp'],
+  questLog: ['powerUp', 'newGame'],
+  powerUp: ['questLog', 'newGame'],
+  hardcoreMode: ['mainMenu', 'synthwave', 'hydroZone'],
 };
 
 const MAX_SMOOTH_KEYFRAME_STEP = 0.25;
@@ -113,7 +118,7 @@ export class ChromaticGraph {
 
     this.locked = false;
     this.lockedThemeId = defaultTheme;
-    this.biomeNodes = ['synthwave', 'blueprint'];
+    this.biomeNodes = ['synthwave', 'hydroZone'];
     this.activeVertex = defaultTheme;
     this.targetVertex = this.biomeNodes[1] || defaultTheme;
     this.edgeProgress = 0;
@@ -214,11 +219,11 @@ export class ChromaticGraph {
     this.edgeProgress = 0;
     this._fromPalette = null;
     applyTheme(id);
-    if (this.locked) {
-      this._setPaletteFromNode(id);
-      this._clearInlineOverrides();
-    } else {
-      this._setPaletteFromNode(id);
+    this._setPaletteFromNode(id);
+    this._clearInlineOverrides();
+    const node = this.nodes.get(id);
+    if (node && typeof document !== 'undefined') {
+      document.documentElement.dataset.themeScheme = node.colorScheme;
     }
   }
 
@@ -462,8 +467,8 @@ export class ChromaticGraph {
 
     // Polarity-matched reactive targets so danger/combo never pull light themes into mid-gray
     const isLight = basePalette.canvas.L > 0.55;
-    const dangerNode = this.nodes.get(isLight ? 'terracotta' : 'rosewood') || this.nodes.get(defaultTheme);
-    const highEnergyNode = this.nodes.get(isLight ? 'matcha' : 'synthwave') || dangerNode;
+    const dangerNode = this.nodes.get(isLight ? 'questLog' : 'rosewood') || this.nodes.get(defaultTheme);
+    const highEnergyNode = this.nodes.get(isLight ? 'powerUp' : 'synthwave') || dangerNode;
 
     const wDanger = this.dangerWeight * 0.55;
     const wCombo = this.comboEnergy * 0.28;
@@ -499,7 +504,9 @@ export class ChromaticGraph {
         rootStyle.setProperty(TOKEN_MAP[key], this.css[key]);
       }
       // Keep native UI controls legible based on canvas lightness
-      rootStyle.colorScheme = this.current.canvas.L > 0.55 ? 'light' : 'dark';
+      const scheme = this.current.canvas.L > 0.55 ? 'light' : 'dark';
+      rootStyle.colorScheme = scheme;
+      document.documentElement.dataset.themeScheme = scheme;
     }
   }
 

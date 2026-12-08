@@ -1,19 +1,16 @@
-import { themes, defaultTheme, applyTheme } from '../themes.js';
+import { themes, applyTheme } from '../themes.js';
+import { createThemeSync } from '../src/color/themeSync.js';
 
 const selectEl = document.getElementById('doc-theme-select');
 const gridEl = document.getElementById('theme-swatch-grid');
 
-function setActiveTheme(id) {
-  const valid = themes.some((t) => t.id === id) ? id : defaultTheme;
+let themeSync;
+
+function updateUi(valid) {
   applyTheme(valid);
   const chosen = themes.find((t) => t.id === valid);
   if (chosen) {
     document.documentElement.style.colorScheme = chosen.colorScheme;
-  }
-  try {
-    localStorage.setItem('chromatic-theme', valid);
-  } catch {
-    // Ignore storage errors in restricted contexts
   }
   if (selectEl) selectEl.value = valid;
   if (gridEl) {
@@ -24,13 +21,6 @@ function setActiveTheme(id) {
 }
 
 function init() {
-  let saved = defaultTheme;
-  try {
-    saved = localStorage.getItem('chromatic-theme') || defaultTheme;
-  } catch {
-    saved = defaultTheme;
-  }
-
   if (selectEl) {
     selectEl.innerHTML = '';
     for (const t of themes) {
@@ -40,7 +30,7 @@ function init() {
       selectEl.append(opt);
     }
     selectEl.addEventListener('change', (e) => {
-      setActiveTheme(e.target.value);
+      themeSync.select(e.target.value);
     });
   }
 
@@ -70,12 +60,17 @@ function init() {
       }
 
       card.append(head, bar);
-      card.addEventListener('click', () => setActiveTheme(t.id));
+      card.addEventListener('click', () => themeSync.select(t.id));
       gridEl.append(card);
     }
   }
 
-  setActiveTheme(saved);
+  themeSync = createThemeSync({
+    gameId: 'chromatic-breakout',
+    themes,
+    legacyStorageKeys: ['chromatic-theme'],
+    onApply: (themeId) => updateUi(themeId),
+  });
 }
 
 init();

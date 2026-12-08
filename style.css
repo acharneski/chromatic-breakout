@@ -4,6 +4,26 @@
   box-sizing: border-box;
 }
 
+:root,
+[data-theme-scheme='dark'],
+[data-theme='mainMenu'],
+[data-theme='hardcoreMode'],
+[data-theme='synthwave'],
+[data-theme='hydroZone'],
+[data-theme='jungleBiome'],
+[data-theme='rosewood'],
+[data-theme='amberCrt'],
+[data-theme='solstice'] {
+  color-scheme: dark;
+}
+
+[data-theme-scheme='light'],
+[data-theme='newGame'],
+[data-theme='questLog'],
+[data-theme='powerUp'] {
+  color-scheme: light;
+}
+
 html,
 body {
   margin: 0;

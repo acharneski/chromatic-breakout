@@ -24,8 +24,10 @@ const TOKEN_KEYS = [
   'textMuted',
   'border',
   'brand',
+  'brandHover',
   'link',
   'accent',
+  'onAccent',
   'paddle',
   'ball',
   'brick1',
@@ -37,16 +39,17 @@ const TOKEN_KEYS = [
   'gravity',
   'portal',
   'danger',
+  'warning',
   'success',
 ];
 
 // Cross-polarity (dark <-> light) edges solved via ThemeCAD adaptive path interpolation.
 // Same-polarity edges interpolate smoothly in polar OKLCH directly between solved endpoints.
 const CROSS_POLARITY_EDGES = [
-  ['blueprint', 'matcha'],
-  ['amberCrt', 'terracotta'],
-  ['rosewood', 'terracotta'],
-  ['forest', 'matcha'],
+  ['hydroZone', 'powerUp'],
+  ['amberCrt', 'questLog'],
+  ['rosewood', 'questLog'],
+  ['jungleBiome', 'powerUp'],
 ];
 
 function oklabToLin(c) {

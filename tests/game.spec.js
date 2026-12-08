@@ -54,20 +54,20 @@ test.describe('Chromatic Breakout E2E Suite', () => {
     expect(failedResponses).toEqual([]);
   });
 
-  test('Spectrum theme picker lists all 9 ThemeCAD themes and supports Lock Theme', async ({ page }) => {
+  test('Spectrum theme picker lists all 11 ThemeCAD themes and supports Lock Theme', async ({ page }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
     await page.locator('.theme-dropdown summary').click();
     const options = page.locator('#theme-list .theme-option');
-    await expect(options).toHaveCount(9);
+    await expect(options).toHaveCount(11);
 
-    // Select a light theme (Terracotta) and lock it
+    // Select a light theme (Quest Log) and lock it
     await page.locator('#toggle-lock-theme').check();
-    await page.locator('.theme-option[data-theme-id="terracotta"]').click();
+    await page.locator('.theme-option[data-theme-id="questLog"]').click();
 
     const statusLabel = await page.evaluate(() => window.__chromatic.colorGraph.getStatusLabel());
-    expect(statusLabel).toContain('Terracotta');
+    expect(statusLabel).toContain('Quest Log');
     expect(statusLabel).toContain('Locked');
 
     // Unlock and verify dynamic drift works
@@ -378,8 +378,8 @@ test.describe('Chromatic Breakout E2E Suite', () => {
       const afterPaddleTarget = cg.targetVertex;
 
       // Verify forbidden cross-polarity biome is rejected and replaced with a smooth neighbor
-      cg.setBiome(['blueprint', 'matcha']);
-      const forbiddenAllowed = cg.isTransitionAllowed('blueprint', 'matcha');
+      cg.setBiome(['hydroZone', 'powerUp']);
+      const forbiddenAllowed = cg.isTransitionAllowed('hydroZone', 'powerUp');
       const resolvedTarget = cg.targetVertex;
 
       return {
@@ -411,7 +411,7 @@ test.describe('Chromatic Breakout E2E Suite', () => {
     expect(report.paddleChangedTarget).toBe(true);
     expect(report.paddleJump).toBeLessThan(0.01);
     expect(report.forbiddenAllowed).toBe(false);
-    expect(report.resolvedTarget).not.toBe('matcha');
+    expect(report.resolvedTarget).not.toBe('powerUp');
     expect(pageErrors).toEqual([]);
   });
 
@@ -440,13 +440,13 @@ test.describe('Chromatic Breakout E2E Suite', () => {
     await docsLink.click();
     await expect(page).toHaveURL(/\/docs\/tartlet-and-themecad\.html$/);
     await expect(page.locator('h1')).toContainText('ThemeCAD & Tartlet');
-    await expect(page.locator('#theme-swatch-grid .swatch-card')).toHaveCount(9);
+    await expect(page.locator('#theme-swatch-grid .swatch-card')).toHaveCount(11);
 
-    await page.locator('#theme-swatch-grid .swatch-card[data-theme-id="matcha"]').click();
+    await page.locator('#theme-swatch-grid .swatch-card[data-theme-id="powerUp"]').click();
     const appliedTheme = await page.evaluate(() =>
       document.documentElement.getAttribute('data-theme')
     );
-    expect(appliedTheme).toBe('matcha');
+    expect(appliedTheme).toBe('powerUp');
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);

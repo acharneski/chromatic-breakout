@@ -1,5 +1,6 @@
-import { themes, defaultTheme } from '../themes.js';
+import { themes } from '../themes.js';
 import { ChromaticGraph } from './color/chromaticGraph.js';
+import { createThemeSync } from './color/themeSync.js';
 import { AudioManager } from './audio/audioManager.js';
 import { GameLoop } from './engine/loop.js';
 import { GameRenderer } from './render/renderer.js';
@@ -54,17 +55,20 @@ motionMedia.addEventListener('change', (e) => {
 audio.loadSoundtrack('./audio/soundtrack.tartlet');
 
 // Build extensible theme switcher dynamically from ThemeCAD's themes.js manifest
-function buildThemePicker() {
-  const saved = localStorage.getItem('chromatic-theme') || defaultTheme;
-  colorGraph.selectTheme(saved);
+let themeSync;
+function updateThemePickerActive(activeId) {
+  for (const el of themeMenu.querySelectorAll('.theme-option')) {
+    el.classList.toggle('active', el.dataset.themeId === activeId);
+  }
+}
 
+function buildThemePicker() {
   themeMenu.innerHTML = '';
   for (const t of themes) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'theme-option';
     btn.dataset.themeId = t.id;
-    if (t.id === saved) btn.classList.add('active');
 
     const chips = document.createElement('span');
     chips.className = 'theme-chips';
@@ -79,14 +83,20 @@ function buildThemePicker() {
 
     btn.append(chips, label);
     btn.addEventListener('click', () => {
-      localStorage.setItem('chromatic-theme', t.id);
-      colorGraph.selectTheme(t.id);
-      for (const el of themeMenu.querySelectorAll('.theme-option')) {
-        el.classList.toggle('active', el.dataset.themeId === t.id);
-      }
+      themeSync.select(t.id);
     });
     themeMenu.append(btn);
   }
+
+  themeSync = createThemeSync({
+    gameId: 'chromatic-breakout',
+    themes,
+    legacyStorageKeys: ['chromatic-theme'],
+    onApply: (themeId) => {
+      colorGraph.selectTheme(themeId);
+      updateThemePickerActive(themeId);
+    },
+  });
 }
 buildThemePicker();
 
@@ -262,4 +272,4 @@ syncOverlay(game);
 loop.start();
 
 // Expose state for automated Playwright testing and inspection
-window.__chromatic = { game, colorGraph, audio };
+window.__chromatic = { game, colorGraph, audio, themeSync };
