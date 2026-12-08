@@ -2,6 +2,8 @@ import { themes } from '../themes.js';
 import { ChromaticGraph } from './color/chromaticGraph.js';
 import { createThemeSync } from './color/themeSync.js';
 import { AudioManager } from './audio/audioManager.js';
+import { createAudioSync } from './audio/audioSync.js';
+import { createUrlSettings, parsers } from './urlSettings.js';
 import { GameLoop } from './engine/loop.js';
 import { GameRenderer } from './render/renderer.js';
 import { GameState } from './game/state.js';
@@ -38,6 +40,33 @@ const lockThemeToggle = document.getElementById('toggle-lock-theme');
 const colorGraph = new ChromaticGraph();
 const audio = new AudioManager(tartletPlayer);
 const renderer = new GameRenderer(canvas);
+
+// Site-wide audio preference sync (`cognotik:audio` + `cognotik:audiochange`)
+const audioSync = createAudioSync({
+  onApply: (prefs) => {
+    audio.applyPrefs(prefs);
+    muteBtn.textContent = prefs.muted ? 'Sound: Off' : 'Sound: On';
+    muteBtn.setAttribute('aria-pressed', String(prefs.muted));
+  },
+});
+
+// Linkable URL settings (`?level=`, `?lockTheme=1`)
+const urlSettings = createUrlSettings({
+  schema: {
+    level: {
+      default: 1,
+      parse: parsers.int(1, 99, 1),
+    },
+    lockTheme: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
+  },
+});
+const initialUrlSettings = urlSettings.read();
+let configuredStartLevel = initialUrlSettings.level;
+let urlSyncReady = false;
 
 // Respect prefers-reduced-motion
 const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -100,13 +129,36 @@ function buildThemePicker() {
 }
 buildThemePicker();
 
+if (initialUrlSettings.lockTheme) {
+  lockThemeToggle.checked = true;
+  colorGraph.setLocked(true);
+}
+
+if (configuredStartLevel !== 1) {
+  game.loadLevel(configuredStartLevel, 'title');
+}
+urlSyncReady = true;
+
 lockThemeToggle.addEventListener('change', (e) => {
   colorGraph.setLocked(e.target.checked);
+  urlSettings.write({ lockTheme: e.target.checked });
+});
+
+urlSettings.onNavigate((next) => {
+  lockThemeToggle.checked = next.lockTheme;
+  colorGraph.setLocked(next.lockTheme);
+  configuredStartLevel = next.level;
+  if (next.level !== game.levelNumber) {
+    game.loadLevel(next.level, game.phase === 'playing' ? 'playing' : 'title');
+  }
 });
 
 // Overlay management
 function syncOverlay(state = game) {
   const { phase, levelConfig, score, highScore } = state;
+  if (urlSyncReady) {
+    urlSettings.write({ level: state.levelNumber });
+  }
   if (phase === 'playing') {
     overlay.hidden = true;
     pauseBtn.textContent = 'Pause';
@@ -152,7 +204,7 @@ primaryBtn.addEventListener('click', async () => {
   primaryBtn.blur();
   await audio.unlockAndStartMusic();
   if (game.phase === 'title' || game.phase === 'gameOver') {
-    game.startNewGame(1);
+    game.startNewGame(configuredStartLevel);
   } else if (game.phase === 'paused') {
     game.togglePause();
   }
@@ -165,12 +217,10 @@ pauseBtn.addEventListener('click', () => {
 });
 
 muteBtn.addEventListener('click', async () => {
-  if (!audio.unlocked) {
+  const next = audioSync.toggleMute();
+  if (!next.muted && !audio.unlocked) {
     await audio.unlockAndStartMusic();
   }
-  const muted = audio.toggleMute();
-  muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
-  muteBtn.setAttribute('aria-pressed', String(muted));
 });
 
 audioDrawerBtn.addEventListener('click', () => {
@@ -194,7 +244,7 @@ canvas.addEventListener('pointerdown', async (e) => {
   updatePointerFromClient(e.clientX);
   await audio.unlockAndStartMusic();
   if (game.phase === 'title' || game.phase === 'gameOver') {
-    game.startNewGame(1);
+    game.startNewGame(configuredStartLevel);
   } else {
     game.launchBalls();
   }
@@ -214,15 +264,17 @@ window.addEventListener('keydown', async (e) => {
     e.preventDefault();
     await audio.unlockAndStartMusic();
     if (game.phase === 'title' || game.phase === 'gameOver') {
-      game.startNewGame(1);
+      game.startNewGame(configuredStartLevel);
     } else {
       game.launchBalls();
     }
   } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
     game.togglePause();
   } else if (e.key === 'm' || e.key === 'M') {
-    const muted = audio.toggleMute();
-    muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+    const next = audioSync.toggleMute();
+    if (!next.muted && !audio.unlocked) {
+      await audio.unlockAndStartMusic();
+    }
   }
 });
 
@@ -272,4 +324,4 @@ syncOverlay(game);
 loop.start();
 
 // Expose state for automated Playwright testing and inspection
-window.__chromatic = { game, colorGraph, audio, themeSync };
+window.__chromatic = { game, colorGraph, audio, themeSync, audioSync, urlSettings };

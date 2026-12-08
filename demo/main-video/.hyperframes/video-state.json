@@ -1,0 +1,428 @@
+{
+  "version": 1,
+  "historyId": "783aaa61-d3d1-4365-8aeb-d8d368e3702e",
+  "currentRevision": "e169f7aa-ccaf-4340-baff-160be365cdbd",
+  "pendingChanges": false,
+  "files": {
+    "build-composition.mjs": {
+      "hash": "cc29ca4491723a497cc5c9969a09fefb046438642e7d5e33b961ebf09db954ad",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/cc/cc29ca4491723a497cc5c9969a09fefb046438642e7d5e33b961ebf09db954ad"
+    },
+    "compositions/chapter-banner.html": {
+      "hash": "18871488a96112f41f39b876723ed20afcc5179a768a0b1ed290c549b669ab8e",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/18/18871488a96112f41f39b876723ed20afcc5179a768a0b1ed290c549b669ab8e"
+    },
+    "compositions/fx-overlay.html": {
+      "hash": "cd4cb1691055f7aa8de36477aed87fdc78683fe5cb4a5188448cd52026f88022",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/cd/cd4cb1691055f7aa8de36477aed87fdc78683fe5cb4a5188448cd52026f88022"
+    },
+    "compositions/generated/banner-1.html": {
+      "hash": "8b16dffeec5da67c2837ba63ce58656d78e7a85b885dc6f2d0e2fe328f51ffb7",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/8b/8b16dffeec5da67c2837ba63ce58656d78e7a85b885dc6f2d0e2fe328f51ffb7"
+    },
+    "compositions/generated/banner-2.html": {
+      "hash": "249d5fca7ed2bed040813afea9f64f413d4e046e70fe1daaac359bf7c411728e",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/24/249d5fca7ed2bed040813afea9f64f413d4e046e70fe1daaac359bf7c411728e"
+    },
+    "compositions/generated/banner-3.html": {
+      "hash": "6ae29b7d6d19a253bfe02827965e0a0a8229335da6fd3b08706297e7fe8eb7bf",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/6a/6ae29b7d6d19a253bfe02827965e0a0a8229335da6fd3b08706297e7fe8eb7bf"
+    },
+    "compositions/generated/banner-4.html": {
+      "hash": "f7415ccfb7bb4737face84fb8cffacc16852be72d2913297c119335127dcdfda",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/f7/f7415ccfb7bb4737face84fb8cffacc16852be72d2913297c119335127dcdfda"
+    },
+    "compositions/generated/banner-5.html": {
+      "hash": "d3ffd572f69bbc42cb8f513512381868732a34cbc921b5444c5b6c1475874520",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/d3/d3ffd572f69bbc42cb8f513512381868732a34cbc921b5444c5b6c1475874520"
+    },
+    "compositions/generated/fx-1-1.html": {
+      "hash": "ef55c3bbb3cec90f0ace6d55b972daf4eb22a3c891b6cfa6cc70259f7f879734",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/ef/ef55c3bbb3cec90f0ace6d55b972daf4eb22a3c891b6cfa6cc70259f7f879734"
+    },
+    "compositions/generated/fx-2-1.html": {
+      "hash": "b19f11cbf291c0dabe44afe5298f69f2d8ddee0502bc997e0ad3e93c2ee9a67a",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/b1/b19f11cbf291c0dabe44afe5298f69f2d8ddee0502bc997e0ad3e93c2ee9a67a"
+    },
+    "compositions/generated/fx-2-2.html": {
+      "hash": "e354d0d609ac9727fc6cca34f8092e0c34f3266e49cbea69a6c4f82b958604b3",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/e3/e354d0d609ac9727fc6cca34f8092e0c34f3266e49cbea69a6c4f82b958604b3"
+    },
+    "compositions/generated/fx-5-1.html": {
+      "hash": "ee37640219d86e78aa7a1991ee23d001d7457f7582129edafe682a4ca194abd1",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/ee/ee37640219d86e78aa7a1991ee23d001d7457f7582129edafe682a4ca194abd1"
+    },
+    "compositions/intro.html": {
+      "hash": "9dee75227e481ad3d4b274b79e9e3bca4debb18289fea455a0cda850979a1ea8",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/9d/9dee75227e481ad3d4b274b79e9e3bca4debb18289fea455a0cda850979a1ea8"
+    },
+    "compositions/outro.html": {
+      "hash": "c0374a67df06443384e32ce11d8b178c6c417db342090a0b73687aa44ba1dfd5",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/c0/c0374a67df06443384e32ce11d8b178c6c417db342090a0b73687aa44ba1dfd5"
+    },
+    "index.html": {
+      "hash": "1178798f128662dc777a21ede4a8c721ae18b6a08202c83d867be7cd669da3e0",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/11/1178798f128662dc777a21ede4a8c721ae18b6a08202c83d867be7cd669da3e0"
+    },
+    "render.sh": {
+      "hash": "cf11979c68eedffd8db6c96bf31e6d705b4e26a89cd553c4f06002eb9bc092da",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/cf/cf11979c68eedffd8db6c96bf31e6d705b4e26a89cd553c4f06002eb9bc092da"
+    },
+    "trailer.config.json": {
+      "hash": "0345334a024c8017ee9ccbaa7c0cf7bb8d5c97e6f52b9da1804ec6b055859af6",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/03/0345334a024c8017ee9ccbaa7c0cf7bb8d5c97e6f52b9da1804ec6b055859af6"
+    },
+    "assets/clips/01-first-light.mp4": {
+      "hash": "b99742ca8d73b0aa1e8103e336adcab35d5cdc6333281d2cb417e7ecac0db254",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/b9/b99742ca8d73b0aa1e8103e336adcab35d5cdc6333281d2cb417e7ecac0db254"
+    },
+    "assets/clips/02-chromatic-spectrum.mp4": {
+      "hash": "a663ff57c3ecd471816ec2afe2fff18f1bd8df72c34d2c7887977f2fe183fd20",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/a6/a663ff57c3ecd471816ec2afe2fff18f1bd8df72c34d2c7887977f2fe183fd20"
+    },
+    "assets/clips/03-physics-and-portals.mp4": {
+      "hash": "49398aea0736319b65b05d471311d32c1476edafcedbf9bcb5271920c7a6ce2d",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/49/49398aea0736319b65b05d471311d32c1476edafcedbf9bcb5271920c7a6ce2d"
+    },
+    "assets/clips/04-invaders-and-powerups.mp4": {
+      "hash": "339e8899b62f39f66e3ec0953b815a91084be9785dcafd21503506c4a686a528",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/33/339e8899b62f39f66e3ec0953b815a91084be9785dcafd21503506c4a686a528"
+    },
+    "assets/clips/05-adaptive-audio-and-docs.mp4": {
+      "hash": "a383e22fc282fb67e839fb3206fa28fd2e4aecd879529b5f7779f10de7edb48e",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/a3/a383e22fc282fb67e839fb3206fa28fd2e4aecd879529b5f7779f10de7edb48e"
+    }
+  },
+  "revisions": {
+    "86b4abe0-5643-4885-a7ff-8eaa05dae9c2": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796745438603,
+      "endedAt": 1796745438626,
+      "files": {
+        "build-composition.mjs": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/97/97a47a0ed17a61b85337461f9e5de941b2acc076e71ede0d5070f22cf1248c3b",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/cc/cc29ca4491723a497cc5c9969a09fefb046438642e7d5e33b961ebf09db954ad"
+        },
+        "compositions/chapter-banner.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/a0/a07b0d4023a9faf9b357bcfd86841314ea4a91c5b6510147754caf5ee3658dc5",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/18/18871488a96112f41f39b876723ed20afcc5179a768a0b1ed290c549b669ab8e"
+        },
+        "compositions/fx-overlay.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/a5/a5d1ee54c7a8187bc568a8a9a6c2b9026d0b6e5cc8e308dddfd8bcb9ec23a3ca",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/cd/cd4cb1691055f7aa8de36477aed87fdc78683fe5cb4a5188448cd52026f88022"
+        },
+        "compositions/generated/banner-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/d0/d09471555c20cb4475b4e7b795fed1ad6200d624ed05d5d34a1bb830e0a50e0a",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/8b/8b16dffeec5da67c2837ba63ce58656d78e7a85b885dc6f2d0e2fe328f51ffb7"
+        },
+        "compositions/generated/banner-2.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/78/789ad4cae72bdfd647f1a9306eb807a0f707b957de0035c54604f3685945b9f8",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/24/249d5fca7ed2bed040813afea9f64f413d4e046e70fe1daaac359bf7c411728e"
+        },
+        "compositions/generated/banner-3.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/69/69589f82b6475020b2e6d121b4a7c36f56a994d6feb38e836dc5ad8ac45b0b1c",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/6a/6ae29b7d6d19a253bfe02827965e0a0a8229335da6fd3b08706297e7fe8eb7bf"
+        },
+        "compositions/generated/banner-4.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/65/65f45df393be5beb374c826424ed6cb6b5a6a0e113fed118c131b9934183fa52",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/f7/f7415ccfb7bb4737face84fb8cffacc16852be72d2913297c119335127dcdfda"
+        },
+        "compositions/generated/banner-5.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/8d/8d07d2955902b0e51cae9f33ed82f5d66517ab8250f8e451b87717aa929f1c89",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/d3/d3ffd572f69bbc42cb8f513512381868732a34cbc921b5444c5b6c1475874520"
+        },
+        "compositions/generated/fx-1-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/42/429fb0da24ae5ab702932fd45d87fe9ecf5dcea154241e21003e7287f15199d8",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/ef/ef55c3bbb3cec90f0ace6d55b972daf4eb22a3c891b6cfa6cc70259f7f879734"
+        },
+        "compositions/generated/fx-2-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/ff/ff16fcf41f9c8f2a9acc1d525e88188509193ff739889503bd5d01d7814eb8a2",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/b1/b19f11cbf291c0dabe44afe5298f69f2d8ddee0502bc997e0ad3e93c2ee9a67a"
+        },
+        "compositions/generated/fx-2-2.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/62/628e0aa871f2190befc5b26ee0d76b66651dbff8accbf8d3005f3d9b05186c32",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/e3/e354d0d609ac9727fc6cca34f8092e0c34f3266e49cbea69a6c4f82b958604b3"
+        },
+        "compositions/generated/fx-5-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/a8/a8fdf4794429cc77318ec86751b2363bf4079c09169f7c9d577e7ae0fea5cd29",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/ee/ee37640219d86e78aa7a1991ee23d001d7457f7582129edafe682a4ca194abd1"
+        },
+        "compositions/intro.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/42/421e7cbcfcb5cfeb5e65280a46d1d70d822516126d5677d65c8ccf9b339fdd53",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/9d/9dee75227e481ad3d4b274b79e9e3bca4debb18289fea455a0cda850979a1ea8"
+        },
+        "compositions/outro.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/f3/f34a5a68c0c606212a75dfbff557334c62b423ddc2b147d50e1dd56f487f8dc5",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/c0/c0374a67df06443384e32ce11d8b178c6c417db342090a0b73687aa44ba1dfd5"
+        }
+      }
+    },
+    "e169f7aa-ccaf-4340-baff-160be365cdbd": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796745485537,
+      "endedAt": 1796745485543,
+      "files": {
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/a3/a3a9a92c16769fb9c0e68147d9dae44bf04200e6ef6d96eef0ede2e5416114bf",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/11/1178798f128662dc777a21ede4a8c721ae18b6a08202c83d867be7cd669da3e0"
+        },
+        "trailer.config.json": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/59/5912ba1c1b9d13e4ac9a0aedf00d60543e62db3a9bc3f31733157eda29f66fbe",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/03/0345334a024c8017ee9ccbaa7c0cf7bb8d5c97e6f52b9da1804ec6b055859af6"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "e169f7aa-ccaf-4340-baff-160be365cdbd",
+      "id": "98d2c3d5-aa8e-456a-bb59-8738bbaceb04"
+    },
+    "revisions": {
+      "86b4abe0-5643-4885-a7ff-8eaa05dae9c2": [
+        {
+          "id": "f7914f2e-5510-4811-abaf-f818ac8b0b66",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796745448110,
+          "contentHash": "1e19afea62cb80cdb7c472e23dbb5c6b7732a4bc6bdb707ae3bcb17e1fe38697",
+          "revision": "86b4abe0-5643-4885-a7ff-8eaa05dae9c2",
+          "inputFingerprint": "95f26a735163a17f47e315b4b6fafb14fa4ac3dd5d47efd4f359fae59c527b69",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "e256cccf-9e78-4209-b114-b9e86648f46d"
+        }
+      ],
+      "e169f7aa-ccaf-4340-baff-160be365cdbd": [
+        {
+          "id": "98d2c3d5-aa8e-456a-bb59-8738bbaceb04",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/chromatic-breakout/demo/main-video/.hyperframes/artifacts/checks/98d2c3d5-aa8e-456a-bb59-8738bbaceb04.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796745494613,
+          "contentHash": "5c134034622d9e4c746103ff82f754b267172efc98fafb1e69a1e61a1b3ed658",
+          "revision": "e169f7aa-ccaf-4340-baff-160be365cdbd",
+          "inputFingerprint": "4aceaf0b206e6c32c3ee2f8bf012d6eab36e71149ce259e510f57c6742b2c85c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "3c6b2c40-1966-4359-989f-a09e9877ea7b",
+        "scope": "project",
+        "report": "/home/andrew/code/cognotik-sites/Games/games/chromatic-breakout/demo/main-video/.hyperframes/artifacts/checks/3c6b2c40-1966-4359-989f-a09e9877ea7b.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796745383973,
+        "contentHash": "8d6f6bc567ce89c7f2939c427a58dbf351ee67aa8775a4953f9dac268876f02c",
+        "revision": null,
+        "inputFingerprint": "831d2abd239bfcbfccb80336f923856d0718b9dbd1cfe8805e87da7fb3357feb",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "86b4abe0-5643-4885-a7ff-8eaa05dae9c2",
+      "id": "355c3d1f-62b3-4aab-81fd-ec14e87a2322-4"
+    },
+    "revisions": {
+      "86b4abe0-5643-4885-a7ff-8eaa05dae9c2": [
+        {
+          "scope": "full",
+          "id": "355c3d1f-62b3-4aab-81fd-ec14e87a2322-0",
+          "image": "/home/andrew/code/cognotik-sites/Games/games/chromatic-breakout/demo/main-video/.hyperframes/review-snaps/frame-00-at-1.2s.png",
+          "time": 1.2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796745455768,
+          "contentHash": "b44af915ab39829acb9c17c495bef43c06048ca5f08354407401ace636a2d197",
+          "revision": "86b4abe0-5643-4885-a7ff-8eaa05dae9c2",
+          "inputFingerprint": "95f26a735163a17f47e315b4b6fafb14fa4ac3dd5d47efd4f359fae59c527b69",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "355c3d1f-62b3-4aab-81fd-ec14e87a2322-1",
+          "image": "/home/andrew/code/cognotik-sites/Games/games/chromatic-breakout/demo/main-video/.hyperframes/review-snaps/frame-01-at-4s.png",
+          "time": 4,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796745455768,
+          "contentHash": "d2d950bad650599ebb00f4125bfae4090a54457c9771c45b198353ca81d6b1ea",
+          "revision": "86b4abe0-5643-4885-a7ff-8eaa05dae9c2",
+          "inputFingerprint": "95f26a735163a17f47e315b4b6fafb14fa4ac3dd5d47efd4f359fae59c527b69",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "355c3d1f-62b3-4aab-81fd-ec14e87a2322-2",
+          "image": "/home/andrew/code/cognotik-sites/Games/games/chromatic-breakout/demo/main-video/.hyperframes/review-snaps/frame-02-at-16.5s.png",
+          "time": 16.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796745455768,
+          "contentHash": "76b967420474f7e7379bbdd2f7de055a293541db019e8e4babaa779d9a06a867",
+          "revision": "86b4abe0-5643-4885-a7ff-8eaa05dae9c2",
+          "inputFingerprint": "95f26a735163a17f47e315b4b6fafb14fa4ac3dd5d47efd4f359fae59c527b69",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "355c3d1f-62b3-4aab-81fd-ec14e87a2322-3",
+          "image": "/home/andrew/code/cognotik-sites/Games/games/chromatic-breakout/demo/main-video/.hyperframes/review-snaps/frame-03-at-61.5s.png",
+          "time": 61.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796745455768,
+          "contentHash": "d5bf1f476870633daeb12d53ce6730a5677f7b5420927d42aff57f7c20afcf28",
+          "revision": "86b4abe0-5643-4885-a7ff-8eaa05dae9c2",
+          "inputFingerprint": "95f26a735163a17f47e315b4b6fafb14fa4ac3dd5d47efd4f359fae59c527b69",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "355c3d1f-62b3-4aab-81fd-ec14e87a2322-4",
+          "image": "/home/andrew/code/cognotik-sites/Games/games/chromatic-breakout/demo/main-video/.hyperframes/review-snaps/frame-04-at-63.75s.png",
+          "time": 63.75,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796745455768,
+          "contentHash": "d5bf1f476870633daeb12d53ce6730a5677f7b5420927d42aff57f7c20afcf28",
+          "revision": "86b4abe0-5643-4885-a7ff-8eaa05dae9c2",
+          "inputFingerprint": "95f26a735163a17f47e315b4b6fafb14fa4ac3dd5d47efd4f359fae59c527b69",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "e256cccf-9e78-4209-b114-b9e86648f46d",
+      "completedAt": 1796745541217,
+      "output": "/home/andrew/code/cognotik-sites/Games/games/chromatic-breakout/demo/demo.mp4",
+      "status": "completed",
+      "revision": "e169f7aa-ccaf-4340-baff-160be365cdbd"
+    },
+    "retainedRevisions": [
+      "e169f7aa-ccaf-4340-baff-160be365cdbd"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

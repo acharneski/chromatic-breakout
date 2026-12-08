@@ -162,6 +162,19 @@ export class AudioManager {
     }
   }
 
+  applyPrefs({ muted = false, musicMuted = false, sfxMuted = false, volume = 1 } = {}) {
+    this.muted = Boolean(muted);
+    this.musicEnabled = !musicMuted;
+    this.sfx.setMuted(Boolean(muted || sfxMuted));
+    this.sfx.setVolume(0.85 * Math.max(0, Math.min(1, Number(volume) || 0)));
+    if (!this.player) return;
+    if (this.muted || !this.musicEnabled) {
+      if (this.player.playing) this.player.stop();
+    } else if (this.unlocked && this._sourceLoaded && !this.player.playing) {
+      this.player.play().catch(() => {});
+    }
+  }
+
   setMusicEnabled(enabled) {
     this.musicEnabled = Boolean(enabled);
     if (!this.player) return;

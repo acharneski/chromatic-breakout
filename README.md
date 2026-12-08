@@ -1,51 +1,29 @@
 # Chromatic Breakout
 
-Breakout, reimagined with live perceptual color graphs, adaptive synth audio, creative gravity fields, wrap-around portals, and advancing block formations.
+**Breakout reimagined with live perceptual color graphs, adaptive synth audio, dynamic gravity fields, wrap-around portals, and advancing brick formations.**
 
 ## What is this?
 
-Classic Breakout is a clean loop — bounce a ball, clear a wall of bricks, catch powerups — which makes it an ideal canvas for twisting the rules of physics, color, and sound all at once. **Chromatic Breakout** pairs a 10-level curated campaign (followed by an escalating Endless Chromatic Loop) with two live reactive systems:
+**Chromatic Breakout** takes the familiar arcade loop of classic Breakout — bounce a ball, clear a wall of bricks, catch falling powerups — and turns color, sound, and physics into live gameplay feedback. You play through a 10-stage curated campaign that steadily layers new arena rules, followed by an escalating **Endless Chromatic Loop** that keeps cycling faster and tougher formations.
 
-- **A dynamic color-spectrum graph** built from [ThemeCAD](https://pcad.cognotik.com/onboarding.html) palettes interpolated in perceptual OKLab space, where the entire arena and UI shift continuously in response to your play.
-- **An adaptive soundtrack and procedural SFX engine** powered by [Tartlet](https://tartlet.cognotik.com/onboarding.html), whose synth filter cutoff, energy, stereo space, and harmonic tension morph in real time with your combo, ball speed, gravity influence, and danger level.
+Every bounce, combo, portal warp, and advancing wave ripples through both the screen and the speakers. Standard multi-color bricks are joined by multi-hit **Armored** bricks, spectrum-shifting **Prism** bricks, chain-detonating **Nova** bricks, and indestructible **Bumpers**, while six powerups — **Multi-Ball**, **Wide Paddle**, **Prism Pierce**, **Phase Shield**, **Zero-G Dampener**, and **Time Dilation** — help you stay ahead of the field.
 
-## Color as gameplay feedback
+## The idea in brief
 
-Rather than picking a single static palette, Chromatic Breakout treats nine ThemeCAD-solved themes — **Synthwave**, **Blueprint**, **Forest**, **Rosewood**, **Amber CRT**, **Solstice**, **Terracotta**, **Matcha**, and **High Contrast** — as vertices in a connected color graph.
+Instead of locking each level to a single static color scheme and background loop, Chromatic Breakout connects eleven constraint-solved [ThemeCAD](https://pcad.cognotik.com/onboarding.html) palettes into a perceptual OKLab color graph and pairs them with a procedural [Tartlet](https://tartlet.cognotik.com/onboarding.html) synth engine. Because transitions travel along verified OKLab paths, the arena can morph continuously from cool blues to neon synthwave or warm danger tones without ever losing contrast between ball, paddle, bricks, and UI.
 
-As you play, the renderer and HUD continuously interpolate along graph edges in OKLab space so contrast stays legible even mid-transition:
+At the same time, the soundtrack and sound effects are synthesized live in the browser. Combos brighten the synth filter, multiball stacks harmonies and echoes, powerups rotate the ball's lead timbre, and gravity wells add a continuous resonant hum as your shot curves around them.
 
-- **Level biomes** anchor each stage in its own pair or triad of palettes that drift over time, with a 6-color hexagonal brick chord solved per theme.
-- **Paddle bounces** smoothly transition to a neighboring palette (left/right edge hits steer direction around the graph) with a subtle chromatic ripple.
-- **Combo momentum & surges** accelerate traversal, pull toward higher-energy vertices, and trigger a chromatic surge every 5× combo.
-- **Danger proximity** smoothly warms the arena toward Rosewood (or Terracotta in light themes) as advancing blocks approach the paddle line.
-- **Prism bricks, Nova blasts & wrap portals** trigger immediate smooth chromatic glides and color-wave pulses across the arena.
+## Why it's interesting
 
-Open the **Spectrum** menu in the top bar at any time to jump to a specific theme or enable **Lock Theme** to disable dynamic drift (including a dedicated High Contrast preset). For constraint rules, OKLCH interpolation, and graph details, see [ThemeCAD & Tartlet Architecture](./docs/tartlet-and-themecad.md#part-1-themecad--constraint-solved-perceptual-color).
+- **Color as live gameplay feedback.** Each stage anchors in its own biome of palettes that drift as you play. Paddle edge hits steer around the color graph, 5× combos trigger chromatic surges, Prism breaks glide smoothly into new palettes, and advancing blocks warm the arena as they near the danger line.
+- **Physics that keep evolving across ten arenas.** Beyond classic Zero-G, levels introduce planetary downward gravity, central and orbiting point-mass gravity wells, swirling vortices, rotating tidal pulls, and reactive gravity whose polarity flips whenever you shatter a Prism brick.
+- **Portals and marching formations.** Side walls switch between solid reflectors, toroidal wrap-around portals for cross-arena bank shots, and phased barriers that cycle between the two. Inspired by Space Invaders, later walls march downward in rhythmic steps or creep steadily toward your paddle.
+- **Adaptive synth soundtrack you can inspect.** Click **Synth** in the top bar to open the live Tartlet drawer and watch the soundtrack respond to your rally in real time, or open **Spectrum** to jump to any of the eleven themes — including a **Lock Theme** toggle and a high-contrast **Hardcore Mode** palette.
 
-## Adaptive Tartlet audio
+### The 10-stage campaign
 
-Audio unlocks on your first click or keypress and runs entirely in the browser:
-
-- The background soundtrack is driven by a live `<tartlet-player>` instance whose `cutoff`, `energy`, `space`, and `tension` parameters update continuously from gameplay state — opening up as combos climb, darkening during Time Dilation, widening through wrap portals, and building tension as blocks close in.
-- A procedural Web Audio SFX layer adds pitch-scaled combo hits, prism chimes, nova blasts, portal warps, and a continuous hum that tracks gravity-well pull.
-- Click **Synth** in the header to open the live Tartlet drawer and watch (or tweak) the adaptive soundtrack while you play, or press `M` to toggle sound. For parameter formulas, procedural SFX synthesis, and the ThemeCAD ↔ Tartlet styling bridge, see [ThemeCAD & Tartlet Architecture](./docs/tartlet-and-themecad.md#part-2-tartlet--adaptive-soundtrack--procedural-sfx).
-
-## Special rules & mechanics
-
-Each level layers new physical and tactical twists onto the classic formula:
-
-- **Dynamic Gravity Fields**: Beyond classic Zero-G, arenas introduce uniform planetary gravity, point-mass attractors and repulsors (including orbiting twin wells), swirling vortices, rotating tidal fields, and reactive gravity whose polarity flips whenever you break a Prism brick.
-- **Bounce, Wrap & Phased Walls**: Side walls can behave as standard reflectors, toroidal portals that wrap the ball cleanly to the opposite edge, or phased barriers that cycle between solid and portal states.
-- **Advancing Formations**: Inspired by Space Invaders, later formations march down in rhythmic steps or creep steadily toward the danger line while swaying side to side.
-- **Special Bricks**: Standard multi-slot bricks are joined by 2-HP and 3-HP **Armored** bricks, **Prism** bricks (spectrum leap + reactive gravity flip), **Nova** bricks (3×3 chain explosions), and indestructible **Bumpers**.
-- **Powerups**: Destroyed bricks drop capsules for **Multi-Ball (`×3`)**, **Wide Paddle (`⇔`)**, **Prism Pierce (`◆`)**, **Phase Shield (`═`)**, **Zero-G Dampener (`◎`)**, and **Time Dilation (`◷`)**.
-
-## Campaign & Endless Loop
-
-The campaign introduces each rule in sequence across ten handcrafted stages:
-
-1. **First Light** — Classic Zero-G arena; build combos to shift the spectrum.
+1. **First Light** — Classic Zero-G arena; build combos to drift across the spectrum.
 2. **Wrap Horizon** — Toroidal side portals for cross-arena bank shots.
 3. **Heavy Arc** — Planetary downward gravity bends every shot into a parabola.
 4. **March of Prisms** — Stepped, swaying invader formation advancing toward the danger line.
@@ -54,22 +32,18 @@ The campaign introduces each rule in sequence across ten handcrafted stages:
 7. **Twin Orbit** — Orbiting attractor and repulsor wells with marching rows.
 8. **Chromatic Vortex** — Swirling vortex currents, phased portals, and bumper-guarded armor.
 9. **Invasion Cascade** — Prism breaks invert gravity polarity while the swarm marches.
-10. **Spectrum Core** — Orbiting well, tidal pull, phased walls, and armored core combined.
+10. **Spectrum Core** — Orbiting well, tidal pull, phased walls, and an armored chromatic core.
 
 Clearing Level 10 transitions seamlessly into the **Endless Chromatic Loop**, cycling through all ten arenas with faster descent speeds and reinforced pressure.
 
-## Controls
+## Who might enjoy this
 
-- **Move Paddle**: Mouse, touch drag, `A` / `D`, or `←` / `→`
-- **Launch Ball / Start**: Click, tap, `Space`, or `Enter`
-- **Pause / Resume**: `P` or `Esc`
-- **Mute / Unmute**: `M`
+- Fans of classic arcade brick-breakers looking for fresh physics twists, portals, and tactical formations.
+- Players who love reactive audio-visual feedback where combos, danger, and powerups visibly and audibly transform the arena.
+- Quick-session arcade players chasing high scores through the 10-level campaign and Endless Chromatic Loop, as well as anyone curious about perceptual OKLab color graphs and procedural Web Audio synthesis.
 
-## Architecture & Technical Docs
+## Playing a game
 
-For a deep dive into how Chromatic Breakout integrates **ThemeCAD** (constraint-solved OKLab palettes, `theme-paths.js`, and live `ChromaticGraph` interpolation) and **Tartlet** (adaptive `soundtrack.tartlet` parameter steering, headless procedural SFX, and CSS token bridging), plus CLI commands (`solve:theme`, `solve:paths`, `check:audio`), read:
+Move the paddle with your **mouse**, **touch drag**, **`A` / `D`**, or **`←` / `→`**. Launch the ball or start a run with **click**, **tap**, **`Space`**, or **`Enter`**. Press **`P`** or **`Esc`** to pause, and **`M`** to mute or unmute audio.
 
-- **[ThemeCAD & Tartlet Architecture (Markdown)](./docs/tartlet-and-themecad.md)**
-- **[Interactive ThemeCAD-Styled Guide (HTML)](./docs/tartlet-and-themecad.html)** — also linked directly from the **Docs** button, **Spectrum** menu, and **Synth** drawer in the game UI.
-
-No build step or external backend is required — Chromatic Breakout runs entirely client-side in any modern web browser.
+Your current stage (`?level=`) and theme-lock preference (`?lockTheme=1`) stay synced in the page URL alongside site-wide theme and sound settings, so you can bookmark or share any starting arena directly. Chromatic Breakout runs entirely in any modern browser with zero installs — and for a deeper look at how its color and synth systems work, open the **Docs** link in the header.

@@ -8,5 +8,6 @@
     "section": "games",
     "icon": "CB",
     "launchLabel": "Play Chromatic Breakout",
-    "pitch": "A Breakout remix where color and sound are live gameplay feedback. ThemeCAD palettes form an OKLab color graph that shifts with combos, danger, and prism breaks, paired with an adaptive Tartlet synth soundtrack, dynamic gravity fields, wrap-around portals, and Space Invaders-style advancing brick formations."
+    "pitch": "A Breakout remix where OKLab color graphs and an adaptive Tartlet synth soundtrack react live to combos, danger, dynamic gravity fields, wrap portals, and advancing brick formations.",
+    "video": "demo/demo.mp4"
 }

@@ -1,0 +1,73 @@
+{
+  "projectName": "Chromatic Breakout",
+  "tagline": "Perceptual OKLab color graphs, adaptive synth audio, and evolving physics.",
+  "repoUrl": "games.cognotik.com/games/chromatic-breakout/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#161b30",
+    "surface": "#232645",
+    "brand": "#6bb2ff",
+    "accent": "#d9a441",
+    "text": "#e8eef7",
+    "textMuted": "#b5c0d2"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "Chromatic Breakout",
+    "subtitle": "Perceptual color graphs, adaptive synth, evolving physics.",
+    "badges": ["ThemeCAD OKLab", "10-Level Campaign", "Tartlet Synth Audio"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play Chromatic Breakout",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/chromatic-breakout/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 12,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-first-light",
+      "label": "First Light & Core Gameplay",
+      "offsetSec": 8.5,
+      "maxDurationSec": 12
+    },
+    {
+      "slug": "02-chromatic-spectrum",
+      "label": "ThemeCAD Perceptual Color Graph",
+      "offsetSec": 11.5,
+      "maxDurationSec": 13
+    },
+    {
+      "slug": "03-physics-and-portals",
+      "label": "Gravity Fields & Wrap Portals",
+      "offsetSec": 4.0,
+      "maxDurationSec": 11
+    },
+    {
+      "slug": "04-invaders-and-powerups",
+      "label": "Advancing Formations & Powerups",
+      "offsetSec": 4.0,
+      "maxDurationSec": 11
+    },
+    {
+      "slug": "05-adaptive-audio-and-docs",
+      "label": "Adaptive Tartlet Synth Audio",
+      "offsetSec": 9.5,
+      "maxDurationSec": 10
+    }
+  ]
+}

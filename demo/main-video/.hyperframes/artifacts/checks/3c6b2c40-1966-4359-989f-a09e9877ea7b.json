@@ -1,0 +1,352 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 12
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 64,
+    "samples": [
+      3.556,
+      10.667,
+      17.778,
+      24.889,
+      32,
+      39.111,
+      46.222,
+      53.333,
+      60.444
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 2,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.97:1; WCAG AA requires 4.5:1.",
+        "text": "05 · Chromatic Breakout",
+        "fg": "rgb(107,178,255)",
+        "bg": "rgb(71,74,84)",
+        "ratio": 3.97,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(130,190,255)",
+        "large": false,
+        "selector": "div > div:nth-of-type(3) > div > div > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/generated/banner-1.html",
+        "bbox": {
+          "x": 140.83160400390625,
+          "y": 909,
+          "width": 393.328125,
+          "height": 19
+        },
+        "time": 3.556,
+        "times": [
+          3.556
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      3.556,
+      17.778,
+      32,
+      46.222,
+      60.444
+    ],
+    "checked": 4,
+    "passed": 3
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Perceptual OKLab color graphs, adaptive Tartlet synth aud...\" (15 words) is on screen 2.54 s (±0.01 s), under its 3.75 s floor: hold it about 0.5 s + 0.3 s a word (5.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Perceptual OKLab color graphs, adaptive Tartlet synth audio, and a ten-level evolving physics campaign.",
+        "selector": "#intro-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/intro.html",
+        "bbox": {
+          "x": 355,
+          "y": 566.32,
+          "width": 1008.1700000000001,
+          "height": 73.75
+        },
+        "time": 0.5,
+        "words": 15,
+        "seconds": 2.539,
+        "floorSeconds": 3.75,
+        "measured": [
+          {
+            "time": 0.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.5,
+            "opacity": 0.54,
+            "heightPx": 74
+          },
+          {
+            "time": 0.625,
+            "opacity": 0.89,
+            "heightPx": 74
+          },
+          {
+            "time": 0.75,
+            "opacity": 1,
+            "heightPx": 74
+          },
+          {
+            "time": 0.875,
+            "opacity": 1,
+            "heightPx": 74
+          },
+          {
+            "time": 2.625,
+            "opacity": 1,
+            "heightPx": 74
+          },
+          {
+            "time": 2.75,
+            "opacity": 1,
+            "heightPx": 74
+          },
+          {
+            "time": 2.875,
+            "opacity": 0.95,
+            "heightPx": 74
+          },
+          {
+            "time": 3,
+            "opacity": 0.52,
+            "heightPx": 74
+          },
+          {
+            "time": 3.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"ThemeCAD OKLab\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "ThemeCAD OKLab",
+        "selector": "#intro-badges > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/intro.html",
+        "bbox": {
+          "x": 376,
+          "y": 682.92,
+          "width": 151.2,
+          "height": 23
+        },
+        "time": 0.75,
+        "times": [
+          0.25,
+          0.75,
+          0.875,
+          0.875
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 2.375,
+        "elements": [
+          {
+            "selector": "#intro-badges > span:nth-of-type(1)",
+            "text": "ThemeCAD OKLab",
+            "fontPx": 18,
+            "time": 0.75,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#intro-badges > span:nth-of-type(2)",
+            "text": "10-Level Campaign",
+            "fontPx": 18,
+            "time": 0.875,
+            "seconds": 2.25
+          },
+          {
+            "selector": "#intro-badges > span:nth-of-type(3)",
+            "text": "Tartlet Synth Audio",
+            "fontPx": 18,
+            "time": 0.875,
+            "seconds": 2.25
+          },
+          {
+            "selector": "#intro-eyebrow",
+            "text": "Cognotik Games",
+            "fontPx": 19.9,
+            "time": 0.25,
+            "seconds": 2.875
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"05 · Chromatic Breakout\" renders at 15 px for 2.75 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "05 · Chromatic Breakout",
+        "selector": "#banner-1 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/generated/banner-1.html",
+        "bbox": {
+          "x": 136.96,
+          "y": 909,
+          "width": 252.22,
+          "height": 19
+        },
+        "time": 3.5,
+        "times": [
+          3.5
+        ],
+        "fontPx": 15,
+        "floorPx": 28,
+        "seconds": 2.75,
+        "elements": [
+          {
+            "selector": "#banner-1 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "05 · Chromatic Breakout",
+            "fontPx": 15,
+            "time": 3.5,
+            "seconds": 2.75
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"games.cognotik.com/games/chromatic-breakout/\" renders at 25 px for 3.38 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "games.cognotik.com/games/chromatic-breakout/",
+        "selector": "#outro-url",
+        "dataAttributes": {},
+        "sourceFile": "compositions/outro.html",
+        "bbox": {
+          "x": 632.69,
+          "y": 628.36,
+          "width": 654.62,
+          "height": 33.38
+        },
+        "time": 60.625,
+        "times": [
+          60.625
+        ],
+        "fontPx": 24.8,
+        "floorPx": 28,
+        "seconds": 3.375,
+        "elements": [
+          {
+            "selector": "#outro-url",
+            "text": "games.cognotik.com/games/chromatic-breakout/",
+            "fontPx": 24.8,
+            "time": 60.625,
+            "seconds": 3.375
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 512
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
