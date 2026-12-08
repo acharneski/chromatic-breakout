@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Chromatic Breakout",
+  "generatedAt": "2026-12-08T14:41:05.823Z",
+  "episodes": [
+    {
+      "slug": "01-first-light",
+      "title": "Episode 1 — First Light & Core Gameplay",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "02-chromatic-spectrum",
+      "title": "Episode 2 — ThemeCAD Perceptual Color Graph",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "03-physics-and-portals",
+      "title": "Episode 3 — Gravity Fields & Wrap Portals",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "04-invaders-and-powerups",
+      "title": "Episode 4 — Advancing Formations & Powerups",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "05-adaptive-audio-and-docs",
+      "title": "Episode 5 — Adaptive Tartlet Synth & Architecture Docs",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    }
+  ]
+}

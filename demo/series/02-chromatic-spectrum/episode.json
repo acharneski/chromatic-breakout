@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-chromatic-spectrum",
+  "title": "Episode 2 — ThemeCAD Perceptual Color Graph",
+  "projectName": "Chromatic Breakout",
+  "generatedAt": "2026-12-08T14:40:53.688Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 2: Spectrum menu, Lock Theme, light/high-contrast presets, and Prism drift",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Spectrum dropdown showing all 9 ThemeCAD palettes with swatches.",
+          "imageRelPath": "screenshots/01-spectrum-menu.png",
+          "alt": "Spectrum dropdown showing all 9 ThemeCAD palettes with swatches."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Locked Matcha light theme preserving crisp contrast across the arena.",
+          "imageRelPath": "screenshots/02-matcha-locked.png",
+          "alt": "Locked Matcha light theme preserving crisp contrast across the arena."
+        },
+        {
+          "kind": "screenshot",
+          "text": "High Contrast accessibility preset locked in the Spectrum menu.",
+          "imageRelPath": "screenshots/03-high-contrast.png",
+          "alt": "High Contrast accessibility preset locked in the Spectrum menu."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live Prism brick impact triggering a smooth OKLab spectrum transition.",
+          "imageRelPath": "screenshots/04-prism-chromatic-wave.png",
+          "alt": "Live Prism brick impact triggering a smooth OKLab spectrum transition."
+        }
+      ],
+      "durationMs": 3007
+    }
+  ]
+}

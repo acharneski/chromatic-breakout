@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-invaders-and-powerups",
+  "title": "Episode 4 — Advancing Formations & Powerups",
+  "projectName": "Chromatic Breakout",
+  "generatedAt": "2026-12-08T14:41:02.132Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 4: Invader march, Nova explosions, Multi-Ball powerups, and reactive gravity",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Level 4: March of Prisms with stepping invader formation and Nova chain blast.",
+          "imageRelPath": "screenshots/01-level-4-invader-march.png",
+          "alt": "Level 4: March of Prisms with stepping invader formation and Nova chain blast."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Multi-Ball, Wide Paddle, and Phase Shield active simultaneously.",
+          "imageRelPath": "screenshots/02-powerup-frenzy.png",
+          "alt": "Multi-Ball, Wide Paddle, and Phase Shield active simultaneously."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Level 9: Invasion Cascade with reactive gravity polarity and armored swarm.",
+          "imageRelPath": "screenshots/03-level-9-invasion-cascade.png",
+          "alt": "Level 9: Invasion Cascade with reactive gravity polarity and armored swarm."
+        }
+      ],
+      "durationMs": 3692
+    }
+  ]
+}

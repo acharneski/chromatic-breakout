@@ -78,22 +78,22 @@ test('Episode 2: Spectrum menu, Lock Theme, light/high-contrast presets, and Pri
 
   await narrator.speakDuring(page, NARRATION.openMenu, async () => {
     await demoClick(page, page.locator('.theme-dropdown summary'), paced, 400);
-    await expect(page.locator('#theme-list .theme-option')).toHaveCount(9);
+    await expect(page.locator('#theme-list .theme-option')).toHaveCount(11);
   });
   await demo.capture(page, 'spectrum-menu', 'Spectrum dropdown showing all 9 ThemeCAD palettes with swatches.');
 
   await narrator.speakDuring(page, NARRATION.switchLight, async () => {
     await demoClick(page, page.locator('#toggle-lock-theme'), paced, 350);
-    await demoClick(page, page.locator('.theme-option[data-theme-id="terracotta"]'), paced, 700);
+    await demoClick(page, page.locator('.theme-option[data-theme-id="questLog"]'), paced, 700);
     if (paced) await page.waitForTimeout(900);
-    await demoClick(page, page.locator('.theme-option[data-theme-id="matcha"]'), paced, 700);
-    await expect(page.locator('#pill-spectrum')).toContainText('Matcha');
+    await demoClick(page, page.locator('.theme-option[data-theme-id="powerUp"]'), paced, 700);
+    await expect(page.locator('#pill-spectrum')).toContainText('Power Up');
   });
   await demo.capture(page, 'matcha-locked', 'Locked Matcha light theme preserving crisp contrast across the arena.');
 
   await narrator.speakDuring(page, NARRATION.highContrast, async () => {
-    await demoClick(page, page.locator('.theme-option[data-theme-id="highContrast"]'), paced, 600);
-    await expect(page.locator('#pill-spectrum')).toContainText('High Contrast');
+    await demoClick(page, page.locator('.theme-option[data-theme-id="hardcoreMode"]'), paced, 600);
+    await expect(page.locator('#pill-spectrum')).toContainText('Hardcore Mode');
   });
   await demo.capture(page, 'high-contrast', 'High Contrast accessibility preset locked in the Spectrum menu.');
 

@@ -108,7 +108,7 @@ test('Episode 5: Live Tartlet Synth drawer, Sound mute toggle, and interactive D
 
   // Preview theme switching inside the Docs page
   await narrator.speakDuring(page, NARRATION.docsTheme, async () => {
-    await demoSelect(page, page.locator('#doc-theme-select'), 'blueprint', paced, 600);
+    await demoSelect(page, page.locator('#doc-theme-select'), 'hydroZone', paced, 600);
     if (paced) await page.waitForTimeout(800);
     await demoSelect(page, page.locator('#doc-theme-select'), 'solstice', paced, 600);
     if (paced) await page.waitForTimeout(600);

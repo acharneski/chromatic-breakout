@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-adaptive-audio-and-docs",
+  "title": "Episode 5 — Adaptive Tartlet Synth & Architecture Docs",
+  "projectName": "Chromatic Breakout",
+  "generatedAt": "2026-12-08T14:41:05.549Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 5: Live Tartlet Synth drawer, Sound mute toggle, and interactive Docs guide",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Live Tartlet Adaptive Soundtrack drawer beneath the active arena.",
+          "imageRelPath": "screenshots/01-tartlet-synth-drawer.png",
+          "alt": "Live Tartlet Adaptive Soundtrack drawer beneath the active arena."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Interactive ThemeCAD & Tartlet architecture documentation page.",
+          "imageRelPath": "screenshots/02-architecture-docs.png",
+          "alt": "Interactive ThemeCAD & Tartlet architecture documentation page."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Architecture guide previewed in the Solstice ThemeCAD palette.",
+          "imageRelPath": "screenshots/03-docs-solstice-theme.png",
+          "alt": "Architecture guide previewed in the Solstice ThemeCAD palette."
+        }
+      ],
+      "durationMs": 3336
+    }
+  ]
+}

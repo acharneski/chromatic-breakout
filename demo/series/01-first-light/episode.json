@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-first-light",
+  "title": "Episode 1 — First Light & Core Gameplay",
+  "projectName": "Chromatic Breakout",
+  "generatedAt": "2026-12-08T14:40:50.584Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 1: Title screen, launching Level 1, live rally, and pause flow",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Title overlay with live rendered canvas and top HUD bar.",
+          "imageRelPath": "screenshots/01-title-screen.png",
+          "alt": "Title overlay with live rendered canvas and top HUD bar."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Level 1: First Light intro card displaying active physics rules.",
+          "imageRelPath": "screenshots/02-level-1-intro.png",
+          "alt": "Level 1: First Light intro card displaying active physics rules."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Active Level 1 rally with brick impacts, score updates, and combo tracking.",
+          "imageRelPath": "screenshots/03-live-rally.png",
+          "alt": "Active Level 1 rally with brick impacts, score updates, and combo tracking."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Paused overlay showing current level, score, and high score.",
+          "imageRelPath": "screenshots/04-paused-overlay.png",
+          "alt": "Paused overlay showing current level, score, and high score."
+        }
+      ],
+      "durationMs": 2278
+    }
+  ]
+}

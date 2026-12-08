@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-physics-and-portals",
+  "title": "Episode 3 — Gravity Fields & Wrap Portals",
+  "projectName": "Chromatic Breakout",
+  "generatedAt": "2026-12-08T14:40:58.345Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 3: Wrap Horizon, Singularity gravity well, and Chromatic Vortex",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Level 2: Wrap Horizon with active toroidal side portals.",
+          "imageRelPath": "screenshots/01-level-2-wrap-horizon.png",
+          "alt": "Level 2: Wrap Horizon with active toroidal side portals."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Level 5: Singularity central gravity well curving the ball trajectory.",
+          "imageRelPath": "screenshots/02-level-5-singularity.png",
+          "alt": "Level 5: Singularity central gravity well curving the ball trajectory."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Level 8: Chromatic Vortex with rotational currents, bumpers, and phased walls.",
+          "imageRelPath": "screenshots/03-level-8-vortex.png",
+          "alt": "Level 8: Chromatic Vortex with rotational currents, bumpers, and phased walls."
+        }
+      ],
+      "durationMs": 4576
+    }
+  ]
+}
