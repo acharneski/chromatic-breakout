@@ -3,14 +3,24 @@
   "slug": "02-chromatic-spectrum",
   "title": "Episode 2 — ThemeCAD Perceptual Color Graph",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-08T14:40:53.688Z",
+  "generatedAt": "2026-12-08T15:12:59.370Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
     "sectionsFailed": 0,
     "screenshots": 4
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 64.2,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 2: Spectrum menu, Lock Theme, light/high-contrast presets, and Prism drift",
@@ -41,7 +51,7 @@
           "alt": "Live Prism brick impact triggering a smooth OKLab spectrum transition."
         }
       ],
-      "durationMs": 3007
+      "durationMs": 62820
     }
   ]
 }

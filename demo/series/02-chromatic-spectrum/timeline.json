@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-chromatic-spectrum",
+  "title": "Episode 2 — ThemeCAD Perceptual Color Graph",
+  "projectName": "Chromatic Breakout",
+  "generatedAt": "2026-12-08T15:12:59.368Z",
+  "clockOriginEpochMs": 1796742710686,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 64200,
+    "rawVideoDurationMs": 63680
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 4,
+      "endMs": 2508,
+      "durationMs": 2504,
+      "label": "ThemeCAD Perceptual Color Graph"
+    },
+    "gameplay": {
+      "startMs": 2508,
+      "endMs": 58770,
+      "durationMs": 56262,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 58770,
+      "endMs": 62750,
+      "durationMs": 3980,
+      "label": "Explore Chromatic Breakout"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Spectrum menu, Lock Theme, light/high-contrast presets, and Prism drift",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 62752,
+        "durationMs": 62820
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "ThemeCAD Perceptual Color Graph",
+      "startMs": 4,
+      "endMs": 2508,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "ThemeCAD Perceptual Color Graph",
+        "subtitle": "Switch live across nine OKLab-solved palettes, lock themes, and trigger Prism glides.",
+        "commands": [
+          "Spectrum Menu",
+          "Lock Theme",
+          "Light & High Contrast",
+          "Prism Drift"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2504
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 3707,
+      "endMs": 4104,
+      "point": {
+        "x": 720,
+        "y": 620.7,
+        "normX": 0.5,
+        "normY": 0.6207
+      },
+      "box": {
+        "x": 647.5,
+        "y": 600.7,
+        "width": 144.9,
+        "height": 40,
+        "normX": 0.4497,
+        "normY": 0.6007,
+        "normWidth": 0.1007,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Play Campaign"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 2653
+      },
+      "id": 2,
+      "durationMs": 397
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4168,
+      "endMs": 14168,
+      "durationMs": 10000,
+      "data": {
+        "cueIndex": 1,
+        "text": "Color in Chromatic Breakout is live gameplay feedback. Nine ThemeCAD-solved palettes form a connected color graph interpolated in perceptual OKLab space.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 14626,
+      "endMs": 22946,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 2,
+        "text": "Open the Spectrum menu in the top bar to view all nine palettes, from Synthwave and Blueprint to light themes like Terracotta and Matcha.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "Spectrum",
+      "startMs": 15610,
+      "endMs": 16242,
+      "point": {
+        "x": 533.4,
+        "y": 77.4,
+        "normX": 0.3704,
+        "normY": 0.0774
+      },
+      "box": {
+        "x": 489.6,
+        "y": 60.3,
+        "width": 87.5,
+        "height": 34.3,
+        "normX": 0.34,
+        "normY": 0.0603,
+        "normWidth": 0.0608,
+        "normHeight": 0.0343
+      },
+      "target": {
+        "tag": "summary",
+        "className": "btn-subtle",
+        "text": "Spectrum"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14626
+      },
+      "id": 5,
+      "durationMs": 632
+    },
+    {
+      "kind": "screenshot",
+      "label": "spectrum-menu",
+      "startMs": 23484,
+      "endMs": 23745,
+      "data": {
+        "slug": "spectrum-menu",
+        "narrative": "Spectrum dropdown showing all 9 ThemeCAD palettes with swatches.",
+        "imageRelPath": "screenshots/01-spectrum-menu.png",
+        "index": 1
+      },
+      "id": 6,
+      "durationMs": 261
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 23745,
+      "endMs": 33425,
+      "durationMs": 9680,
+      "data": {
+        "cueIndex": 3,
+        "text": "Toggle Lock Theme to hold a single palette, then switch to Terracotta or Matcha. Notice how contrast and brick legibility remain balanced across every surface.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "click",
+      "label": "toggle-lock-theme",
+      "startMs": 24734,
+      "endMs": 25262,
+      "point": {
+        "x": 374.6,
+        "y": 125,
+        "normX": 0.2602,
+        "normY": 0.125
+      },
+      "box": {
+        "x": 368.1,
+        "y": 118.5,
+        "width": 13,
+        "height": 13,
+        "normX": 0.2556,
+        "normY": 0.1185,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "toggle-lock-theme"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23745
+      },
+      "id": 8,
+      "durationMs": 528
+    },
+    {
+      "kind": "click",
+      "label": "Quest Log",
+      "startMs": 26250,
+      "endMs": 27065,
+      "point": {
+        "x": 462.1,
+        "y": 339,
+        "normX": 0.3209,
+        "normY": 0.339
+      },
+      "box": {
+        "x": 356.1,
+        "y": 325.5,
+        "width": 212,
+        "height": 27,
+        "normX": 0.2473,
+        "normY": 0.3255,
+        "normWidth": 0.1472,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Quest Log"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25262
+      },
+      "id": 9,
+      "durationMs": 815
+    },
+    {
+      "kind": "click",
+      "label": "Power Up",
+      "startMs": 28954,
+      "endMs": 29833,
+      "point": {
+        "x": 462.1,
+        "y": 368,
+        "normX": 0.3209,
+        "normY": 0.368
+      },
+      "box": {
+        "x": 356.1,
+        "y": 354.5,
+        "width": 212,
+        "height": 27,
+        "normX": 0.2473,
+        "normY": 0.3545,
+        "normWidth": 0.1472,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Power Up"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28022
+      },
+      "id": 10,
+      "durationMs": 879
+    },
+    {
+      "kind": "screenshot",
+      "label": "matcha-locked",
+      "startMs": 33903,
+      "endMs": 34103,
+      "data": {
+        "slug": "matcha-locked",
+        "narrative": "Locked Matcha light theme preserving crisp contrast across the arena.",
+        "imageRelPath": "screenshots/02-matcha-locked.png",
+        "index": 2
+      },
+      "id": 11,
+      "durationMs": 200
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 34103,
+      "endMs": 42423,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 4,
+        "text": "For maximum accessibility, High Contrast locks crisp luminance separation across paddles, balls, bricks, and HUD controls.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "Hardcore Mode",
+      "startMs": 34852,
+      "endMs": 35552,
+      "point": {
+        "x": 462.1,
+        "y": 223,
+        "normX": 0.3209,
+        "normY": 0.223
+      },
+      "box": {
+        "x": 356.1,
+        "y": 209.5,
+        "width": 212,
+        "height": 27,
+        "normX": 0.2473,
+        "normY": 0.2095,
+        "normWidth": 0.1472,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Hardcore Mode"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34103
+      },
+      "id": 13,
+      "durationMs": 700
+    },
+    {
+      "kind": "screenshot",
+      "label": "high-contrast",
+      "startMs": 42923,
+      "endMs": 43113,
+      "data": {
+        "slug": "high-contrast",
+        "narrative": "High Contrast accessibility preset locked in the Spectrum menu.",
+        "imageRelPath": "screenshots/03-high-contrast.png",
+        "index": 3
+      },
+      "id": 14,
+      "durationMs": 190
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 43113,
+      "endMs": 51193,
+      "durationMs": 8080,
+      "data": {
+        "cueIndex": 5,
+        "text": "Unlock the theme and break a Prism brick in live play to trigger a smooth chromatic glide and color-wave ripple across the entire arena.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 15
+    },
+    {
+      "kind": "click",
+      "label": "toggle-lock-theme",
+      "startMs": 43885,
+      "endMs": 44341,
+      "point": {
+        "x": 374.6,
+        "y": 125,
+        "normX": 0.2602,
+        "normY": 0.125
+      },
+      "box": {
+        "x": 368.1,
+        "y": 118.5,
+        "width": 13,
+        "height": 13,
+        "normX": 0.2556,
+        "normY": 0.1185,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "toggle-lock-theme"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43113
+      },
+      "id": 16,
+      "durationMs": 456
+    },
+    {
+      "kind": "click",
+      "label": "Synthwave",
+      "startMs": 45136,
+      "endMs": 45611,
+      "point": {
+        "x": 462.1,
+        "y": 252,
+        "normX": 0.3209,
+        "normY": 0.252
+      },
+      "box": {
+        "x": 356.1,
+        "y": 238.5,
+        "width": 212,
+        "height": 27,
+        "normX": 0.2473,
+        "normY": 0.2385,
+        "normWidth": 0.1472,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44341
+      },
+      "id": 17,
+      "durationMs": 475
+    },
+    {
+      "kind": "click",
+      "label": "Spectrum",
+      "startMs": 46417,
+      "endMs": 46839,
+      "point": {
+        "x": 533.4,
+        "y": 77.4,
+        "normX": 0.3704,
+        "normY": 0.0774
+      },
+      "box": {
+        "x": 489.6,
+        "y": 60.3,
+        "width": 87.5,
+        "height": 34.3,
+        "normX": 0.34,
+        "normY": 0.0603,
+        "normWidth": 0.0608,
+        "normHeight": 0.0343
+      },
+      "target": {
+        "tag": "summary",
+        "className": "btn-subtle",
+        "text": "Spectrum"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45611
+      },
+      "id": 18,
+      "durationMs": 422
+    },
+    {
+      "kind": "screenshot",
+      "label": "prism-chromatic-wave",
+      "startMs": 51673,
+      "endMs": 51854,
+      "data": {
+        "slug": "prism-chromatic-wave",
+        "narrative": "Live Prism brick impact triggering a smooth OKLab spectrum transition.",
+        "imageRelPath": "screenshots/04-prism-chromatic-wave.png",
+        "index": 4
+      },
+      "id": 19,
+      "durationMs": 181
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 51854,
+      "endMs": 58254,
+      "durationMs": 6400,
+      "data": {
+        "cueIndex": 6,
+        "text": "Every transition stays readable mid-flight because the entire palette graph is constraint-solved by ThemeCAD.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 20
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Chromatic Breakout",
+      "startMs": 58770,
+      "endMs": 62750,
+      "box": {
+        "x": 165.1,
+        "y": 237.3,
+        "width": 1109.7,
+        "height": 547.4,
+        "normX": 0.1147,
+        "normY": 0.2373,
+        "normWidth": 0.7706,
+        "normHeight": 0.5474
+      },
+      "data": {
+        "heading": "Explore Chromatic Breakout",
+        "repoUrl": "https://games.cognotik.com/games/chromatic-breakout/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "synthwave",
+        "qrBox": {
+          "x": 950.2,
+          "y": 368.7,
+          "width": 254,
+          "height": 280.8,
+          "normX": 0.6599,
+          "normY": 0.3687,
+          "normWidth": 0.1764,
+          "normHeight": 0.2808
+        }
+      },
+      "id": 21,
+      "durationMs": 3980
+    }
+  ]
+}

@@ -1,52 +1,77 @@
 {
   "schemaVersion": 1,
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-08T14:41:05.823Z",
+  "generatedAt": "2026-12-08T15:16:15.537Z",
   "episodes": [
     {
       "slug": "01-first-light",
       "title": "Episode 1 — First Light & Core Gameplay",
+      "duration": "53.3s",
+      "durationSec": 53.32,
+      "provider": "elevenlabs",
+      "cueCount": 5,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "02-chromatic-spectrum",
       "title": "Episode 2 — ThemeCAD Perceptual Color Graph",
+      "duration": "64.2s",
+      "durationSec": 64.2,
+      "provider": "elevenlabs",
+      "cueCount": 6,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "03-physics-and-portals",
       "title": "Episode 3 — Gravity Fields & Wrap Portals",
+      "duration": "60.7s",
+      "durationSec": 60.72,
+      "provider": "elevenlabs",
+      "cueCount": 5,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "04-invaders-and-powerups",
       "title": "Episode 4 — Advancing Formations & Powerups",
+      "duration": "59.1s",
+      "durationSec": 59.12,
+      "provider": "elevenlabs",
+      "cueCount": 5,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "05-adaptive-audio-and-docs",
       "title": "Episode 5 — Adaptive Tartlet Synth & Architecture Docs",
+      "duration": "61.7s",
+      "durationSec": 61.68,
+      "provider": "elevenlabs",
+      "cueCount": 6,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     }
   ]
 }

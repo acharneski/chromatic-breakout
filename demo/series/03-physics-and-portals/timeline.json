@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-physics-and-portals",
+  "title": "Episode 3 — Gravity Fields & Wrap Portals",
+  "projectName": "Chromatic Breakout",
+  "generatedAt": "2026-12-08T15:14:04.446Z",
+  "clockOriginEpochMs": 1796742779475,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 60720,
+    "rawVideoDurationMs": 60200
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 1,
+      "endMs": 2490,
+      "durationMs": 2489,
+      "label": "Gravity Fields & Wrap Portals"
+    },
+    "gameplay": {
+      "startMs": 2490,
+      "endMs": 55107,
+      "durationMs": 52617,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 55107,
+      "endMs": 59112,
+      "durationMs": 4005,
+      "label": "Explore Chromatic Breakout"
+    },
+    "sections": [
+      {
+        "title": "Episode 3: Wrap Horizon, Singularity gravity well, and Chromatic Vortex",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 59113,
+        "durationMs": 59178
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Gravity Fields & Wrap Portals",
+      "startMs": 1,
+      "endMs": 2490,
+      "box": {
+        "x": 166.1,
+        "y": 328.5,
+        "width": 1107.8,
+        "height": 369.2,
+        "normX": 0.1154,
+        "normY": 0.3285,
+        "normWidth": 0.7693,
+        "normHeight": 0.3692
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Gravity Fields & Wrap Portals",
+        "subtitle": "Toroidal side portals, central gravity wells, and swirling chromatic vortices.",
+        "commands": [
+          "Wrap Horizon",
+          "Singularity Well",
+          "Chromatic Vortex",
+          "Phased Walls"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2489
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 3678,
+      "endMs": 4114,
+      "point": {
+        "x": 720,
+        "y": 620.7,
+        "normX": 0.5,
+        "normY": 0.6207
+      },
+      "box": {
+        "x": 647.5,
+        "y": 600.7,
+        "width": 144.9,
+        "height": 40,
+        "normX": 0.4497,
+        "normY": 0.6007,
+        "normWidth": 0.1007,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Play Campaign"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 2642
+      },
+      "id": 2,
+      "durationMs": 436
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4171,
+      "endMs": 12091,
+      "durationMs": 7920,
+      "data": {
+        "cueIndex": 1,
+        "text": "Beyond classic Breakout, Chromatic Breakout layers toroidal wrap portals and dynamic gravity fields onto each stage of the campaign.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12562,
+      "endMs": 22562,
+      "durationMs": 10000,
+      "data": {
+        "cueIndex": 2,
+        "text": "Level 2, Wrap Horizon, turns both side boundaries into glowing toroidal portals. Shots aimed at the edge emerge seamlessly on the opposite side.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "screenshot",
+      "label": "level-2-wrap-horizon",
+      "startMs": 23041,
+      "endMs": 23246,
+      "data": {
+        "slug": "level-2-wrap-horizon",
+        "narrative": "Level 2: Wrap Horizon with active toroidal side portals.",
+        "imageRelPath": "screenshots/01-level-2-wrap-horizon.png",
+        "index": 1
+      },
+      "id": 5,
+      "durationMs": 205
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 23247,
+      "endMs": 33727,
+      "durationMs": 10480,
+      "data": {
+        "cueIndex": 3,
+        "text": "Level 5, Singularity, places a central gravity well right in the middle of the arena, bending ball trajectories into dramatic orbital arcs around wrap walls.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "screenshot",
+      "label": "level-5-singularity",
+      "startMs": 34248,
+      "endMs": 34486,
+      "data": {
+        "slug": "level-5-singularity",
+        "narrative": "Level 5: Singularity central gravity well curving the ball trajectory.",
+        "imageRelPath": "screenshots/02-level-5-singularity.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 238
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 34486,
+      "endMs": 46166,
+      "durationMs": 11680,
+      "data": {
+        "cueIndex": 4,
+        "text": "Level 8, Chromatic Vortex, combines swirling rotational currents with phased walls that cycle between solid reflectors and open portals, plus indestructible bumpers.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "screenshot",
+      "label": "level-8-vortex",
+      "startMs": 46646,
+      "endMs": 46835,
+      "data": {
+        "slug": "level-8-vortex",
+        "narrative": "Level 8: Chromatic Vortex with rotational currents, bumpers, and phased walls.",
+        "imageRelPath": "screenshots/03-level-8-vortex.png",
+        "index": 3
+      },
+      "id": 9,
+      "durationMs": 189
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 46835,
+      "endMs": 54595,
+      "durationMs": 7760,
+      "data": {
+        "cueIndex": 5,
+        "text": "Each level updates the rule strip at the top of the arena so you can read the active gravity, boundary, and formation rules at a glance.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Chromatic Breakout",
+      "startMs": 55107,
+      "endMs": 59112,
+      "box": {
+        "x": 163.5,
+        "y": 233,
+        "width": 1113,
+        "height": 549,
+        "normX": 0.1136,
+        "normY": 0.233,
+        "normWidth": 0.7729,
+        "normHeight": 0.549
+      },
+      "data": {
+        "heading": "Explore Chromatic Breakout",
+        "repoUrl": "https://games.cognotik.com/games/chromatic-breakout/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 951,
+          "y": 364.1,
+          "width": 254.9,
+          "height": 281.8,
+          "normX": 0.6604,
+          "normY": 0.3641,
+          "normWidth": 0.177,
+          "normHeight": 0.2818
+        }
+      },
+      "id": 11,
+      "durationMs": 4005
+    }
+  ]
+}
