@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="cb-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171b34" />
+      <stop offset="100%" stop-color="#0b0d1a" />
+    </linearGradient>
+    <radialGradient id="cb-glow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#9b5de5" stop-opacity="0.26" />
+      <stop offset="60%" stop-color="#00e5ff" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#0b0d1a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cb-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3e9d" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#ffbe0b" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.65" />
+    </linearGradient>
+    <linearGradient id="cb-paddle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" />
+      <stop offset="52%" stop-color="#58a6ff" />
+      <stop offset="100%" stop-color="#a86bff" />
+    </linearGradient>
+    <linearGradient id="cb-trail" x1="200" y1="396" x2="256" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.08" />
+      <stop offset="48%" stop-color="#ff3e9d" stop-opacity="0.68" />
+      <stop offset="100%" stop-color="#ffe580" stop-opacity="0.98" />
+    </linearGradient>
+    <linearGradient id="cb-prism" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="35%" stop-color="#ffbe0b" />
+      <stop offset="70%" stop-color="#ff3e9d" />
+      <stop offset="100%" stop-color="#00e5ff" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded-square badge backdrop -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#cb-bg)" />
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#cb-glow)" />
+  <rect x="19" y="19" width="474" height="474" rx="105" fill="none" stroke="url(#cb-rim)" stroke-width="6" />
+
+  <!-- Gravity well concentric rings + core in arena center -->
+  <g fill="none" stroke="#a86bff" stroke-linecap="round">
+    <circle cx="256" cy="306" r="102" stroke-width="3" opacity="0.18" />
+    <circle cx="256" cy="306" r="68" stroke-width="3.5" opacity="0.28" stroke-dasharray="14 14" />
+    <circle cx="256" cy="306" r="34" stroke-width="3" opacity="0.36" />
+  </g>
+  <circle cx="256" cy="306" r="8" fill="#bc8cff" opacity="0.55" />
+
+  <!-- Chromatic Brick Formation (inset comfortably from rounded corners) -->
+  <!-- Row 1 -->
+  <g>
+    <!-- Magenta Brick -->
+    <rect x="82" y="96" width="106" height="46" rx="12" fill="#ff3e9d" />
+    <rect x="92" y="104" width="86" height="9" rx="4.5" fill="#ffffff" opacity="0.34" />
+
+    <!-- Amber-Gold Brick -->
+    <rect x="203" y="96" width="106" height="46" rx="12" fill="#ffbe0b" />
+    <rect x="213" y="104" width="86" height="9" rx="4.5" fill="#ffffff" opacity="0.38" />
+
+    <!-- Electric Cyan Brick -->
+    <rect x="324" y="96" width="106" height="46" rx="12" fill="#00e5ff" />
+    <rect x="334" y="104" width="86" height="9" rx="4.5" fill="#ffffff" opacity="0.36" />
+  </g>
+
+  <!-- Row 2 -->
+  <g>
+    <!-- Violet Brick -->
+    <rect x="82" y="156" width="106" height="46" rx="12" fill="#9b5de5" />
+    <rect x="92" y="164" width="86" height="9" rx="4.5" fill="#ffffff" opacity="0.3" />
+
+    <!-- Center Prism Brick (shattering on ball impact) -->
+    <polygon points="205,156 252,156 244,198 202,194" fill="url(#cb-prism)" opacity="0.94" />
+    <polygon points="264,158 309,156 307,198 272,188" fill="url(#cb-prism)" opacity="0.9" />
+    <!-- Flying chromatic shards -->
+    <polygon points="222,204 238,198 232,218" fill="#ffbe0b" />
+    <polygon points="278,198 298,204 282,218" fill="#00e5ff" />
+    <polygon points="296,174 314,182 302,194" fill="#ff3e9d" />
+
+    <!-- Emerald-Mint Brick -->
+    <rect x="324" y="156" width="106" height="46" rx="12" fill="#3ee69a" />
+    <rect x="334" y="164" width="86" height="9" rx="4.5" fill="#ffffff" opacity="0.34" />
+  </g>
+
+  <!-- Curved gravity-bent chromatic ball trajectory -->
+  <path d="M214,394 Q172,314 256,226" fill="none" stroke="url(#cb-trail)" stroke-width="14" stroke-linecap="round" />
+
+  <!-- Glowing Energy Ball at impact -->
+  <circle cx="256" cy="226" r="36" fill="#ffbe0b" opacity="0.26" />
+  <circle cx="256" cy="226" r="22" fill="#ffffff" />
+  <circle cx="249" cy="219" r="7" fill="#fff3b0" />
+
+  <!-- Sleek Chromatic Paddle -->
+  <rect x="142" y="394" width="228" height="36" rx="18" fill="url(#cb-paddle)" />
+  <rect x="166" y="402" width="180" height="9" rx="4.5" fill="#ffffff" opacity="0.58" />
+</svg>

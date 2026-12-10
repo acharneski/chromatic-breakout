@@ -9,5 +9,6 @@
     "icon": "CB",
     "launchLabel": "Play Chromatic Breakout",
     "pitch": "A Breakout remix where OKLab color graphs and an adaptive Tartlet synth soundtrack react live to combos, danger, dynamic gravity fields, wrap portals, and advancing brick formations.",
-    "video": "demo/demo.mp4"
+    "video": "demo/demo.mp4",
+    "thumbnail": "logo.svg"
 }
