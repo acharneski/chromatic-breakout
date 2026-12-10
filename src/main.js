@@ -17,6 +17,7 @@ const scoreEl = document.getElementById('hud-score');
 const highEl = document.getElementById('hud-high');
 const livesEl = document.getElementById('hud-lives');
 const levelEl = document.getElementById('hud-level');
+const classicBadge = document.getElementById('hud-classic-badge');
 const comboEl = document.getElementById('hud-combo');
 const pillGravity = document.getElementById('pill-gravity');
 const pillWalls = document.getElementById('pill-walls');
@@ -24,17 +25,29 @@ const pillAdvance = document.getElementById('pill-advance');
 const pillSpectrum = document.getElementById('pill-spectrum');
 
 // Overlays & controls
+const stageWrap = document.querySelector('.stage-wrap');
 const overlay = document.getElementById('game-overlay');
 const overlayTitle = document.getElementById('overlay-title');
 const overlaySubtitle = document.getElementById('overlay-subtitle');
 const overlayMeta = document.getElementById('overlay-meta');
+const modeSwitcher = document.getElementById('mode-switcher');
+const btnModeSignature = document.getElementById('btn-mode-signature');
+const btnModeClassic = document.getElementById('btn-mode-classic');
+const modeDesc = document.getElementById('mode-desc');
 const primaryBtn = document.getElementById('btn-primary');
+const overlaySecondaryRow = document.querySelector('.overlay-secondary-row');
+const overlayMenuBtn = document.getElementById('btn-overlay-menu');
+const overlayHelpBtn = document.getElementById('btn-overlay-help');
 const pauseBtn = document.getElementById('btn-pause');
 const muteBtn = document.getElementById('btn-mute');
 const audioDrawerBtn = document.getElementById('btn-audio-drawer');
 const audioDrawer = document.getElementById('audio-drawer');
+const themeDropdown = document.querySelector('.theme-dropdown');
 const themeMenu = document.getElementById('theme-list');
 const lockThemeToggle = document.getElementById('toggle-lock-theme');
+const helpBtn = document.getElementById('btn-help');
+const helpModal = document.getElementById('help-modal');
+const helpCloseBtn = document.getElementById('btn-help-close');
 
 // Initialize core systems
 const colorGraph = new ChromaticGraph();
@@ -50,9 +63,14 @@ const audioSync = createAudioSync({
   },
 });
 
-// Linkable URL settings (`?level=`, `?lockTheme=1`)
+// Linkable URL settings (`?classic=1`, `?level=`, `?lockTheme=1`)
 const urlSettings = createUrlSettings({
   schema: {
+    classic: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
     level: {
       default: 1,
       parse: parsers.int(1, 99, 1),
@@ -64,7 +82,12 @@ const urlSettings = createUrlSettings({
     },
   },
 });
+const rawSearchParams = new URLSearchParams(window.location.search);
 const initialUrlSettings = urlSettings.read();
+const initialClassicMode =
+  initialUrlSettings.classic || rawSearchParams.get('mode') === 'classic';
+const shouldAutostart =
+  parsers.bool(rawSearchParams.get('autostart') || '') || rawSearchParams.has('room');
 let configuredStartLevel = initialUrlSettings.level;
 let urlSyncReady = false;
 
@@ -73,6 +96,7 @@ const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
 const game = new GameState({
   colorGraph,
   audio,
+  classicMode: initialClassicMode,
   onStateChange: syncOverlay,
 });
 game.effects.reducedMotion = motionMedia.matches;
@@ -129,6 +153,30 @@ function buildThemePicker() {
 }
 buildThemePicker();
 
+function syncClassicModeUi() {
+  const isClassic = game.classicMode;
+  classicBadge.hidden = !isClassic;
+  btnModeSignature.classList.toggle('active', !isClassic);
+  btnModeSignature.setAttribute('aria-pressed', String(!isClassic));
+  btnModeClassic.classList.toggle('active', isClassic);
+  btnModeClassic.setAttribute('aria-pressed', String(isClassic));
+  modeDesc.textContent = isClassic
+    ? 'Static horizontal brick rows · flat paddle · straight-line speed progression'
+    : 'Gravity wells · wrap portals · marching waves · powerup capsules';
+}
+
+function setClassicMode(enabled, { syncUrl = true } = {}) {
+  const next = Boolean(enabled);
+  game.setClassicMode(next);
+  syncClassicModeUi();
+  if (syncUrl && urlSyncReady) {
+    urlSettings.write({ classic: next });
+  }
+}
+
+btnModeSignature.addEventListener('click', () => setClassicMode(false));
+btnModeClassic.addEventListener('click', () => setClassicMode(true));
+
 if (initialUrlSettings.lockTheme) {
   lockThemeToggle.checked = true;
   colorGraph.setLocked(true);
@@ -137,6 +185,7 @@ if (initialUrlSettings.lockTheme) {
 if (configuredStartLevel !== 1) {
   game.loadLevel(configuredStartLevel, 'title');
 }
+syncClassicModeUi();
 urlSyncReady = true;
 
 lockThemeToggle.addEventListener('change', (e) => {
@@ -147,17 +196,58 @@ lockThemeToggle.addEventListener('change', (e) => {
 urlSettings.onNavigate((next) => {
   lockThemeToggle.checked = next.lockTheme;
   colorGraph.setLocked(next.lockTheme);
+  const navParams = new URLSearchParams(window.location.search);
+  const nextClassic = next.classic || navParams.get('mode') === 'classic';
+  if (nextClassic !== game.classicMode) {
+    setClassicMode(nextClassic, { syncUrl: false });
+  }
   configuredStartLevel = next.level;
   if (next.level !== game.levelNumber) {
     game.loadLevel(next.level, game.phase === 'playing' ? 'playing' : 'title');
   }
 });
 
+// Help modal controls
+let lastFocusBeforeHelp = null;
+function openHelpModal() {
+  if (!helpModal.hidden) return;
+  lastFocusBeforeHelp = document.activeElement;
+  if (game.phase === 'playing') {
+    game.togglePause();
+  }
+  helpModal.hidden = false;
+  helpCloseBtn.focus({ preventScroll: true });
+}
+
+function closeHelpModal() {
+  if (helpModal.hidden) return;
+  helpModal.hidden = true;
+  if (lastFocusBeforeHelp && typeof lastFocusBeforeHelp.focus === 'function') {
+    lastFocusBeforeHelp.focus({ preventScroll: true });
+  }
+  lastFocusBeforeHelp = null;
+}
+
+helpBtn.addEventListener('click', () => {
+  if (helpModal.hidden) openHelpModal();
+  else closeHelpModal();
+});
+overlayHelpBtn.addEventListener('click', () => openHelpModal());
+helpCloseBtn.addEventListener('click', () => closeHelpModal());
+helpModal.addEventListener('click', (e) => {
+  if (e.target === helpModal) closeHelpModal();
+});
+
+overlayMenuBtn.addEventListener('click', () => {
+  game.loadLevel(configuredStartLevel, 'title');
+});
+
 // Overlay management
 function syncOverlay(state = game) {
-  const { phase, levelConfig, score, highScore } = state;
+  const { phase, levelConfig, score, highScore, classicMode } = state;
+  syncClassicModeUi();
   if (urlSyncReady) {
-    urlSettings.write({ level: state.levelNumber });
+    urlSettings.write({ level: state.levelNumber, classic: classicMode });
   }
   if (phase === 'playing') {
     overlay.hidden = true;
@@ -168,34 +258,59 @@ function syncOverlay(state = game) {
   overlay.hidden = false;
   if (phase === 'title') {
     overlayTitle.textContent = 'Chromatic Breakout';
-    overlaySubtitle.textContent =
-      'Dynamic OKLab color spectrums, adaptive Tartlet audio, creative gravity fields, wrap portals, and advancing block formations.';
-    overlayMeta.textContent = 'Move: Mouse / Touch / A-D / ←-→  •  Launch: Click or Space  •  Pause: P';
-    primaryBtn.textContent = 'Play Campaign';
+    overlaySubtitle.textContent = classicMode
+      ? 'Pure classic Breakout — static horizontal brick rows, flat paddle reflection, and progressive ball speed.'
+      : 'Dynamic OKLab color spectrums, adaptive Tartlet audio, creative gravity fields, wrap portals, and advancing block formations.';
+    overlayMeta.textContent =
+      `Best (${classicMode ? 'Classic' : 'Signature'}): ${highScore.toLocaleString()}  •  Move: Mouse / Touch / A-D / ←-→  •  Launch: Click or Space`;
+    modeSwitcher.hidden = false;
+    modeDesc.hidden = false;
+    primaryBtn.textContent = classicMode ? 'Play Classic' : 'Play Campaign';
     primaryBtn.hidden = false;
+    overlaySecondaryRow.hidden = false;
+    overlayMenuBtn.hidden = true;
+    overlayHelpBtn.hidden = false;
   } else if (phase === 'levelIntro') {
     overlayTitle.textContent = `Level ${levelConfig.id}: ${levelConfig.title}`;
     overlaySubtitle.textContent = levelConfig.subtitle;
     overlayMeta.textContent = `${state.gravity.getLabel()}  •  ${state.boundaries.getLabel()}  •  ${state.formation.getLabel()}`;
+    modeSwitcher.hidden = true;
+    modeDesc.hidden = true;
     primaryBtn.hidden = true;
+    overlaySecondaryRow.hidden = true;
   } else if (phase === 'paused') {
     overlayTitle.textContent = 'Paused';
-    overlaySubtitle.textContent = `Level ${levelConfig.id}: ${levelConfig.title}`;
+    overlaySubtitle.textContent = `${classicMode ? 'Classic · ' : ''}Level ${levelConfig.id}: ${levelConfig.title}`;
     overlayMeta.textContent = `Score: ${score.toLocaleString()}  •  High: ${highScore.toLocaleString()}`;
+    modeSwitcher.hidden = true;
+    modeDesc.hidden = true;
     primaryBtn.textContent = 'Resume';
     primaryBtn.hidden = false;
+    overlaySecondaryRow.hidden = false;
+    overlayMenuBtn.hidden = false;
+    overlayHelpBtn.hidden = false;
     pauseBtn.textContent = 'Resume';
   } else if (phase === 'levelClear') {
     overlayTitle.textContent = `Level ${levelConfig.id} Clear!`;
-    overlaySubtitle.textContent = 'Spectrum synchronized — advancing to next arena...';
+    overlaySubtitle.textContent = classicMode
+      ? 'Wall cleared — advancing to next classic stage...'
+      : 'Spectrum synchronized — advancing to next arena...';
     overlayMeta.textContent = `Score: ${score.toLocaleString()}`;
+    modeSwitcher.hidden = true;
+    modeDesc.hidden = true;
     primaryBtn.hidden = true;
+    overlaySecondaryRow.hidden = true;
   } else if (phase === 'gameOver') {
     overlayTitle.textContent = 'Game Over';
-    overlaySubtitle.textContent = `Reached Level ${levelConfig.id}: ${levelConfig.title}`;
+    overlaySubtitle.textContent = `Reached ${classicMode ? 'Classic ' : ''}Level ${levelConfig.id}: ${levelConfig.title}`;
     overlayMeta.textContent = `Final Score: ${score.toLocaleString()}  •  Best: ${highScore.toLocaleString()}`;
+    modeSwitcher.hidden = false;
+    modeDesc.hidden = false;
     primaryBtn.textContent = 'Play Again';
     primaryBtn.hidden = false;
+    overlaySecondaryRow.hidden = false;
+    overlayMenuBtn.hidden = false;
+    overlayHelpBtn.hidden = false;
   }
 }
 
@@ -250,16 +365,68 @@ canvas.addEventListener('pointerdown', async (e) => {
   }
 });
 
+canvas.addEventListener('pointercancel', () => {
+  game.pointerX = null;
+});
+
 // Keyboard controls
 window.addEventListener('keydown', async (e) => {
+  const active = document.activeElement;
+  const isFormField =
+    active &&
+    (active.tagName === 'INPUT' ||
+      active.tagName === 'TEXTAREA' ||
+      active.tagName === 'SELECT' ||
+      active.isContentEditable);
+
+  // Escape always closes topmost modal/drawer first, then toggles pause
+  if (e.key === 'Escape') {
+    if (!helpModal.hidden) {
+      e.preventDefault();
+      closeHelpModal();
+      return;
+    }
+    if (themeDropdown?.open) {
+      e.preventDefault();
+      themeDropdown.open = false;
+      return;
+    }
+    if (!audioDrawer.hidden) {
+      e.preventDefault();
+      audioDrawer.hidden = true;
+      audioDrawerBtn.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    if (isFormField) {
+      active.blur();
+      return;
+    }
+    game.togglePause();
+    return;
+  }
+
+  // Never fire single-key shortcuts inside form fields or with browser modifiers
+  if (isFormField) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  if (e.key === '?' || e.key === 'F1') {
+    e.preventDefault();
+    if (helpModal.hidden) openHelpModal();
+    else closeHelpModal();
+    return;
+  }
+
+  if (!helpModal.hidden) return;
+
   if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+    if (e.key === 'ArrowLeft' && game.phase === 'playing') e.preventDefault();
     game.keys.left = true;
     game.pointerX = null;
   } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+    if (e.key === 'ArrowRight' && game.phase === 'playing') e.preventDefault();
     game.keys.right = true;
     game.pointerX = null;
   } else if (e.key === ' ' || e.key === 'Enter') {
-    const active = document.activeElement;
     if (active?.tagName === 'BUTTON' && !active.hidden && active.offsetParent !== null) return;
     e.preventDefault();
     await audio.unlockAndStartMusic();
@@ -268,7 +435,7 @@ window.addEventListener('keydown', async (e) => {
     } else {
       game.launchBalls();
     }
-  } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+  } else if (e.key === 'p' || e.key === 'P') {
     game.togglePause();
   } else if (e.key === 'm' || e.key === 'M') {
     const next = audioSync.toggleMute();
@@ -286,7 +453,27 @@ window.addEventListener('keyup', (e) => {
   }
 });
 
+// Auto-pause on background tab switch & prevent stuck keys on blur
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    game.keys.left = false;
+    game.keys.right = false;
+    if (game.phase === 'playing') {
+      game.togglePause();
+    }
+  }
+});
+
+window.addEventListener('blur', () => {
+  game.keys.left = false;
+  game.keys.right = false;
+});
+
 window.addEventListener('resize', () => renderer.resize());
+if (typeof ResizeObserver !== 'undefined' && stageWrap) {
+  const ro = new ResizeObserver(() => renderer.resize());
+  ro.observe(stageWrap);
+}
 
 // HUD refresh throttled lightly per frame
 let hudAccum = 0;
@@ -321,6 +508,11 @@ const loop = new GameLoop({
 });
 
 syncOverlay(game);
+if (shouldAutostart) {
+  game.startNewGame(configuredStartLevel);
+} else if (!primaryBtn.hidden) {
+  primaryBtn.focus({ preventScroll: true });
+}
 loop.start();
 
 // Expose state for automated Playwright testing and inspection

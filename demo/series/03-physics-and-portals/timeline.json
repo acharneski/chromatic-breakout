@@ -3,8 +3,8 @@
   "slug": "03-physics-and-portals",
   "title": "Episode 3 — Gravity Fields & Wrap Portals",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-08T15:14:04.446Z",
-  "clockOriginEpochMs": 1796742779475,
+  "generatedAt": "2026-12-10T19:29:08.461Z",
+  "clockOriginEpochMs": 1796930883285,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 60720,
-    "rawVideoDurationMs": 60200
+    "durationMs": 60640,
+    "rawVideoDurationMs": 60120
   },
   "segments": {
     "introSplash": {
-      "startMs": 1,
-      "endMs": 2490,
-      "durationMs": 2489,
+      "startMs": 2,
+      "endMs": 2507,
+      "durationMs": 2505,
       "label": "Gravity Fields & Wrap Portals"
     },
     "gameplay": {
-      "startMs": 2490,
-      "endMs": 55107,
-      "durationMs": 52617,
+      "startMs": 2507,
+      "endMs": 55203,
+      "durationMs": 52696,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 55107,
-      "endMs": 59112,
-      "durationMs": 4005,
+      "startMs": 55203,
+      "endMs": 59213,
+      "durationMs": 4010,
       "label": "Explore Chromatic Breakout"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Wrap Horizon, Singularity gravity well, and Chromatic Vortex",
         "status": "passed",
         "startMs": 0,
-        "endMs": 59113,
-        "durationMs": 59178
+        "endMs": 59214,
+        "durationMs": 59283
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Gravity Fields & Wrap Portals",
-      "startMs": 1,
-      "endMs": 2490,
+      "startMs": 2,
+      "endMs": 2507,
       "box": {
         "x": 166.1,
         "y": 328.5,
@@ -74,26 +74,26 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2489
+      "durationMs": 2505
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 3678,
-      "endMs": 4114,
+      "startMs": 3732,
+      "endMs": 4142,
       "point": {
         "x": 720,
-        "y": 620.7,
+        "y": 574.4,
         "normX": 0.5,
-        "normY": 0.6207
+        "normY": 0.5744
       },
       "box": {
         "x": 647.5,
-        "y": 600.7,
+        "y": 554.4,
         "width": 144.9,
         "height": 40,
         "normX": 0.4497,
-        "normY": 0.6007,
+        "normY": 0.5544,
         "normWidth": 0.1007,
         "normHeight": 0.04
       },
@@ -105,16 +105,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2642
+        "glideStartMs": 2650
       },
       "id": 2,
-      "durationMs": 436
+      "durationMs": 410
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4171,
-      "endMs": 12091,
+      "startMs": 4217,
+      "endMs": 12137,
       "durationMs": 7920,
       "data": {
         "cueIndex": 1,
@@ -127,8 +127,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12562,
-      "endMs": 22562,
+      "startMs": 12593,
+      "endMs": 22593,
       "durationMs": 10000,
       "data": {
         "cueIndex": 2,
@@ -141,8 +141,8 @@
     {
       "kind": "screenshot",
       "label": "level-2-wrap-horizon",
-      "startMs": 23041,
-      "endMs": 23246,
+      "startMs": 23069,
+      "endMs": 23366,
       "data": {
         "slug": "level-2-wrap-horizon",
         "narrative": "Level 2: Wrap Horizon with active toroidal side portals.",
@@ -150,13 +150,13 @@
         "index": 1
       },
       "id": 5,
-      "durationMs": 205
+      "durationMs": 297
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23247,
-      "endMs": 33727,
+      "startMs": 23366,
+      "endMs": 33846,
       "durationMs": 10480,
       "data": {
         "cueIndex": 3,
@@ -169,8 +169,8 @@
     {
       "kind": "screenshot",
       "label": "level-5-singularity",
-      "startMs": 34248,
-      "endMs": 34486,
+      "startMs": 34326,
+      "endMs": 34555,
       "data": {
         "slug": "level-5-singularity",
         "narrative": "Level 5: Singularity central gravity well curving the ball trajectory.",
@@ -178,13 +178,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 238
+      "durationMs": 229
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 34486,
-      "endMs": 46166,
+      "startMs": 34555,
+      "endMs": 46235,
       "durationMs": 11680,
       "data": {
         "cueIndex": 4,
@@ -197,8 +197,8 @@
     {
       "kind": "screenshot",
       "label": "level-8-vortex",
-      "startMs": 46646,
-      "endMs": 46835,
+      "startMs": 46739,
+      "endMs": 46937,
       "data": {
         "slug": "level-8-vortex",
         "narrative": "Level 8: Chromatic Vortex with rotational currents, bumpers, and phased walls.",
@@ -206,13 +206,13 @@
         "index": 3
       },
       "id": 9,
-      "durationMs": 189
+      "durationMs": 198
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 46835,
-      "endMs": 54595,
+      "startMs": 46937,
+      "endMs": 54697,
       "durationMs": 7760,
       "data": {
         "cueIndex": 5,
@@ -225,17 +225,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Breakout",
-      "startMs": 55107,
-      "endMs": 59112,
+      "startMs": 55203,
+      "endMs": 59213,
       "box": {
-        "x": 163.5,
-        "y": 233,
-        "width": 1113,
-        "height": 549,
-        "normX": 0.1136,
-        "normY": 0.233,
-        "normWidth": 0.7729,
-        "normHeight": 0.549
+        "x": 164.3,
+        "y": 235,
+        "width": 1111.5,
+        "height": 548.3,
+        "normX": 0.1141,
+        "normY": 0.235,
+        "normWidth": 0.7718,
+        "normHeight": 0.5483
       },
       "data": {
         "heading": "Explore Chromatic Breakout",
@@ -243,18 +243,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 951,
-          "y": 364.1,
-          "width": 254.9,
-          "height": 281.8,
-          "normX": 0.6604,
-          "normY": 0.3641,
-          "normWidth": 0.177,
-          "normHeight": 0.2818
+          "x": 950.5,
+          "y": 366.9,
+          "width": 254.4,
+          "height": 281.2,
+          "normX": 0.6601,
+          "normY": 0.3669,
+          "normWidth": 0.1767,
+          "normHeight": 0.2812
         }
       },
       "id": 11,
-      "durationMs": 4005
+      "durationMs": 4010
     }
   ]
 }

@@ -188,10 +188,70 @@ export const LEVELS = [
   },
 ];
 
+const CLASSIC_LAYOUTS = [
+  [
+    '1111111111',
+    '2222222222',
+    '3333333333',
+    '4444444444',
+    '5555555555',
+    '6666666666',
+  ],
+  [
+    '1111111111',
+    '2222..2222',
+    '3333333333',
+    '4444..4444',
+    '5555555555',
+    '6666666666',
+  ],
+  [
+    'AAAAAAAAAA',
+    '1111111111',
+    '2222222222',
+    '3333333333',
+    '4444444444',
+    '5555555555',
+    '6666666666',
+  ],
+  [
+    '1111111111',
+    '22A2222A22',
+    '3333333333',
+    '444A44A444',
+    '5555555555',
+    '6666666666',
+    '1111111111',
+  ],
+];
+
+/**
+ * Retrieve Classic Mode level definition: static horizontal brick rows,
+ * zero-G straight-line physics, solid bounce walls, and no advancing waves.
+ */
+export function getClassicLevelConfig(levelNumber) {
+  const layout = CLASSIC_LAYOUTS[(levelNumber - 1) % CLASSIC_LAYOUTS.length];
+  const baseBiome = LEVELS[(levelNumber - 1) % LEVELS.length].biome;
+  return {
+    id: levelNumber,
+    title: `Classic Stage ${levelNumber}`,
+    subtitle: 'Static horizontal brick rows, flat paddle, and straight-line speed progression',
+    biome: baseBiome,
+    gravity: { type: 'none' },
+    walls: { mode: 'bounce' },
+    advance: { mode: 'none' },
+    classic: true,
+    layout,
+  };
+}
+
 /**
  * Retrieve level definition by 1-based level number (wraps into Endless Loop after level 10).
  */
-export function getLevelConfig(levelNumber) {
+export function getLevelConfig(levelNumber, { classic = false } = {}) {
+  if (classic) {
+    return getClassicLevelConfig(levelNumber);
+  }
   if (levelNumber <= LEVELS.length) {
     return LEVELS[levelNumber - 1];
   }
@@ -263,7 +323,13 @@ export function buildLevelBricks(levelConfig) {
         slot = 2;
       }
 
-      bricks.push(createBrick({ col: c, row: r, x, y, w: brickW, h: brickH, type, hp, slot }));
+      const brick = createBrick({ col: c, row: r, x, y, w: brickW, h: brickH, type, hp, slot });
+      if (levelConfig.classic) {
+        // Classic Breakout awards more points for higher brick rows
+        const rowBonus = Math.max(1, rows.length - r) * 10;
+        brick.points = type === 'armored' ? rowBonus * 2 : rowBonus;
+      }
+      bricks.push(brick);
     }
   }
   return bricks;

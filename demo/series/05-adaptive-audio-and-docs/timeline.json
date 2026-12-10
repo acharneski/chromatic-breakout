@@ -3,8 +3,8 @@
   "slug": "05-adaptive-audio-and-docs",
   "title": "Episode 5 — Adaptive Tartlet Synth & Architecture Docs",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-08T15:16:15.309Z",
-  "clockOriginEpochMs": 1796742908119,
+  "generatedAt": "2026-12-10T19:31:19.279Z",
+  "clockOriginEpochMs": 1796931012337,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -18,21 +18,21 @@
   },
   "segments": {
     "introSplash": {
-      "startMs": 1,
-      "endMs": 2495,
-      "durationMs": 2494,
+      "startMs": 4,
+      "endMs": 2507,
+      "durationMs": 2503,
       "label": "Adaptive Tartlet Synth & Docs"
     },
     "gameplay": {
-      "startMs": 2495,
-      "endMs": 57289,
-      "durationMs": 54794,
+      "startMs": 2507,
+      "endMs": 57318,
+      "durationMs": 54811,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 57289,
-      "endMs": 61162,
-      "durationMs": 3873,
+      "startMs": 57318,
+      "endMs": 61198,
+      "durationMs": 3880,
       "label": "Explore Chromatic Breakout"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 5: Live Tartlet Synth drawer, Sound mute toggle, and interactive Docs guide",
         "status": "passed",
         "startMs": 0,
-        "endMs": 61164,
-        "durationMs": 61234
+        "endMs": 61200,
+        "durationMs": 61270
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Adaptive Tartlet Synth & Docs",
-      "startMs": 1,
-      "endMs": 2495,
+      "startMs": 4,
+      "endMs": 2507,
       "box": {
-        "x": 166.1,
-        "y": 311,
-        "width": 1107.8,
-        "height": 404.3,
-        "normX": 0.1154,
-        "normY": 0.311,
-        "normWidth": 0.7693,
-        "normHeight": 0.4043
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 5",
@@ -74,26 +74,26 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2494
+      "durationMs": 2503
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 3723,
-      "endMs": 4113,
+      "startMs": 3726,
+      "endMs": 4122,
       "point": {
         "x": 720,
-        "y": 620.7,
+        "y": 574.4,
         "normX": 0.5,
-        "normY": 0.6207
+        "normY": 0.5744
       },
       "box": {
         "x": 647.5,
-        "y": 600.7,
+        "y": 554.4,
         "width": 144.9,
         "height": 40,
         "normX": 0.4497,
-        "normY": 0.6007,
+        "normY": 0.5544,
         "normWidth": 0.1007,
         "normHeight": 0.04
       },
@@ -105,16 +105,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2641
+        "glideStartMs": 2650
       },
       "id": 2,
-      "durationMs": 390
+      "durationMs": 396
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4188,
-      "endMs": 11788,
+      "startMs": 4194,
+      "endMs": 11794,
       "durationMs": 7600,
       "data": {
         "cueIndex": 1,
@@ -127,8 +127,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12242,
-      "endMs": 23282,
+      "startMs": 12260,
+      "endMs": 23300,
       "durationMs": 11040,
       "data": {
         "cueIndex": 2,
@@ -141,21 +141,21 @@
     {
       "kind": "click",
       "label": "btn-audio-drawer",
-      "startMs": 13129,
-      "endMs": 13746,
+      "startMs": 13055,
+      "endMs": 13644,
       "point": {
-        "x": 452.6,
-        "y": 77.4,
-        "normX": 0.3143,
-        "normY": 0.0774
+        "x": 993.3,
+        "y": 30.1,
+        "normX": 0.6898,
+        "normY": 0.0301
       },
       "box": {
-        "x": 423.5,
-        "y": 62.9,
+        "x": 964.3,
+        "y": 15.6,
         "width": 58.1,
         "height": 29,
-        "normX": 0.2941,
-        "normY": 0.0629,
+        "normX": 0.6696,
+        "normY": 0.0156,
         "normWidth": 0.0403,
         "normHeight": 0.029
       },
@@ -167,16 +167,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12242
+        "glideStartMs": 12260
       },
       "id": 5,
-      "durationMs": 617
+      "durationMs": 589
     },
     {
       "kind": "screenshot",
       "label": "tartlet-synth-drawer",
-      "startMs": 23770,
-      "endMs": 23985,
+      "startMs": 23791,
+      "endMs": 24038,
       "data": {
         "slug": "tartlet-synth-drawer",
         "narrative": "Live Tartlet Adaptive Soundtrack drawer beneath the active arena.",
@@ -184,13 +184,13 @@
         "index": 1
       },
       "id": 6,
-      "durationMs": 215
+      "durationMs": 247
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23985,
-      "endMs": 32705,
+      "startMs": 24039,
+      "endMs": 32759,
       "durationMs": 8720,
       "data": {
         "cueIndex": 3,
@@ -203,21 +203,21 @@
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 24958,
-      "endMs": 25461,
+      "startMs": 24839,
+      "endMs": 25383,
       "point": {
-        "x": 371.7,
-        "y": 77.4,
-        "normX": 0.2581,
-        "normY": 0.0774
+        "x": 912.4,
+        "y": 30.1,
+        "normX": 0.6336,
+        "normY": 0.0301
       },
       "box": {
-        "x": 327.8,
-        "y": 62.9,
+        "x": 868.5,
+        "y": 15.6,
         "width": 87.7,
         "height": 29,
-        "normX": 0.2276,
-        "normY": 0.0629,
+        "normX": 0.6032,
+        "normY": 0.0156,
         "normWidth": 0.0609,
         "normHeight": 0.029
       },
@@ -229,29 +229,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23985
+        "glideStartMs": 24039
       },
       "id": 8,
-      "durationMs": 503
+      "durationMs": 544
     },
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 26947,
-      "endMs": 27436,
+      "startMs": 26845,
+      "endMs": 27383,
       "point": {
-        "x": 371.5,
-        "y": 77.4,
-        "normX": 0.258,
-        "normY": 0.0774
+        "x": 912.5,
+        "y": 30.1,
+        "normX": 0.6337,
+        "normY": 0.0301
       },
       "box": {
-        "x": 327.8,
-        "y": 62.9,
+        "x": 868.8,
+        "y": 15.6,
         "width": 87.5,
         "height": 29,
-        "normX": 0.2276,
-        "normY": 0.0629,
+        "normX": 0.6033,
+        "normY": 0.0156,
         "normWidth": 0.0608,
         "normHeight": 0.029
       },
@@ -263,16 +263,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26117
+        "glideStartMs": 26016
       },
       "id": 9,
-      "durationMs": 489
+      "durationMs": 538
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 33208,
-      "endMs": 40968,
+      "startMs": 33257,
+      "endMs": 41017,
       "durationMs": 7760,
       "data": {
         "cueIndex": 4,
@@ -285,21 +285,21 @@
     {
       "kind": "click",
       "label": "link-docs",
-      "startMs": 34041,
-      "endMs": 34639,
+      "startMs": 34112,
+      "endMs": 34759,
       "point": {
-        "x": 613.2,
-        "y": 77.4,
-        "normX": 0.4258,
-        "normY": 0.0774
+        "x": 1153.9,
+        "y": 30.1,
+        "normX": 0.8013,
+        "normY": 0.0301
       },
       "box": {
-        "x": 585.1,
-        "y": 60.3,
+        "x": 1125.9,
+        "y": 13,
         "width": 56.1,
         "height": 34.3,
-        "normX": 0.4063,
-        "normY": 0.0603,
+        "normX": 0.7819,
+        "normY": 0.013,
         "normWidth": 0.039,
         "normHeight": 0.0343
       },
@@ -311,16 +311,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33208
+        "glideStartMs": 33257
       },
       "id": 11,
-      "durationMs": 598
+      "durationMs": 647
     },
     {
       "kind": "screenshot",
       "label": "architecture-docs",
-      "startMs": 41468,
-      "endMs": 41864,
+      "startMs": 41483,
+      "endMs": 41878,
       "data": {
         "slug": "architecture-docs",
         "narrative": "Interactive ThemeCAD & Tartlet architecture documentation page.",
@@ -328,13 +328,13 @@
         "index": 2
       },
       "id": 12,
-      "durationMs": 396
+      "durationMs": 395
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 41864,
-      "endMs": 49304,
+      "startMs": 41878,
+      "endMs": 49318,
       "durationMs": 7440,
       "data": {
         "cueIndex": 5,
@@ -347,8 +347,8 @@
     {
       "kind": "select",
       "label": "doc-theme-select",
-      "startMs": 41864,
-      "endMs": 43338,
+      "startMs": 41878,
+      "endMs": 43362,
       "point": {
         "x": 966.2,
         "y": 31,
@@ -376,13 +376,13 @@
         "value": "hydroZone"
       },
       "id": 14,
-      "durationMs": 1474
+      "durationMs": 1484
     },
     {
       "kind": "select",
       "label": "doc-theme-select",
-      "startMs": 44150,
-      "endMs": 45415,
+      "startMs": 44172,
+      "endMs": 45431,
       "point": {
         "x": 966.2,
         "y": 31,
@@ -410,13 +410,13 @@
         "value": "solstice"
       },
       "id": 15,
-      "durationMs": 1265
+      "durationMs": 1259
     },
     {
       "kind": "screenshot",
       "label": "docs-solstice-theme",
-      "startMs": 49773,
-      "endMs": 50179,
+      "startMs": 49788,
+      "endMs": 50207,
       "data": {
         "slug": "docs-solstice-theme",
         "narrative": "Architecture guide previewed in the Solstice ThemeCAD palette.",
@@ -424,13 +424,13 @@
         "index": 3
       },
       "id": 16,
-      "durationMs": 406
+      "durationMs": 419
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 50179,
-      "endMs": 56819,
+      "startMs": 50207,
+      "endMs": 56847,
       "durationMs": 6640,
       "data": {
         "cueIndex": 6,
@@ -443,8 +443,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Breakout",
-      "startMs": 57289,
-      "endMs": 61162,
+      "startMs": 57318,
+      "endMs": 61198,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -472,7 +472,7 @@
         }
       },
       "id": 18,
-      "durationMs": 3873
+      "durationMs": 3880
     }
   ]
 }

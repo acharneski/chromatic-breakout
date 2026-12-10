@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'"
@@ -23,6 +23,7 @@
     <header class="topbar">
       <div class="brand-group">
         <span id="hud-level" class="level-badge">1 · First Light</span>
+        <span id="hud-classic-badge" class="classic-badge" hidden>CLASSIC</span>
       </div>
 
       <div class="stats-bar" aria-live="polite">
@@ -81,6 +82,15 @@
         >
           Docs
         </a>
+        <button
+          id="btn-help"
+          type="button"
+          class="btn-subtle btn-icon"
+          title="Help &amp; Shortcuts (?)"
+          aria-label="Help and Keyboard Shortcuts"
+        >
+          ?
+        </button>
       </div>
     </header>
 
@@ -100,14 +110,50 @@
           aria-label="Chromatic Breakout Playfield"
         ></canvas>
 
-        <section id="game-overlay" class="overlay" aria-live="assertive">
+        <section
+          id="game-overlay"
+          class="overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="overlay-title"
+          aria-live="assertive"
+        >
           <div class="overlay-card">
             <h2 id="overlay-title">Chromatic Breakout</h2>
             <p id="overlay-subtitle"></p>
+            <div id="mode-switcher" class="mode-switcher" role="group" aria-label="Game Mode">
+              <button
+                id="btn-mode-signature"
+                type="button"
+                class="mode-btn active"
+                aria-pressed="true"
+              >
+                Signature
+              </button>
+              <button
+                id="btn-mode-classic"
+                type="button"
+                class="mode-btn"
+                aria-pressed="false"
+              >
+                Classic
+              </button>
+            </div>
+            <p id="mode-desc" class="mode-desc"></p>
             <p id="overlay-meta" class="overlay-meta"></p>
-            <button id="btn-primary" type="button" class="btn-primary">
-              Play Campaign
-            </button>
+            <div class="overlay-actions">
+              <button id="btn-primary" type="button" class="btn-primary">
+                Play Campaign
+              </button>
+              <div class="overlay-secondary-row">
+                <button id="btn-overlay-menu" type="button" class="btn-subtle" hidden>
+                  Main Menu
+                </button>
+                <button id="btn-overlay-help" type="button" class="btn-subtle">
+                  How to Play (?)
+                </button>
+              </div>
+            </div>
           </div>
         </section>
       </div>
@@ -127,6 +173,60 @@
           document-id="chromatic-breakout"
           blob-index="soundtrack"
         ></tartlet-player>
+      </section>
+
+      <section
+        id="help-modal"
+        class="modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="help-title"
+        hidden
+      >
+        <div class="help-card">
+          <div class="help-header">
+            <h2 id="help-title">How to Play &amp; Shortcuts</h2>
+            <button
+              id="btn-help-close"
+              type="button"
+              class="btn-subtle btn-icon"
+              aria-label="Close help"
+            >
+              ✕
+            </button>
+          </div>
+          <div class="help-body">
+            <p>
+              <strong>Signature Mode:</strong> 10 arenas featuring gravity wells, wrap-around portals, marching brick waves, and powerup capsules.
+            </p>
+            <p>
+              <strong>Classic Mode (<code>?classic=1</code>):</strong> Pure arcade Breakout — static horizontal brick rows, flat paddle reflection, straight-line trajectories, and classic speed progression.
+            </p>
+            <h3>Controls</h3>
+            <ul class="shortcut-list">
+              <li>
+                <span>Move Paddle</span>
+                <span><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd> / Mouse / Touch</span>
+              </li>
+              <li>
+                <span>Launch Ball / Start</span>
+                <span><kbd>Space</kbd> / <kbd>Enter</kbd> / Tap</span>
+              </li>
+              <li>
+                <span>Pause / Close Modal</span>
+                <span><kbd>Esc</kbd> or <kbd>P</kbd></span>
+              </li>
+              <li>
+                <span>Mute / Unmute Sound</span>
+                <span><kbd>M</kbd></span>
+              </li>
+              <li>
+                <span>Help &amp; Shortcuts</span>
+                <span><kbd>?</kbd> or <kbd>F1</kbd></span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </section>
     </main>
 

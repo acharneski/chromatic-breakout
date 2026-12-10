@@ -24,12 +24,14 @@ import { buildLevelBricks, getLevelConfig } from './levels.js';
 import { EffectsManager } from '../render/effects.js';
 
 const HIGH_SCORE_KEY = 'chromatic-breakout-highscore-v1';
+const CLASSIC_HIGH_SCORE_KEY = 'chromatic-breakout-classic-highscore-v1';
 
 export class GameState {
-  constructor({ colorGraph, audio, onStateChange }) {
+  constructor({ colorGraph, audio, onStateChange, classicMode = false }) {
     this.colorGraph = colorGraph;
     this.audio = audio;
     this.onStateChange = onStateChange || (() => {});
+    this.classicMode = Boolean(classicMode);
 
     this.gravity = new GravityField(WORLD_WIDTH, WORLD_HEIGHT);
     this.boundaries = new BoundarySystem(WORLD_WIDTH, WORLD_HEIGHT);
@@ -38,13 +40,14 @@ export class GameState {
 
     this.phase = 'title'; // 'title' | 'levelIntro' | 'playing' | 'paused' | 'levelClear' | 'gameOver'
     this.levelNumber = 1;
-    this.levelConfig = getLevelConfig(1);
+    this.levelConfig = getLevelConfig(1, { classic: this.classicMode });
     this.score = 0;
     this.highScore = this._loadHighScore();
     this.lives = 3;
     this.combo = 0;
     this.comboTimer = 0;
     this.nextExtraLifeScore = 5000;
+    this.classicBrickHits = 0;
 
     this.paddle = createPaddle();
     this.balls = [];
@@ -61,9 +64,13 @@ export class GameState {
     this.loadLevel(1, 'title');
   }
 
+  _getHighScoreKey() {
+    return this.classicMode ? CLASSIC_HIGH_SCORE_KEY : HIGH_SCORE_KEY;
+  }
+
   _loadHighScore() {
     try {
-      return Number(localStorage.getItem(HIGH_SCORE_KEY) || 0) || 0;
+      return Number(localStorage.getItem(this._getHighScoreKey()) || 0) || 0;
     } catch {
       return 0;
     }
@@ -73,11 +80,28 @@ export class GameState {
     if (this.score > this.highScore) {
       this.highScore = this.score;
       try {
-        localStorage.setItem(HIGH_SCORE_KEY, String(this.highScore));
+        localStorage.setItem(this._getHighScoreKey(), String(this.highScore));
       } catch {
         // Ignore storage errors
       }
     }
+  }
+
+  setClassicMode(enabled, { reloadLevel = true } = {}) {
+    const next = Boolean(enabled);
+    if (this.classicMode === next) return;
+    this.classicMode = next;
+    this.highScore = this._loadHighScore();
+    if (reloadLevel) {
+      const targetPhase = this.phase === 'playing' || this.phase === 'paused' ? 'title' : this.phase;
+      this.loadLevel(this.levelNumber, targetPhase);
+    } else {
+      this.onStateChange(this);
+    }
+  }
+
+  _getClassicLaunchSpeed() {
+    return Math.min(660, 480 + (this.levelNumber - 1) * 28);
   }
 
   startNewGame(startLevel = 1) {
@@ -91,10 +115,11 @@ export class GameState {
 
   loadLevel(levelNumber, nextPhase = 'levelIntro') {
     this.levelNumber = levelNumber;
-    this.levelConfig = getLevelConfig(levelNumber);
+    this.levelConfig = getLevelConfig(levelNumber, { classic: this.classicMode });
     this.bricks = buildLevelBricks(this.levelConfig);
     this.powerups = [];
     this.effects.clear();
+    this.classicBrickHits = 0;
 
     this.paddle = createPaddle();
     this.shieldActive = false;
@@ -116,7 +141,8 @@ export class GameState {
   _resetBallOnPaddle() {
     const bx = this.paddle.x + this.paddle.w * 0.5;
     const by = this.paddle.y - 10;
-    this.balls = [createBall(bx, by, 0, -490, true)];
+    const speed = this.classicMode ? this._getClassicLaunchSpeed() : 490;
+    this.balls = [createBall(bx, by, 0, -speed, true)];
   }
 
   launchBalls() {
@@ -130,7 +156,7 @@ export class GameState {
       if (!ball.stuck) continue;
       ball.stuck = false;
       const spread = (Math.random() - 0.5) * 0.45;
-      const speed = 500;
+      const speed = this.classicMode ? this._getClassicLaunchSpeed() : 500;
       ball.vx = Math.sin(spread) * speed;
       ball.vy = -Math.cos(spread) * speed;
       this.audio.sfx.playPaddleBounce({
@@ -356,7 +382,10 @@ export class GameState {
         }
 
         // Paddle bounce
-        const padHit = resolvePaddleBounce(ball, this.paddle);
+        const padHit = resolvePaddleBounce(ball, this.paddle, {
+          classic: this.classicMode,
+          speedFactor: this.classicMode ? 1.022 : 1.015,
+        });
         if (padHit) {
           this.paddle.hitFlash = 1;
           this.combo = 0;
@@ -472,11 +501,26 @@ export class GameState {
         this._detonateNova(brick);
       }
 
-      // Chance to drop a powerup capsule
-      const dropChance = brick.type === 'prism' ? 0.55 : 0.18;
-      if (Math.random() < dropChance) {
-        const typeDef = rollPowerupType(this.gravity.config.type !== 'none');
-        this.powerups.push(createPowerupCapsule(cx, cy, typeDef));
+      if (this.classicMode) {
+        this.classicBrickHits += 1;
+        // Classic arcade Breakout speed steps (after 4 hits, 12 hits, or breaking upper rows)
+        if (this.classicBrickHits === 4 || this.classicBrickHits === 12 || brick.row <= 1) {
+          const curSpeed = Math.hypot(ball.vx, ball.vy);
+          const boost = brick.row <= 1 ? 1.012 : 1.05;
+          const targetSpeed = Math.min(MAX_BALL_SPEED, curSpeed * boost);
+          if (curSpeed > 1) {
+            const scale = targetSpeed / curSpeed;
+            ball.vx *= scale;
+            ball.vy *= scale;
+          }
+        }
+      } else {
+        // Chance to drop a powerup capsule (Signature mode)
+        const dropChance = brick.type === 'prism' ? 0.55 : 0.18;
+        if (Math.random() < dropChance) {
+          const typeDef = rollPowerupType(this.gravity.config.type !== 'none');
+          this.powerups.push(createPowerupCapsule(cx, cy, typeDef));
+        }
       }
     }
 

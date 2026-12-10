@@ -3,8 +3,8 @@
   "slug": "04-invaders-and-powerups",
   "title": "Episode 4 — Advancing Formations & Powerups",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-08T15:15:08.003Z",
-  "clockOriginEpochMs": 1796742844559,
+  "generatedAt": "2026-12-10T19:30:12.224Z",
+  "clockOriginEpochMs": 1796930948574,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 59120,
-    "rawVideoDurationMs": 58600
+    "durationMs": 59520,
+    "rawVideoDurationMs": 59000
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2508,
-      "durationMs": 2506,
+      "startMs": 4,
+      "endMs": 2490,
+      "durationMs": 2486,
       "label": "Advancing Formations & Powerups"
     },
     "gameplay": {
-      "startMs": 2508,
-      "endMs": 53597,
-      "durationMs": 51089,
+      "startMs": 2490,
+      "endMs": 54036,
+      "durationMs": 51546,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 53597,
-      "endMs": 57666,
-      "durationMs": 4069,
+      "startMs": 54036,
+      "endMs": 58026,
+      "durationMs": 3990,
       "label": "Explore Chromatic Breakout"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Invader march, Nova explosions, Multi-Ball powerups, and reactive gravity",
         "status": "passed",
         "startMs": 0,
-        "endMs": 57667,
-        "durationMs": 57740
+        "endMs": 58028,
+        "durationMs": 58092
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Advancing Formations & Powerups",
-      "startMs": 2,
-      "endMs": 2508,
+      "startMs": 4,
+      "endMs": 2490,
       "box": {
         "x": 166.1,
         "y": 311,
@@ -74,26 +74,26 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2506
+      "durationMs": 2486
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 3669,
-      "endMs": 4064,
+      "startMs": 3676,
+      "endMs": 4081,
       "point": {
         "x": 720,
-        "y": 620.7,
+        "y": 574.4,
         "normX": 0.5,
-        "normY": 0.6207
+        "normY": 0.5744
       },
       "box": {
         "x": 647.5,
-        "y": 600.7,
+        "y": 554.4,
         "width": 144.9,
         "height": 40,
         "normX": 0.4497,
-        "normY": 0.6007,
+        "normY": 0.5544,
         "normWidth": 0.1007,
         "normHeight": 0.04
       },
@@ -105,10 +105,10 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2654
+        "glideStartMs": 2636
       },
       "id": 2,
-      "durationMs": 395
+      "durationMs": 405
     },
     {
       "kind": "narration",
@@ -127,8 +127,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14125,
-      "endMs": 24605,
+      "startMs": 14120,
+      "endMs": 24600,
       "durationMs": 10480,
       "data": {
         "cueIndex": 2,
@@ -141,8 +141,8 @@
     {
       "kind": "screenshot",
       "label": "level-4-invader-march",
-      "startMs": 25083,
-      "endMs": 25250,
+      "startMs": 25092,
+      "endMs": 25259,
       "data": {
         "slug": "level-4-invader-march",
         "narrative": "Level 4: March of Prisms with stepping invader formation and Nova chain blast.",
@@ -155,8 +155,8 @@
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 25250,
-      "endMs": 34530,
+      "startMs": 25259,
+      "endMs": 34539,
       "durationMs": 9280,
       "data": {
         "cueIndex": 3,
@@ -169,8 +169,8 @@
     {
       "kind": "screenshot",
       "label": "powerup-frenzy",
-      "startMs": 35024,
-      "endMs": 35249,
+      "startMs": 35028,
+      "endMs": 35188,
       "data": {
         "slug": "powerup-frenzy",
         "narrative": "Multi-Ball, Wide Paddle, and Phase Shield active simultaneously.",
@@ -178,13 +178,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 225
+      "durationMs": 160
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 35249,
-      "endMs": 44129,
+      "startMs": 35188,
+      "endMs": 44068,
       "durationMs": 8880,
       "data": {
         "cueIndex": 4,
@@ -197,8 +197,8 @@
     {
       "kind": "screenshot",
       "label": "level-9-invasion-cascade",
-      "startMs": 44622,
-      "endMs": 44917,
+      "startMs": 44718,
+      "endMs": 45220,
       "data": {
         "slug": "level-9-invasion-cascade",
         "narrative": "Level 9: Invasion Cascade with reactive gravity polarity and armored swarm.",
@@ -206,13 +206,13 @@
         "index": 3
       },
       "id": 9,
-      "durationMs": 295
+      "durationMs": 502
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 44918,
-      "endMs": 53078,
+      "startMs": 45220,
+      "endMs": 53380,
       "durationMs": 8160,
       "data": {
         "cueIndex": 5,
@@ -225,17 +225,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Breakout",
-      "startMs": 53597,
-      "endMs": 57666,
+      "startMs": 54036,
+      "endMs": 58026,
       "box": {
-        "x": 165.1,
-        "y": 237.3,
-        "width": 1109.7,
-        "height": 547.4,
-        "normX": 0.1147,
-        "normY": 0.2373,
-        "normWidth": 0.7706,
-        "normHeight": 0.5474
+        "x": 164.3,
+        "y": 235,
+        "width": 1111.5,
+        "height": 548.3,
+        "normX": 0.1141,
+        "normY": 0.235,
+        "normWidth": 0.7718,
+        "normHeight": 0.5483
       },
       "data": {
         "heading": "Explore Chromatic Breakout",
@@ -243,18 +243,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 950.5,
-          "y": 366.9,
-          "width": 254.4,
-          "height": 281.2,
-          "normX": 0.6601,
-          "normY": 0.3669,
-          "normWidth": 0.1767,
-          "normHeight": 0.2812
+          "x": 950.2,
+          "y": 368.7,
+          "width": 254,
+          "height": 280.8,
+          "normX": 0.6599,
+          "normY": 0.3687,
+          "normWidth": 0.1764,
+          "normHeight": 0.2808
         }
       },
       "id": 11,
-      "durationMs": 4069
+      "durationMs": 3990
     }
   ]
 }

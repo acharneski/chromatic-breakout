@@ -1,20 +1,20 @@
 1
-00:00:04,171 --> 00:00:12,091
+00:00:04,217 --> 00:00:12,137
 Beyond classic Breakout, Chromatic Breakout layers toroidal wrap portals and dynamic gravity fields onto each stage of the campaign.
 
 2
-00:00:12,562 --> 00:00:22,562
+00:00:12,593 --> 00:00:22,593
 Level 2, Wrap Horizon, turns both side boundaries into glowing toroidal portals. Shots aimed at the edge emerge seamlessly on the opposite side.
 
 3
-00:00:23,247 --> 00:00:33,727
+00:00:23,366 --> 00:00:33,846
 Level 5, Singularity, places a central gravity well right in the middle of the arena, bending ball trajectories into dramatic orbital arcs around wrap walls.
 
 4
-00:00:34,486 --> 00:00:46,166
+00:00:34,555 --> 00:00:46,235
 Level 8, Chromatic Vortex, combines swirling rotational currents with phased walls that cycle between solid reflectors and open portals, plus indestructible bumpers.
 
 5
-00:00:46,835 --> 00:00:54,595
+00:00:46,937 --> 00:00:54,697
 Each level updates the rule strip at the top of the arena so you can read the active gravity, boundary, and formation rules at a glance.
 
