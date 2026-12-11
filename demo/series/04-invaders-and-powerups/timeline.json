@@ -65,12 +65,7 @@
         "badge": "Episode 4",
         "title": "Advancing Formations & Powerups",
         "subtitle": "Marching invader walls, Nova chain blasts, Multi-Ball, and reactive gravity flips.",
-        "commands": [
-          "Invader March",
-          "Nova Blasts",
-          "Multi-Ball & Shield",
-          "Reactive Gravity"
-        ],
+        "commands": ["Invader March", "Nova Blasts", "Multi-Ball & Shield", "Reactive Gravity"],
         "theme": "system"
       },
       "id": 1,

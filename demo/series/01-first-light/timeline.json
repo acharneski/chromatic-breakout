@@ -65,12 +65,7 @@
         "badge": "Episode 1",
         "title": "First Light & Core Gameplay",
         "subtitle": "Explore the HUD, launch into Level 1, build combos, and test pause controls.",
-        "commands": [
-          "Play Campaign",
-          "Launch Ball",
-          "Combo Rally",
-          "Pause & Resume"
-        ],
+        "commands": ["Play Campaign", "Launch Ball", "Combo Rally", "Pause & Resume"],
         "theme": "system"
       },
       "id": 1,

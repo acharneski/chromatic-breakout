@@ -65,12 +65,7 @@
         "badge": "Episode 2",
         "title": "ThemeCAD Perceptual Color Graph",
         "subtitle": "Switch live across nine OKLab-solved palettes, lock themes, and trigger Prism glides.",
-        "commands": [
-          "Spectrum Menu",
-          "Lock Theme",
-          "Light & High Contrast",
-          "Prism Drift"
-        ],
+        "commands": ["Spectrum Menu", "Lock Theme", "Light & High Contrast", "Prism Drift"],
         "theme": "system"
       },
       "id": 1,

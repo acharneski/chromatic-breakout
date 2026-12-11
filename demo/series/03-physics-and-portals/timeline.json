@@ -65,12 +65,7 @@
         "badge": "Episode 3",
         "title": "Gravity Fields & Wrap Portals",
         "subtitle": "Toroidal side portals, central gravity wells, and swirling chromatic vortices.",
-        "commands": [
-          "Wrap Horizon",
-          "Singularity Well",
-          "Chromatic Vortex",
-          "Phased Walls"
-        ],
+        "commands": ["Wrap Horizon", "Singularity Well", "Chromatic Vortex", "Phased Walls"],
         "theme": "system"
       },
       "id": 1,

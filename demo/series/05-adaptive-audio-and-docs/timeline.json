@@ -65,12 +65,7 @@
         "badge": "Episode 5",
         "title": "Adaptive Tartlet Synth & Docs",
         "subtitle": "Inspect the live Tartlet soundtrack drawer, audio controls, and ThemeCAD tech guide.",
-        "commands": [
-          "Synth Drawer",
-          "Adaptive Params",
-          "Mute Toggle",
-          "Architecture Docs"
-        ],
+        "commands": ["Synth Drawer", "Adaptive Params", "Mute Toggle", "Architecture Docs"],
         "theme": "system"
       },
       "id": 1,
