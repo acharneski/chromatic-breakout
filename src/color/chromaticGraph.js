@@ -87,11 +87,7 @@ function isPathContinuous(keyframes) {
       b.canvas[1] - a.canvas[1],
       b.canvas[2] - a.canvas[2]
     );
-    const dText = Math.hypot(
-      b.text[0] - a.text[0],
-      b.text[1] - a.text[1],
-      b.text[2] - a.text[2]
-    );
+    const dText = Math.hypot(b.text[0] - a.text[0], b.text[1] - a.text[1], b.text[2] - a.text[2]);
     if (dCanvas > MAX_SMOOTH_KEYFRAME_STEP || dText > MAX_SMOOTH_KEYFRAME_STEP) {
       return false;
     }
@@ -467,7 +463,8 @@ export class ChromaticGraph {
 
     // Polarity-matched reactive targets so danger/combo never pull light themes into mid-gray
     const isLight = basePalette.canvas.L > 0.55;
-    const dangerNode = this.nodes.get(isLight ? 'questLog' : 'rosewood') || this.nodes.get(defaultTheme);
+    const dangerNode =
+      this.nodes.get(isLight ? 'questLog' : 'rosewood') || this.nodes.get(defaultTheme);
     const highEnergyNode = this.nodes.get(isLight ? 'powerUp' : 'synthwave') || dangerNode;
 
     const wDanger = this.dangerWeight * 0.55;
@@ -480,15 +477,40 @@ export class ChromaticGraph {
 
       // Subtle feedback boosts for prism flash, paddle hit, portal warp, nova blast & powerups
       if (this.prismFlash > 0.01 && (key === 'accent' || key === 'ball' || key === 'brand')) {
-        blended = tweakOklab(blended, this.prismFlash * (isLight ? -0.06 : 0.08), 1 + this.prismFlash * 0.15, this.prismFlash * 24);
+        blended = tweakOklab(
+          blended,
+          this.prismFlash * (isLight ? -0.06 : 0.08),
+          1 + this.prismFlash * 0.15,
+          this.prismFlash * 24
+        );
       } else if (this.novaFlash > 0.01 && (key === 'danger' || key === 'brand' || key === 'ball')) {
-        blended = tweakOklab(blended, this.novaFlash * (isLight ? -0.05 : 0.07), 1 + this.novaFlash * 0.14, -this.novaFlash * 16);
+        blended = tweakOklab(
+          blended,
+          this.novaFlash * (isLight ? -0.05 : 0.07),
+          1 + this.novaFlash * 0.14,
+          -this.novaFlash * 16
+        );
       } else if (this.portalWarp > 0.01 && (key === 'portal' || key === 'accent')) {
-        blended = tweakOklab(blended, this.portalWarp * (isLight ? -0.04 : 0.06), 1 + this.portalWarp * 0.12, this.portalWarp * 20);
+        blended = tweakOklab(
+          blended,
+          this.portalWarp * (isLight ? -0.04 : 0.06),
+          1 + this.portalWarp * 0.12,
+          this.portalWarp * 20
+        );
       } else if (this.paddleFlash > 0.01 && (key === 'paddle' || key === 'brand')) {
-        blended = tweakOklab(blended, this.paddleFlash * (isLight ? -0.04 : 0.05), 1 + this.paddleFlash * 0.1, this.paddleFlash * 10);
+        blended = tweakOklab(
+          blended,
+          this.paddleFlash * (isLight ? -0.04 : 0.05),
+          1 + this.paddleFlash * 0.1,
+          this.paddleFlash * 10
+        );
       } else if (this.powerupBoost > 0.01 && (key === 'paddle' || key === 'accent')) {
-        blended = tweakOklab(blended, this.powerupBoost * (isLight ? -0.05 : 0.06), 1 + this.powerupBoost * 0.12, 0);
+        blended = tweakOklab(
+          blended,
+          this.powerupBoost * (isLight ? -0.05 : 0.06),
+          1 + this.powerupBoost * 0.12,
+          0
+        );
       }
 
       this.current[key] = blended;

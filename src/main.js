@@ -84,8 +84,7 @@ const urlSettings = createUrlSettings({
 });
 const rawSearchParams = new URLSearchParams(window.location.search);
 const initialUrlSettings = urlSettings.read();
-const initialClassicMode =
-  initialUrlSettings.classic || rawSearchParams.get('mode') === 'classic';
+const initialClassicMode = initialUrlSettings.classic || rawSearchParams.get('mode') === 'classic';
 const shouldAutostart =
   parsers.bool(rawSearchParams.get('autostart') || '') || rawSearchParams.has('room');
 let configuredStartLevel = initialUrlSettings.level;
@@ -261,8 +260,7 @@ function syncOverlay(state = game) {
     overlaySubtitle.textContent = classicMode
       ? 'Pure classic Breakout — static horizontal brick rows, flat paddle reflection, and progressive ball speed.'
       : 'Dynamic OKLab color spectrums, adaptive Tartlet audio, creative gravity fields, wrap portals, and advancing block formations.';
-    overlayMeta.textContent =
-      `Best (${classicMode ? 'Classic' : 'Signature'}): ${highScore.toLocaleString()}  •  Move: Mouse / Touch / A-D / ←-→  •  Launch: Click or Space`;
+    overlayMeta.textContent = `Best (${classicMode ? 'Classic' : 'Signature'}): ${highScore.toLocaleString()}  •  Move: Mouse / Touch / A-D / ←-→  •  Launch: Click or Space`;
     modeSwitcher.hidden = false;
     modeDesc.hidden = false;
     primaryBtn.textContent = classicMode ? 'Play Classic' : 'Play Campaign';

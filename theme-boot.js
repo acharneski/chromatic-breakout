@@ -62,7 +62,12 @@
     const override = localStorage.getItem('cognotik:theme:game:chromatic-breakout');
     const siteChoice = localStorage.getItem('cognotik:theme');
     const legacy = !siteChoice ? localStorage.getItem('chromatic-theme') : null;
-    const choice = urlTheme || (override && localIds.has(override) ? override : null) || siteChoice || legacy || 'auto';
+    const choice =
+      urlTheme ||
+      (override && localIds.has(override) ? override : null) ||
+      siteChoice ||
+      legacy ||
+      'auto';
 
     const dark = !window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches;
     let resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;

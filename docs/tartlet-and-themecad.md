@@ -45,13 +45,13 @@ All 21 exported color tokens are defined in `theme.themecad.js` in OKLab space (
 
 Tokens are grouped into functional families:
 
-| Family | Tokens | Key Constraints |
-| --- | --- | --- |
-| **Surfaces** | `canvas`, `surface1`, `surface2` | Stepped lightness (`dL = stepL`), minimum separation (`distance >= 0.05`), analogous hue rotation (`dH = 10°`), locked chroma |
-| **Typography & Chrome** | `text`, `textMuted`, `border`, `link` | `contrast text canvas >= 7`, `text surface1 >= 5.5`, `text surface2 >= 4.5`, `textMuted canvas >= 4.5`, `border canvas >= 3` |
-| **Focal Entities** | `brand`, `accent`, `paddle`, `ball` | `accent` offset `175°` from `brand`; `paddle` and `ball` enforce `contrast >= 7` against `canvas` |
-| **Brick Chord** | `brick1`–`brick6` | 6-color hexagonal hue chord (`+30°`, `+90°`, `+150°`, `-150°`, `-90°`, `-30°`) around `brand`, each with `contrast >= 4.5` against `canvas` |
-| **Rule & Status** | `gravity`, `portal`, `danger`, `success` | `gravity` (`+135°`) and `portal` (`-135°`) around `brand`; `danger` and `success` locked to semantic reference hues, all `contrast >= 4.5` |
+| Family                  | Tokens                                   | Key Constraints                                                                                                                             |
+| ----------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surfaces**            | `canvas`, `surface1`, `surface2`         | Stepped lightness (`dL = stepL`), minimum separation (`distance >= 0.05`), analogous hue rotation (`dH = 10°`), locked chroma               |
+| **Typography & Chrome** | `text`, `textMuted`, `border`, `link`    | `contrast text canvas >= 7`, `text surface1 >= 5.5`, `text surface2 >= 4.5`, `textMuted canvas >= 4.5`, `border canvas >= 3`                |
+| **Focal Entities**      | `brand`, `accent`, `paddle`, `ball`      | `accent` offset `175°` from `brand`; `paddle` and `ball` enforce `contrast >= 7` against `canvas`                                           |
+| **Brick Chord**         | `brick1`–`brick6`                        | 6-color hexagonal hue chord (`+30°`, `+90°`, `+150°`, `-150°`, `-90°`, `-30°`) around `brand`, each with `contrast >= 4.5` against `canvas` |
+| **Rule & Status**       | `gravity`, `portal`, `danger`, `success` | `gravity` (`+135°`) and `portal` (`-135°`) around `brand`; `danger` and `success` locked to semantic reference hues, all `contrast >= 4.5`  |
 
 Every exported token also carries a strict sRGB gamut constraint (`gamut <token> <= 0 weight 30`) so colors stay vivid without clipping out of sRGB.
 
@@ -101,12 +101,12 @@ The background music is a 50-line Tartlet pattern script running at `116 / 4` cy
 
 Four live parameters are declared via `param(name, default, min, max)`:
 
-| Parameter | Range | Default | Gameplay Mapping (`AudioManager.update`) |
-| --- | --- | --- | --- |
-| `cutoff` | `350–4200 Hz` | `1200` | Drops to `680 Hz` during Time Dilation; otherwise opens with `1050 + combo * 210 + danger * 850` (capped at `4000`) |
-| `energy` | `0.15–0.95` | `0.45` | Climbs with `0.32 + combo * 0.045 + danger * 0.25` (capped at `0.92`) |
-| `space` | `0.05–0.72` | `0.28` | Expands to `0.68` in Time Dilation, `0.48` when wrap portals are active, or `0.22 + gravityInfo.influence * 0.35` |
-| `tension` | `0.10–0.90` | `0.20` | Tracks advancing formation danger: `0.14 + danger * 0.72` (clamped to `0.12–0.88`) |
+| Parameter | Range         | Default | Gameplay Mapping (`AudioManager.update`)                                                                            |
+| --------- | ------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| `cutoff`  | `350–4200 Hz` | `1200`  | Drops to `680 Hz` during Time Dilation; otherwise opens with `1050 + combo * 210 + danger * 850` (capped at `4000`) |
+| `energy`  | `0.15–0.95`   | `0.45`  | Climbs with `0.32 + combo * 0.045 + danger * 0.25` (capped at `0.92`)                                               |
+| `space`   | `0.05–0.72`   | `0.28`  | Expands to `0.68` in Time Dilation, `0.48` when wrap portals are active, or `0.22 + gravityInfo.influence * 0.35`   |
+| `tension` | `0.10–0.90`   | `0.20`  | Tracks advancing formation danger: `0.14 + danger * 0.72` (clamped to `0.12–0.88`)                                  |
 
 ### 2. Player Lifecycle & Gesture Unlock (`src/audio/audioManager.js`)
 
@@ -158,12 +158,12 @@ Because `ChromaticGraph` updates those `--color-*` tokens on `:root` at ~20 Hz, 
 
 All tooling is vendored locally inside `.themecad/` and `.tartlet/` and exposed via `package.json` scripts:
 
-| Command | What it does |
-| --- | --- |
-| `npm run solve:theme` | Runs `.themecad/themecad.mjs solve theme.themecad.js --strict --json` to regenerate `tokens.css` and `themes.js` and verify all constraints pass strictly |
-| `npm run solve:paths` | Runs `scripts/build-theme-paths.mjs` to regenerate `theme-paths.js` via ThemeCAD's adaptive `interpolate` command |
-| `npm run check:audio` | Validates `audio/soundtrack.tartlet` with `.tartlet/tartlet.mjs check` and simulates 8 cycles with `sanity` |
-| `npm test` | Runs the Playwright E2E suite (`tests/game.spec.js`), verifying ThemeCAD CSS tokens, all 9 themes + Lock Theme, WCAG contrast & chroma across all 10 levels, smooth Prism shifts, zero Tartlet diagnostics/worker errors, and gameplay |
+| Command               | What it does                                                                                                                                                                                                                           |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run solve:theme` | Runs `.themecad/themecad.mjs solve theme.themecad.js --strict --json` to regenerate `tokens.css` and `themes.js` and verify all constraints pass strictly                                                                              |
+| `npm run solve:paths` | Runs `scripts/build-theme-paths.mjs` to regenerate `theme-paths.js` via ThemeCAD's adaptive `interpolate` command                                                                                                                      |
+| `npm run check:audio` | Validates `audio/soundtrack.tartlet` with `.tartlet/tartlet.mjs check` and simulates 8 cycles with `sanity`                                                                                                                            |
+| `npm test`            | Runs the Playwright E2E suite (`tests/game.spec.js`), verifying ThemeCAD CSS tokens, all 9 themes + Lock Theme, WCAG contrast & chroma across all 10 levels, smooth Prism shifts, zero Tartlet diagnostics/worker errors, and gameplay |
 
 ---
 

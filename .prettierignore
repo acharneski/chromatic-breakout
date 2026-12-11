@@ -1,0 +1,14 @@
+dist/
+coverage/
+node_modules/
+vendor/
+demo/
+e2e/
+test-results/
+playwright-report/
+.themecad/
+.tartlet/
+themes.js
+theme-paths.js
+tokens.css
+package-lock.json

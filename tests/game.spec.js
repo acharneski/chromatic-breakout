@@ -54,7 +54,9 @@ test.describe('Chromatic Breakout E2E Suite', () => {
     expect(failedResponses).toEqual([]);
   });
 
-  test('Spectrum theme picker lists all 11 ThemeCAD themes and supports Lock Theme', async ({ page }) => {
+  test('Spectrum theme picker lists all 11 ThemeCAD themes and supports Lock Theme', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -113,7 +115,9 @@ test.describe('Chromatic Breakout E2E Suite', () => {
     expect(failedResponses).toEqual([]);
   });
 
-  test('core gameplay: launch ball, move paddle, pause/resume, and break bricks', async ({ page }) => {
+  test('core gameplay: launch ball, move paddle, pause/resume, and break bricks', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -161,7 +165,9 @@ test.describe('Chromatic Breakout E2E Suite', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('special rules: wrap walls, gravity well curvature, advancing blocks & reactive polarity', async ({ page }) => {
+  test('special rules: wrap walls, gravity well curvature, advancing blocks & reactive polarity', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -277,7 +283,9 @@ test.describe('Chromatic Breakout E2E Suite', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('theme transitions maintain WCAG contrast, high chroma, and smooth continuity with no abrupt jumps', async ({ page }) => {
+  test('theme transitions maintain WCAG contrast, high chroma, and smooth continuity with no abrupt jumps', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -285,14 +293,14 @@ test.describe('Chromatic Breakout E2E Suite', () => {
       function oklabToLin(c) {
         const l_ = c.L + 0.3963377774 * c.a + 0.2158037573 * c.b;
         const m_ = c.L - 0.1055613458 * c.a - 0.0638541728 * c.b;
-        const s_ = c.L - 0.0894841775 * c.a - 1.2914855480 * c.b;
+        const s_ = c.L - 0.0894841775 * c.a - 1.291485548 * c.b;
         const l = l_ * l_ * l_;
         const m = m_ * m_ * m_;
         const s = s_ * s_ * s_;
         return [
           +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
           -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-          -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+          -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
         ];
       }
       function lum(c) {
@@ -415,7 +423,9 @@ test.describe('Chromatic Breakout E2E Suite', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('ThemeCAD & Tartlet documentation is wired into the game UI and renders cleanly', async ({ page }) => {
+  test('ThemeCAD & Tartlet documentation is wired into the game UI and renders cleanly', async ({
+    page,
+  }) => {
     const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -453,7 +463,9 @@ test.describe('Chromatic Breakout E2E Suite', () => {
     expect(failedResponses).toEqual([]);
   });
 
-  test('foreground ball track multiplies on multiball, rotates voices on powerup, and varies block SFX', async ({ page }) => {
+  test('foreground ball track multiplies on multiball, rotates voices on powerup, and varies block SFX', async ({
+    page,
+  }) => {
     const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -483,41 +495,100 @@ test.describe('Chromatic Breakout E2E Suite', () => {
       const flushesBeforeIdle = audio.paramFlushCount;
       // Steady state with 10 tiny steps should be heavily batched/debounced
       for (let i = 0; i < 10; i++) {
-        audio.update(0.016, { combo: 0, danger: 0, ballCount: 1, activeBallCount: 1, ballXNorm: 0.5, ballYNorm: 0.5 });
+        audio.update(0.016, {
+          combo: 0,
+          danger: 0,
+          ballCount: 1,
+          activeBallCount: 1,
+          ballXNorm: 0.5,
+          ballYNorm: 0.5,
+        });
       }
       const flushesDuringSteady = audio.paramFlushCount - flushesBeforeIdle;
 
       // 2. Collect MULTIBALL -> voice rotates & ball track multiplies / echoes
-      game._collectPowerup({ type: 'MULTIBALL', x: 400, y: 700, name: 'Multi-Ball', token: 'accent' });
+      game._collectPowerup({
+        type: 'MULTIBALL',
+        x: 400,
+        y: 700,
+        name: 'Multi-Ball',
+        token: 'accent',
+      });
       stepAudio(10);
       const multiVoice = audio.ballVoiceIndex;
       const multiParams = audio.getLastParams();
 
       // 3. Collect PIERCE -> voice rotates again & harmonic overdrive / fshift engages
-      game._collectPowerup({ type: 'PIERCE', x: 400, y: 700, name: 'Prism Pierce', token: 'brand' });
+      game._collectPowerup({
+        type: 'PIERCE',
+        x: 400,
+        y: 700,
+        name: 'Prism Pierce',
+        token: 'brand',
+      });
       stepAudio(10);
       const pierceVoice = audio.ballVoiceIndex;
       const pierceParams = audio.getLastParams();
 
       // 4. Collect SHIELD -> voice rotates & ringmod halo engages
-      game._collectPowerup({ type: 'SHIELD', x: 400, y: 700, name: 'Phase Shield', token: 'portal' });
+      game._collectPowerup({
+        type: 'SHIELD',
+        x: 400,
+        y: 700,
+        name: 'Phase Shield',
+        token: 'portal',
+      });
       stepAudio(10);
       const shieldVoice = audio.ballVoiceIndex;
       const shieldParams = audio.getLastParams();
 
       // 5. Collect SLOW -> voice wraps around & tremolo/delay/shape engage
-      game._collectPowerup({ type: 'SLOW', x: 400, y: 700, name: 'Time Dilation', token: 'success' });
+      game._collectPowerup({
+        type: 'SLOW',
+        x: 400,
+        y: 700,
+        name: 'Time Dilation',
+        token: 'success',
+      });
       stepAudio(10);
       const slowVoice = audio.ballVoiceIndex;
       const slowParams = audio.getLastParams();
 
       // 6. Exercise varied block SFX burst across all 6 standard slots + armored/prism/nova/bumper
       for (let slot = 0; slot < 6; slot++) {
-        audio.sfx.playBrickHit({ combo: slot + 1, xNorm: slot / 5, type: 'standard', slot, row: slot % 4, broken: true });
+        audio.sfx.playBrickHit({
+          combo: slot + 1,
+          xNorm: slot / 5,
+          type: 'standard',
+          slot,
+          row: slot % 4,
+          broken: true,
+        });
       }
-      audio.sfx.playBrickHit({ combo: 2, xNorm: 0.3, type: 'armored', hp: 2, maxHp: 3, broken: false });
-      audio.sfx.playBrickHit({ combo: 3, xNorm: 0.4, type: 'armored', hp: 1, maxHp: 3, broken: false });
-      audio.sfx.playBrickHit({ combo: 4, xNorm: 0.5, type: 'armored', hp: 0, maxHp: 3, broken: true });
+      audio.sfx.playBrickHit({
+        combo: 2,
+        xNorm: 0.3,
+        type: 'armored',
+        hp: 2,
+        maxHp: 3,
+        broken: false,
+      });
+      audio.sfx.playBrickHit({
+        combo: 3,
+        xNorm: 0.4,
+        type: 'armored',
+        hp: 1,
+        maxHp: 3,
+        broken: false,
+      });
+      audio.sfx.playBrickHit({
+        combo: 4,
+        xNorm: 0.5,
+        type: 'armored',
+        hp: 0,
+        maxHp: 3,
+        broken: true,
+      });
       audio.sfx.playBrickHit({ combo: 5, xNorm: 0.6, type: 'prism', broken: true });
       audio.sfx.playBrickHit({ combo: 6, xNorm: 0.7, type: 'nova', broken: true });
       audio.sfx.playBumperHit({ xNorm: 0.5 });

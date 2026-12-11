@@ -242,7 +242,7 @@ export class SfxEngine {
     const rowLift = Math.max(0, 3 - Math.min(3, row));
     const idx = Math.min(
       SCALE_NOTES.length - 1,
-      Math.max(0, ((combo - 1) + rowLift) % SCALE_NOTES.length)
+      Math.max(0, (combo - 1 + rowLift) % SCALE_NOTES.length)
     );
     const midi = SCALE_NOTES[idx] + (type === 'prism' ? 12 : 0);
     const pan = 0.14 + Math.max(0, Math.min(1, xNorm)) * 0.72;

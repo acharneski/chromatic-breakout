@@ -197,7 +197,10 @@ export class GameRenderer {
       ctx.restore();
     } else {
       // Solid bounce walls
-      ctx.strokeStyle = colorGraph.get(warning > 0 ? 'portal' : 'border', (0.65 + warning * 0.35) * flicker);
+      ctx.strokeStyle = colorGraph.get(
+        warning > 0 ? 'portal' : 'border',
+        (0.65 + warning * 0.35) * flicker
+      );
       ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.moveTo(2, 0);
@@ -275,9 +278,7 @@ export class GameRenderer {
 
       // Crisp inner highlight & border
       ctx.strokeStyle =
-        b.type === 'bumper'
-          ? colorGraph.get('border')
-          : colorGraph.get('canvas', 0.35);
+        b.type === 'bumper' ? colorGraph.get('border') : colorGraph.get('canvas', 0.35);
       ctx.lineWidth = b.type === 'armored' ? 2.5 : 1.5;
       ctx.stroke();
 
@@ -303,7 +304,7 @@ export class GameRenderer {
       } else if (b.type === 'armored') {
         // Show HP pips
         const pipGap = 8;
-        const startX = cx - ((b.hp - 1) * pipGap) * 0.5;
+        const startX = cx - (b.hp - 1) * pipGap * 0.5;
         ctx.fillStyle = colorGraph.get('canvas', 0.78);
         for (let i = 0; i < b.hp; i++) {
           ctx.beginPath();
@@ -353,7 +354,8 @@ export class GameRenderer {
 
   _drawPaddle(ctx, paddle, colorGraph) {
     ctx.save();
-    const glowColor = paddle.wideTimer > 0 ? colorGraph.get('accent', 0.55) : colorGraph.get('brand', 0.45);
+    const glowColor =
+      paddle.wideTimer > 0 ? colorGraph.get('accent', 0.55) : colorGraph.get('brand', 0.45);
     ctx.shadowColor = glowColor;
     ctx.shadowBlur = 14;
 
@@ -383,14 +385,38 @@ export class GameRenderer {
         ctx.fill();
       }
 
-      this._drawSingleBall(ctx, ball.x, ball.y, ball.radius, ballToken, ball.pierceTimer > 0, colorGraph);
+      this._drawSingleBall(
+        ctx,
+        ball.x,
+        ball.y,
+        ball.radius,
+        ballToken,
+        ball.pierceTimer > 0,
+        colorGraph
+      );
 
       // Seamless ghost copy when crossing toroidal wrap seams
       if (isWrap) {
         if (ball.x < ball.radius * 2) {
-          this._drawSingleBall(ctx, ball.x + WORLD_WIDTH, ball.y, ball.radius, ballToken, ball.pierceTimer > 0, colorGraph);
+          this._drawSingleBall(
+            ctx,
+            ball.x + WORLD_WIDTH,
+            ball.y,
+            ball.radius,
+            ballToken,
+            ball.pierceTimer > 0,
+            colorGraph
+          );
         } else if (ball.x > WORLD_WIDTH - ball.radius * 2) {
-          this._drawSingleBall(ctx, ball.x - WORLD_WIDTH, ball.y, ball.radius, ballToken, ball.pierceTimer > 0, colorGraph);
+          this._drawSingleBall(
+            ctx,
+            ball.x - WORLD_WIDTH,
+            ball.y,
+            ball.radius,
+            ballToken,
+            ball.pierceTimer > 0,
+            colorGraph
+          );
         }
       }
     }

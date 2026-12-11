@@ -1,23 +1,23 @@
 {
-    "id": "chromatic-breakout",
-    "title": "Chromatic Breakout",
-    "category": "game",
-    "href": "index.html",
-    "readme": "README.md",
-    "video": "demo/demo.mp4",
-    "thumbnail": "logo.svg",
-    "screenshots": [
-        "demo/series/01-first-light/screenshots/03-live-rally.png",
-        "demo/series/04-invaders-and-powerups/screenshots/02-powerup-frenzy.png",
-        "demo/series/03-physics-and-portals/screenshots/02-level-5-singularity.png",
-        "demo/series/03-physics-and-portals/screenshots/03-level-8-vortex.png",
-        "demo/series/02-chromatic-spectrum/screenshots/04-prism-chromatic-wave.png",
-        "demo/series/04-invaders-and-powerups/screenshots/03-level-9-invasion-cascade.png"
-    ],
-    "display": "catalog-display.js",
-    "order": 15,
-    "section": "games",
-    "icon": "CB",
-    "launchLabel": "Play Chromatic Breakout",
-    "pitch": "Bounce a glowing ball off your paddle to smash walls of bricks while live colors and music shift with your combos, curving gravity fields, wrap-around portals, and marching brick waves."
+  "id": "chromatic-breakout",
+  "title": "Chromatic Breakout",
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "video": "demo/demo.mp4",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/01-first-light/screenshots/03-live-rally.png",
+    "demo/series/04-invaders-and-powerups/screenshots/02-powerup-frenzy.png",
+    "demo/series/03-physics-and-portals/screenshots/02-level-5-singularity.png",
+    "demo/series/03-physics-and-portals/screenshots/03-level-8-vortex.png",
+    "demo/series/02-chromatic-spectrum/screenshots/04-prism-chromatic-wave.png",
+    "demo/series/04-invaders-and-powerups/screenshots/03-level-9-invasion-cascade.png"
+  ],
+  "display": "catalog-display.js",
+  "order": 15,
+  "section": "games",
+  "icon": "CB",
+  "launchLabel": "Play Chromatic Breakout",
+  "pitch": "Bounce a glowing ball off your paddle to smash walls of bricks while live colors and music shift with your combos, curving gravity fields, wrap-around portals, and marching brick waves."
 }

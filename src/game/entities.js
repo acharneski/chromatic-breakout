@@ -37,17 +37,7 @@ export function createBall(x, y, vx = 0, vy = -480, stuck = false) {
   };
 }
 
-export function createBrick({
-  col,
-  row,
-  x,
-  y,
-  w,
-  h,
-  type = 'standard',
-  hp = 1,
-  slot = 0,
-}) {
+export function createBrick({ col, row, x, y, w, h, type = 'standard', hp = 1, slot = 0 }) {
   return {
     col,
     row,
@@ -63,13 +53,6 @@ export function createBrick({
     slot, // 0..3 index into ThemeCAD brick1..brick4
     alive: true,
     hitFlash: 0,
-    points:
-      type === 'prism'
-        ? 150
-        : type === 'nova'
-          ? 120
-          : type === 'armored'
-            ? 100 * hp
-            : 50,
+    points: type === 'prism' ? 150 : type === 'nova' ? 120 : type === 'armored' ? 100 * hp : 50,
   };
 }

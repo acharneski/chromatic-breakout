@@ -22,13 +22,7 @@ export const LEVELS = [
     gravity: { type: 'none' },
     walls: { mode: 'bounce' },
     advance: { mode: 'none' },
-    layout: [
-      '1122P5566',
-      '223344556',
-      '334N5N433',
-      '445566544',
-      '.123P456.',
-    ],
+    layout: ['1122P5566', '223344556', '334N5N433', '445566544', '.123P456.'],
   },
   {
     id: 2,
@@ -38,13 +32,7 @@ export const LEVELS = [
     gravity: { type: 'none' },
     walls: { mode: 'wrap' },
     advance: { mode: 'none' },
-    layout: [
-      '225.P.662',
-      '11A343A11',
-      '3355N6633',
-      '44P565P44',
-      '612.5.436',
-    ],
+    layout: ['225.P.662', '11A343A11', '3355N6633', '44P565P44', '612.5.436'],
   },
   {
     id: 3,
@@ -54,13 +42,7 @@ export const LEVELS = [
     gravity: { type: 'uniform', gx: 0, gy: 240 },
     walls: { mode: 'bounce' },
     advance: { mode: 'none' },
-    layout: [
-      'AA15P61AA',
-      '2234N4322',
-      '35A656A53',
-      '4466P5544',
-      '.125.631.',
-    ],
+    layout: ['AA15P61AA', '2234N4322', '35A656A53', '4466P5544', '.125.631.'],
   },
   {
     id: 4,
@@ -70,12 +52,7 @@ export const LEVELS = [
     gravity: { type: 'none' },
     walls: { mode: 'bounce' },
     advance: { mode: 'step', stepInterval: 4.0, stepSize: 20, swayAmplitude: 18, swaySpeed: 0.9 },
-    layout: [
-      '.125P652.',
-      '23A454A32',
-      '356N4N653',
-      '456121654',
-    ],
+    layout: ['.125P652.', '23A454A32', '356N4N653', '456121654'],
   },
   {
     id: 5,
@@ -88,13 +65,7 @@ export const LEVELS = [
     },
     walls: { mode: 'wrap' },
     advance: { mode: 'none' },
-    layout: [
-      '156A.A651',
-      '23P4.4P32',
-      '3456N6543',
-      '45.616.54',
-      '61.APA.16',
-    ],
+    layout: ['156A.A651', '23P4.4P32', '3456N6543', '45.616.54', '61.APA.16'],
   },
   {
     id: 6,
@@ -104,13 +75,7 @@ export const LEVELS = [
     gravity: { type: 'tidal', strength: 210, period: 7.0 },
     walls: { mode: 'phased', phaseInterval: 6.5 },
     advance: { mode: 'creep', speed: 6.5, swayAmplitude: 12, swaySpeed: 0.6 },
-    layout: [
-      'A125P631A',
-      '234N5N432',
-      '35A616A53',
-      '465P2P564',
-      '..13542..',
-    ],
+    layout: ['A125P631A', '234N5N432', '35A616A53', '465P2P564', '..13542..'],
   },
   {
     id: 7,
@@ -120,18 +85,29 @@ export const LEVELS = [
     gravity: {
       type: 'wells',
       wells: [
-        { x: 0.34, y: 0.54, strength: 1.05, radius: 190, orbitRadius: 34, orbitSpeed: 0.8, phase: 0 },
-        { x: 0.66, y: 0.54, strength: -0.95, radius: 190, orbitRadius: 34, orbitSpeed: 0.8, phase: Math.PI },
+        {
+          x: 0.34,
+          y: 0.54,
+          strength: 1.05,
+          radius: 190,
+          orbitRadius: 34,
+          orbitSpeed: 0.8,
+          phase: 0,
+        },
+        {
+          x: 0.66,
+          y: 0.54,
+          strength: -0.95,
+          radius: 190,
+          orbitRadius: 34,
+          orbitSpeed: 0.8,
+          phase: Math.PI,
+        },
       ],
     },
     walls: { mode: 'wrap' },
     advance: { mode: 'step', stepInterval: 4.2, stepSize: 18, swayAmplitude: 20, swaySpeed: 0.85 },
-    layout: [
-      'H156P651H',
-      '234A5A432',
-      '35N464N53',
-      '4612P3564',
-    ],
+    layout: ['H156P651H', '234A5A432', '35N464N53', '4612P3564'],
   },
   {
     id: 8,
@@ -141,13 +117,7 @@ export const LEVELS = [
     gravity: { type: 'vortex', cx: 0.5, cy: 0.5, strength: 300 },
     walls: { mode: 'phased', phaseInterval: 6.0 },
     advance: { mode: 'creep', speed: 7.5 },
-    layout: [
-      '15A2P3A61',
-      '236N4N532',
-      '3A56H65A3',
-      '456P.P654',
-      '.X.156.X.',
-    ],
+    layout: ['15A2P3A61', '236N4N532', '3A56H65A3', '456P.P654', '.X.156.X.'],
   },
   {
     id: 9,
@@ -157,13 +127,7 @@ export const LEVELS = [
     gravity: { type: 'reactive', gx: 0, gy: 230 },
     walls: { mode: 'wrap' },
     advance: { mode: 'step', stepInterval: 3.4, stepSize: 22, swayAmplitude: 24, swaySpeed: 1.1 },
-    layout: [
-      'AA1P5P6AA',
-      '234N6N432',
-      '35H4P4H53',
-      '465123564',
-      '.15.P.62.',
-    ],
+    layout: ['AA1P5P6AA', '234N6N432', '35H4P4H53', '465123564', '.15.P.62.'],
   },
   {
     id: 10,
@@ -178,33 +142,13 @@ export const LEVELS = [
     },
     walls: { mode: 'phased', phaseInterval: 5.5 },
     advance: { mode: 'step', stepInterval: 3.8, stepSize: 18, swayAmplitude: 20, swaySpeed: 0.95 },
-    layout: [
-      'H15APA62H',
-      '23N4H5N32',
-      '36A5P6A43',
-      '456N1N654',
-      '.1A2P5A6.',
-    ],
+    layout: ['H15APA62H', '23N4H5N32', '36A5P6A43', '456N1N654', '.1A2P5A6.'],
   },
 ];
 
 const CLASSIC_LAYOUTS = [
-  [
-    '1111111111',
-    '2222222222',
-    '3333333333',
-    '4444444444',
-    '5555555555',
-    '6666666666',
-  ],
-  [
-    '1111111111',
-    '2222..2222',
-    '3333333333',
-    '4444..4444',
-    '5555555555',
-    '6666666666',
-  ],
+  ['1111111111', '2222222222', '3333333333', '4444444444', '5555555555', '6666666666'],
+  ['1111111111', '2222..2222', '3333333333', '4444..4444', '5555555555', '6666666666'],
   [
     'AAAAAAAAAA',
     '1111111111',

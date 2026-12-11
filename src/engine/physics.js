@@ -96,7 +96,10 @@ export function resolvePaddleBounce(ball, paddle, { classic = false, speedFactor
   const maxAngle = Math.PI * 0.37; // ~66 degrees
   const angle = offset * maxAngle;
 
-  const speed = Math.max(MIN_BALL_SPEED, Math.min(MAX_BALL_SPEED, Math.hypot(ball.vx, ball.vy) * speedFactor));
+  const speed = Math.max(
+    MIN_BALL_SPEED,
+    Math.min(MAX_BALL_SPEED, Math.hypot(ball.vx, ball.vy) * speedFactor)
+  );
   ball.vx = Math.sin(angle) * speed + (classic ? 0 : paddle.vx * 0.12);
   ball.vy = -Math.cos(angle) * speed;
   ball.stallTimer = 0;

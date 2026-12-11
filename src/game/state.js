@@ -1,9 +1,4 @@
-import {
-  createBall,
-  createPaddle,
-  WORLD_HEIGHT,
-  WORLD_WIDTH,
-} from './entities.js';
+import { createBall, createPaddle, WORLD_HEIGHT, WORLD_WIDTH } from './entities.js';
 import { GravityField } from '../engine/gravity.js';
 import { BoundarySystem } from '../engine/boundaries.js';
 import {
@@ -15,11 +10,7 @@ import {
   resolvePaddleBounce,
 } from '../engine/physics.js';
 import { FormationController } from './formation.js';
-import {
-  createPowerupCapsule,
-  rollPowerupType,
-  updatePowerups,
-} from './powerups.js';
+import { createPowerupCapsule, rollPowerupType, updatePowerups } from './powerups.js';
 import { buildLevelBricks, getLevelConfig } from './levels.js';
 import { EffectsManager } from '../render/effects.js';
 
@@ -93,7 +84,8 @@ export class GameState {
     this.classicMode = next;
     this.highScore = this._loadHighScore();
     if (reloadLevel) {
-      const targetPhase = this.phase === 'playing' || this.phase === 'paused' ? 'title' : this.phase;
+      const targetPhase =
+        this.phase === 'playing' || this.phase === 'paused' ? 'title' : this.phase;
       this.loadLevel(this.levelNumber, targetPhase);
     } else {
       this.onStateChange(this);
@@ -220,11 +212,15 @@ export class GameState {
     }
     if (this.paddle.wideTimer > 0) {
       this.paddle.wideTimer = Math.max(0, this.paddle.wideTimer - dt);
-      const targetW = this.paddle.wideTimer > 0 ? this.paddle.baseWidth * 1.42 : this.paddle.baseWidth;
+      const targetW =
+        this.paddle.wideTimer > 0 ? this.paddle.baseWidth * 1.42 : this.paddle.baseWidth;
       if (Math.abs(this.paddle.w - targetW) > 0.5) {
         const center = this.paddle.x + this.paddle.w * 0.5;
         this.paddle.w += (targetW - this.paddle.w) * Math.min(1, dt * 10);
-        this.paddle.x = Math.max(6, Math.min(WORLD_WIDTH - this.paddle.w - 6, center - this.paddle.w * 0.5));
+        this.paddle.x = Math.max(
+          6,
+          Math.min(WORLD_WIDTH - this.paddle.w - 6, center - this.paddle.w * 0.5)
+        );
       }
     }
     if (this.paddle.hitFlash > 0) this.paddle.hitFlash = Math.max(0, this.paddle.hitFlash - dt * 5);
@@ -575,9 +571,7 @@ export class GameState {
           for (const delta of [-0.35, 0.35]) {
             if (this.balls.length >= 8) break;
             const ang = baseAng + delta;
-            this.balls.push(
-              createBall(b.x, b.y, Math.cos(ang) * spd, Math.sin(ang) * spd, false)
-            );
+            this.balls.push(createBall(b.x, b.y, Math.cos(ang) * spd, Math.sin(ang) * spd, false));
           }
         }
         break;

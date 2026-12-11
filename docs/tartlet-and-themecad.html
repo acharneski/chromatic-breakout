@@ -24,7 +24,11 @@
         </div>
         <div class="doc-nav">
           <label for="doc-theme-select" class="doc-muted">Theme:</label>
-          <select id="doc-theme-select" class="doc-theme-select" aria-label="Preview ThemeCAD theme"></select>
+          <select
+            id="doc-theme-select"
+            class="doc-theme-select"
+            aria-label="Preview ThemeCAD theme"
+          ></select>
           <a class="doc-btn" href="./tartlet-and-themecad.md">Markdown</a>
         </div>
       </div>
@@ -36,9 +40,13 @@
         <p>
           Chromatic Breakout runs entirely client-side with zero pre-rendered audio files and zero
           hand-picked hex tables. Every color in the arena and HUD is constraint-solved by
-          <a href="https://pcad.cognotik.com/onboarding.html" target="_blank" rel="noopener">ThemeCAD</a>,
-          and every note of the adaptive soundtrack and procedural sound effects is synthesized live by
-          <a href="https://tartlet.cognotik.com/onboarding.html" target="_blank" rel="noopener">Tartlet</a>.
+          <a href="https://pcad.cognotik.com/onboarding.html" target="_blank" rel="noopener"
+            >ThemeCAD</a
+          >, and every note of the adaptive soundtrack and procedural sound effects is synthesized
+          live by
+          <a href="https://tartlet.cognotik.com/onboarding.html" target="_blank" rel="noopener"
+            >Tartlet</a
+          >.
         </p>
         <p class="doc-muted">
           Use the Theme selector above (or click any theme card below) to preview this page in all
@@ -90,10 +98,11 @@ GameState (combo, danger, slowMo, gravity, prism breaks, walls)
         <h3>Declarative Constraint Source (<code>theme.themecad.js</code>)</h3>
         <p>
           All 21 exported color tokens are declared in <code>theme.themecad.js</code> in OKLab space
-          (<code>space oklab</code>, <code>gamut srgb</code>) and solved with ThemeCAD's Gauss-Newton
-          solver (<code>iterations 200</code>, <code>tolerance 1e-6</code>). Every exported token
-          enforces strict sRGB gamut membership (<code>gamut &lt;token&gt; &lt;= 0 weight 30</code>)
-          alongside perceptual contrast and harmonic hue rules:
+          (<code>space oklab</code>, <code>gamut srgb</code>) and solved with ThemeCAD's
+          Gauss-Newton solver (<code>iterations 200</code>, <code>tolerance 1e-6</code>). Every
+          exported token enforces strict sRGB gamut membership (<code
+            >gamut &lt;token&gt; &lt;= 0 weight 30</code
+          >) alongside perceptual contrast and harmonic hue rules:
         </p>
 
         <div class="doc-table-wrap">
@@ -109,27 +118,56 @@ GameState (combo, danger, slowMo, gravity, prism breaks, walls)
               <tr>
                 <td><strong>Surfaces</strong></td>
                 <td><code>canvas</code>, <code>surface1</code>, <code>surface2</code></td>
-                <td>Stepped lightness (<code>dL = stepL</code>), minimum separation (<code>distance &gt;= 0.05</code>), analogous hue rotation (<code>dH = 10°</code>), locked chroma</td>
+                <td>
+                  Stepped lightness (<code>dL = stepL</code>), minimum separation (<code
+                    >distance &gt;= 0.05</code
+                  >), analogous hue rotation (<code>dH = 10°</code>), locked chroma
+                </td>
               </tr>
               <tr>
                 <td><strong>Typography &amp; Chrome</strong></td>
-                <td><code>text</code>, <code>textMuted</code>, <code>border</code>, <code>link</code></td>
-                <td><code>contrast text canvas &gt;= 7</code>, <code>text surface1 &gt;= 5.5</code>, <code>text surface2 &gt;= 4.5</code>, <code>textMuted canvas &gt;= 4.5</code>, <code>border canvas &gt;= 3</code></td>
+                <td>
+                  <code>text</code>, <code>textMuted</code>, <code>border</code>, <code>link</code>
+                </td>
+                <td>
+                  <code>contrast text canvas &gt;= 7</code>, <code>text surface1 &gt;= 5.5</code>,
+                  <code>text surface2 &gt;= 4.5</code>, <code>textMuted canvas &gt;= 4.5</code>,
+                  <code>border canvas &gt;= 3</code>
+                </td>
               </tr>
               <tr>
                 <td><strong>Focal Entities</strong></td>
-                <td><code>brand</code>, <code>accent</code>, <code>paddle</code>, <code>ball</code></td>
-                <td><code>accent</code> offset <code>175°</code> from <code>brand</code>; <code>paddle</code> and <code>ball</code> enforce <code>contrast &gt;= 7</code> against <code>canvas</code></td>
+                <td>
+                  <code>brand</code>, <code>accent</code>, <code>paddle</code>, <code>ball</code>
+                </td>
+                <td>
+                  <code>accent</code> offset <code>175°</code> from <code>brand</code>;
+                  <code>paddle</code> and <code>ball</code> enforce
+                  <code>contrast &gt;= 7</code> against <code>canvas</code>
+                </td>
               </tr>
               <tr>
                 <td><strong>Brick Chord</strong></td>
                 <td><code>brick1</code>–<code>brick6</code></td>
-                <td>6-color hexagonal hue chord (<code>+30°</code>, <code>+90°</code>, <code>+150°</code>, <code>-150°</code>, <code>-90°</code>, <code>-30°</code>) around <code>brand</code>, each with <code>contrast &gt;= 4.5</code> against <code>canvas</code></td>
+                <td>
+                  6-color hexagonal hue chord (<code>+30°</code>, <code>+90°</code>,
+                  <code>+150°</code>, <code>-150°</code>, <code>-90°</code>, <code>-30°</code>)
+                  around <code>brand</code>, each with <code>contrast &gt;= 4.5</code> against
+                  <code>canvas</code>
+                </td>
               </tr>
               <tr>
                 <td><strong>Rule &amp; Status</strong></td>
-                <td><code>gravity</code>, <code>portal</code>, <code>danger</code>, <code>success</code></td>
-                <td><code>gravity</code> (<code>+135°</code>) and <code>portal</code> (<code>-135°</code>) around <code>brand</code>; <code>danger</code> and <code>success</code> locked to semantic reference hues, all <code>contrast &gt;= 4.5</code></td>
+                <td>
+                  <code>gravity</code>, <code>portal</code>, <code>danger</code>,
+                  <code>success</code>
+                </td>
+                <td>
+                  <code>gravity</code> (<code>+135°</code>) and
+                  <code>portal</code> (<code>-135°</code>) around <code>brand</code>;
+                  <code>danger</code> and <code>success</code> locked to semantic reference hues,
+                  all <code>contrast &gt;= 4.5</code>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -140,17 +178,59 @@ GameState (combo, danger, slowMo, gravity, prism breaks, walls)
 
         <h3>Generated Artifacts</h3>
         <ul>
-          <li><code>tokens.css</code> — Static <code>oklch(...)</code> CSS custom properties for <code>:root</code>, <code>[data-theme="..."]</code>, and <code>.theme-...</code>.</li>
-          <li><code>themes.js</code> — ES module manifest exporting <code>themes</code>, <code>defaultTheme</code>, and <code>applyTheme(id)</code>. Used by <code>src/main.js</code> to build the <strong>Spectrum</strong> picker dynamically with swatches.</li>
-          <li><code>theme-paths.js</code> — Generated by <code>scripts/build-theme-paths.mjs</code> using <code>.themecad/themecad.mjs interpolate</code>, pre-solving adaptive transition keyframes and filtering out any contrast or chroma outliers.</li>
+          <li>
+            <code>tokens.css</code> — Static <code>oklch(...)</code> CSS custom properties for
+            <code>:root</code>, <code>[data-theme="..."]</code>, and <code>.theme-...</code>.
+          </li>
+          <li>
+            <code>themes.js</code> — ES module manifest exporting <code>themes</code>,
+            <code>defaultTheme</code>, and <code>applyTheme(id)</code>. Used by
+            <code>src/main.js</code> to build the <strong>Spectrum</strong> picker dynamically with
+            swatches.
+          </li>
+          <li>
+            <code>theme-paths.js</code> — Generated by
+            <code>scripts/build-theme-paths.mjs</code> using
+            <code>.themecad/themecad.mjs interpolate</code>, pre-solving adaptive transition
+            keyframes and filtering out any contrast or chroma outliers.
+          </li>
         </ul>
 
-        <h3>Live Color Graph (<code>src/color/chromaticGraph.js</code> &amp; <code>src/color/oklab.js</code>)</h3>
+        <h3>
+          Live Color Graph (<code>src/color/chromaticGraph.js</code> &amp;
+          <code>src/color/oklab.js</code>)
+        </h3>
         <ul>
-          <li><strong>Same-polarity adjacency:</strong> Dark themes connect to dark themes and light themes (<code>terracotta</code> ↔ <code>matcha</code>) connect to each other. Cross-polarity (dark ↔ light) live drift is rejected by <code>isTransitionAllowed()</code> because the WCAG contrast manifold is topologically disconnected across mid-gray.</li>
-          <li><strong>Polar OKLCH interpolation (<code>lerpOklch</code>):</strong> Interpolates lightness, chroma, and shortest-arc hue angle so mid-transition frames stay vivid instead of muddying through gray.</li>
-          <li><strong>Gameplay drivers:</strong> Level biomes anchor each stage in 2–5 vertices; paddle bounces steer smooth zero-jump transitions to neighboring vertices; combo momentum speeds traversal, blends up to 28% toward a high-energy vertex, and triggers surges every 5× combo; advancing danger blends up to 55% toward a warning vertex (<code>rosewood</code> / <code>terracotta</code>); Prism breaks, Nova blasts, and wrap portals trigger boosted glides and color-wave pulses.</li>
-          <li><strong>Dual Canvas + DOM sync:</strong> <code>GameRenderer</code> reads <code>colorGraph.get(token, alpha)</code> every frame, while <code>ChromaticGraph.update()</code> syncs all 21 <code>--color-*</code> properties and <code>color-scheme</code> to <code>:root</code> at ~20 Hz. Enabling <strong>Lock Theme</strong> clears inline overrides and falls back cleanly to ThemeCAD's static <code>[data-theme]</code> CSS rules.</li>
+          <li>
+            <strong>Same-polarity adjacency:</strong> Dark themes connect to dark themes and light
+            themes (<code>terracotta</code> ↔ <code>matcha</code>) connect to each other.
+            Cross-polarity (dark ↔ light) live drift is rejected by
+            <code>isTransitionAllowed()</code> because the WCAG contrast manifold is topologically
+            disconnected across mid-gray.
+          </li>
+          <li>
+            <strong>Polar OKLCH interpolation (<code>lerpOklch</code>):</strong> Interpolates
+            lightness, chroma, and shortest-arc hue angle so mid-transition frames stay vivid
+            instead of muddying through gray.
+          </li>
+          <li>
+            <strong>Gameplay drivers:</strong> Level biomes anchor each stage in 2–5 vertices;
+            paddle bounces steer smooth zero-jump transitions to neighboring vertices; combo
+            momentum speeds traversal, blends up to 28% toward a high-energy vertex, and triggers
+            surges every 5× combo; advancing danger blends up to 55% toward a warning vertex (<code
+              >rosewood</code
+            >
+            / <code>terracotta</code>); Prism breaks, Nova blasts, and wrap portals trigger boosted
+            glides and color-wave pulses.
+          </li>
+          <li>
+            <strong>Dual Canvas + DOM sync:</strong> <code>GameRenderer</code> reads
+            <code>colorGraph.get(token, alpha)</code> every frame, while
+            <code>ChromaticGraph.update()</code> syncs all 21 <code>--color-*</code> properties and
+            <code>color-scheme</code> to <code>:root</code> at ~20 Hz. Enabling
+            <strong>Lock Theme</strong> clears inline overrides and falls back cleanly to ThemeCAD's
+            static <code>[data-theme]</code> CSS rules.
+          </li>
         </ul>
       </section>
 
@@ -159,11 +239,12 @@ GameState (combo, danger, slowMo, gravity, prism breaks, walls)
 
         <h3>Adaptive Soundtrack (<code>audio/soundtrack.tartlet</code>)</h3>
         <p>
-          The soundtrack is a 50-line D-minor Tartlet pattern script running at <code>116 / 4</code>
-          cycles per minute with five voices: <code>drums</code> (Euclidean kick <code>bd(3,8)</code>,
-          snare, hi-hats), <code>bass</code> (resonant low-pass sawtooth), <code>chords</code> (slow
-          triangle pad), <code>arp</code> (stereopanning sine arpeggio with delay that reverses every
-          4 cycles), and <code>tension</code> (upper-register triangle motif).
+          The soundtrack is a 50-line D-minor Tartlet pattern script running at
+          <code>116 / 4</code> cycles per minute with five voices: <code>drums</code> (Euclidean
+          kick <code>bd(3,8)</code>, snare, hi-hats), <code>bass</code> (resonant low-pass
+          sawtooth), <code>chords</code> (slow triangle pad), <code>arp</code> (stereopanning sine
+          arpeggio with delay that reverses every 4 cycles), and
+          <code>tension</code> (upper-register triangle motif).
         </p>
 
         <div class="doc-table-wrap">
@@ -179,22 +260,34 @@ GameState (combo, danger, slowMo, gravity, prism breaks, walls)
               <tr>
                 <td><code>cutoff</code></td>
                 <td><code>350–4200 Hz</code> (<code>1200</code>)</td>
-                <td>Drops to <code>680 Hz</code> during Time Dilation; otherwise opens with <code>1050 + combo * 210 + danger * 850</code> (max <code>4000</code>)</td>
+                <td>
+                  Drops to <code>680 Hz</code> during Time Dilation; otherwise opens with
+                  <code>1050 + combo * 210 + danger * 850</code> (max <code>4000</code>)
+                </td>
               </tr>
               <tr>
                 <td><code>energy</code></td>
                 <td><code>0.15–0.95</code> (<code>0.45</code>)</td>
-                <td>Scales arpeggio gain via <code>0.32 + combo * 0.045 + danger * 0.25</code> (max <code>0.92</code>)</td>
+                <td>
+                  Scales arpeggio gain via <code>0.32 + combo * 0.045 + danger * 0.25</code> (max
+                  <code>0.92</code>)
+                </td>
               </tr>
               <tr>
                 <td><code>space</code></td>
                 <td><code>0.05–0.72</code> (<code>0.28</code>)</td>
-                <td>Reverb room depth: <code>0.68</code> in Time Dilation, <code>0.48</code> when wrap portals are active, or <code>0.22 + gravityInfo.influence * 0.35</code></td>
+                <td>
+                  Reverb room depth: <code>0.68</code> in Time Dilation, <code>0.48</code> when wrap
+                  portals are active, or <code>0.22 + gravityInfo.influence * 0.35</code>
+                </td>
               </tr>
               <tr>
                 <td><code>tension</code></td>
                 <td><code>0.10–0.90</code> (<code>0.20</code>)</td>
-                <td>Tracks advancing invader proximity: <code>0.14 + danger * 0.72</code> (clamped to <code>0.12–0.88</code>)</td>
+                <td>
+                  Tracks advancing invader proximity: <code>0.14 + danger * 0.72</code> (clamped to
+                  <code>0.12–0.88</code>)
+                </td>
               </tr>
             </tbody>
           </table>
@@ -203,18 +296,20 @@ GameState (combo, danger, slowMo, gravity, prism breaks, walls)
         <h3>Player Lifecycle &amp; Gesture Unlock (<code>src/audio/audioManager.js</code>)</h3>
         <p>
           <code>AudioManager</code> registers the vendored <code>&lt;tartlet-player&gt;</code> web
-          component via <code>defineTartletPlayer()</code> from <code>vendor/tartlet-player.mjs</code>.
-          The soundtrack source is preloaded on startup, playback strictly waits for the first user
-          gesture (click, tap, or keypress), and <code>AudioManager.update()</code> exponentially
-          smooths (<code>k = 0.25</code>) and pushes parameter updates via <code>player.setParams(...)</code>
-          at ~12 Hz. Clicking <strong>Synth</strong> in the game header opens the live player drawer.
+          component via <code>defineTartletPlayer()</code> from
+          <code>vendor/tartlet-player.mjs</code>. The soundtrack source is preloaded on startup,
+          playback strictly waits for the first user gesture (click, tap, or keypress), and
+          <code>AudioManager.update()</code> exponentially smooths (<code>k = 0.25</code>) and
+          pushes parameter updates via <code>player.setParams(...)</code> at ~12 Hz. Clicking
+          <strong>Synth</strong> in the game header opens the live player drawer.
         </p>
 
         <h3>Procedural SFX Engine (<code>src/audio/sfxEngine.js</code>)</h3>
         <p>
           <code>SfxEngine</code> imports Tartlet's headless primitives (<code>AudioEngine</code>,
-          <code>check</code>, <code>compile</code>, <code>locator</code>, rational time helpers) from
-          <code>vendor/tartlet-player.mjs</code> and synthesizes all sound effects in three ways:
+          <code>check</code>, <code>compile</code>, <code>locator</code>, rational time helpers)
+          from <code>vendor/tartlet-player.mjs</code> and synthesizes all sound effects in three
+          ways:
         </p>
         <ol>
           <li>
@@ -226,15 +321,18 @@ GameState (combo, danger, slowMo, gravity, prism breaks, walls)
           </li>
           <li>
             <strong>Cached Tartlet pattern snippets (<code>_playPattern</code>):</strong> Multi-note
-            stingers for powerups, life loss / game over, and level clear are compiled once from inline
-            Tartlet source strings via <code>check()</code> + <code>compile()</code> and cached in a
-            <code>Map</code>.
+            stingers for powerups, life loss / game over, and level clear are compiled once from
+            inline Tartlet source strings via <code>check()</code> + <code>compile()</code> and
+            cached in a <code>Map</code>.
           </li>
           <li>
-            <strong>Sustained polyphonic voice modulation (<code>noteOn</code> / <code>updateVoice</code> / <code>noteOff</code>):</strong>
+            <strong
+              >Sustained polyphonic voice modulation (<code>noteOn</code> /
+              <code>updateVoice</code> / <code>noteOff</code>):</strong
+            >
             Balls entering a gravity well open a continuous <code>'gravity-hum'</code> sine voice on
-            <code>&lt;tartlet-player&gt;</code> whose MIDI pitch, filter cutoff, and gain track field
-            strength and ball speed smoothly.
+            <code>&lt;tartlet-player&gt;</code> whose MIDI pitch, filter cutoff, and gain track
+            field strength and ball speed smoothly.
           </li>
         </ol>
       </section>
@@ -277,19 +375,33 @@ GameState (combo, danger, slowMo, gravity, prism breaks, walls)
             <tbody>
               <tr>
                 <td><code>npm run solve:theme</code></td>
-                <td>Solves <code>theme.themecad.js</code> strictly via <code>.themecad/themecad.mjs</code> and regenerates <code>tokens.css</code> + <code>themes.js</code></td>
+                <td>
+                  Solves <code>theme.themecad.js</code> strictly via
+                  <code>.themecad/themecad.mjs</code> and regenerates <code>tokens.css</code> +
+                  <code>themes.js</code>
+                </td>
               </tr>
               <tr>
                 <td><code>npm run solve:paths</code></td>
-                <td>Runs <code>scripts/build-theme-paths.mjs</code> to regenerate <code>theme-paths.js</code> via ThemeCAD <code>interpolate</code></td>
+                <td>
+                  Runs <code>scripts/build-theme-paths.mjs</code> to regenerate
+                  <code>theme-paths.js</code> via ThemeCAD <code>interpolate</code>
+                </td>
               </tr>
               <tr>
                 <td><code>npm run check:audio</code></td>
-                <td>Validates <code>audio/soundtrack.tartlet</code> with <code>.tartlet/tartlet.mjs check</code> and runs an 8-cycle <code>sanity</code> check</td>
+                <td>
+                  Validates <code>audio/soundtrack.tartlet</code> with
+                  <code>.tartlet/tartlet.mjs check</code> and runs an 8-cycle
+                  <code>sanity</code> check
+                </td>
               </tr>
               <tr>
                 <td><code>npm test</code></td>
-                <td>Runs Playwright E2E tests verifying ThemeCAD tokens, WCAG contrast &amp; chroma across all 10 levels, smooth Prism shifts, and zero Tartlet diagnostics/errors</td>
+                <td>
+                  Runs Playwright E2E tests verifying ThemeCAD tokens, WCAG contrast &amp; chroma
+                  across all 10 levels, smooth Prism shifts, and zero Tartlet diagnostics/errors
+                </td>
               </tr>
             </tbody>
           </table>
@@ -300,12 +412,29 @@ GameState (combo, danger, slowMo, gravity, prism breaks, walls)
         <h2>File Reference</h2>
         <ul>
           <li><code>theme.themecad.js</code> — OKLab constraint specification for all 9 themes</li>
-          <li><code>tokens.css</code>, <code>themes.js</code>, <code>theme-paths.js</code> — Generated ThemeCAD outputs</li>
-          <li><code>scripts/build-theme-paths.mjs</code> — Keyframe path generator &amp; contrast/chroma filter</li>
-          <li><code>src/color/oklab.js</code> &amp; <code>src/color/chromaticGraph.js</code> — Runtime OKLCH interpolation &amp; <code>:root</code> sync</li>
-          <li><code>audio/soundtrack.tartlet</code> — 5-track adaptive D-minor Tartlet soundtrack</li>
-          <li><code>vendor/tartlet-player.mjs</code> — Vendored <code>&lt;tartlet-player&gt;</code> element &amp; headless audio engine</li>
-          <li><code>src/audio/audioManager.js</code> &amp; <code>src/audio/sfxEngine.js</code> — Parameter steering &amp; procedural SFX</li>
+          <li>
+            <code>tokens.css</code>, <code>themes.js</code>, <code>theme-paths.js</code> — Generated
+            ThemeCAD outputs
+          </li>
+          <li>
+            <code>scripts/build-theme-paths.mjs</code> — Keyframe path generator &amp;
+            contrast/chroma filter
+          </li>
+          <li>
+            <code>src/color/oklab.js</code> &amp; <code>src/color/chromaticGraph.js</code> — Runtime
+            OKLCH interpolation &amp; <code>:root</code> sync
+          </li>
+          <li>
+            <code>audio/soundtrack.tartlet</code> — 5-track adaptive D-minor Tartlet soundtrack
+          </li>
+          <li>
+            <code>vendor/tartlet-player.mjs</code> — Vendored
+            <code>&lt;tartlet-player&gt;</code> element &amp; headless audio engine
+          </li>
+          <li>
+            <code>src/audio/audioManager.js</code> &amp; <code>src/audio/sfxEngine.js</code> —
+            Parameter steering &amp; procedural SFX
+          </li>
         </ul>
       </section>
 

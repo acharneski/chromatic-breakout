@@ -13,12 +13,7 @@ import { SfxEngine } from './sfxEngine.js';
  *  - Throttles continuous gravity-well voice modulation to ~10Hz with deadband
  */
 
-export const BALL_VOICES = [
-  'Crystal Glass',
-  'Woody Marimba',
-  'Chiptune Pulse',
-  'Overdriven Reed',
-];
+export const BALL_VOICES = ['Crystal Glass', 'Woody Marimba', 'Chiptune Pulse', 'Overdriven Reed'];
 
 const PARAM_BATCH_INTERVAL = 0.2; // 5Hz steady-state batching
 const PARAM_URGENT_DEBOUNCE = 0.06; // Min debounce floor for discrete state changes
@@ -251,9 +246,7 @@ export class AudioManager {
     this._urgentDirty = false;
 
     // --- Global backing bed targets ---
-    const targetCutoff = slowMo
-      ? 680
-      : Math.min(4000, 1050 + combo * 210 + danger * 850);
+    const targetCutoff = slowMo ? 680 : Math.min(4000, 1050 + combo * 210 + danger * 850);
     const targetEnergy = Math.min(0.92, 0.32 + combo * 0.045 + danger * 0.25);
     const targetSpace = slowMo
       ? 0.68
@@ -272,25 +265,17 @@ export class AudioManager {
     const clampedY = Math.max(0, Math.min(1, ballYNorm));
     const targetBallPan = 0.1 + clampedX * 0.8;
     const targetBallDegree =
-      ballsInFlight > 0
-        ? Math.round((1 - clampedY) * 5) + (pierceActive ? 2 : 0)
-        : 0;
+      ballsInFlight > 0 ? Math.round((1 - clampedY) * 5) + (pierceActive ? 2 : 0) : 0;
 
     // Multiball multiplication: ply (note density), unison (voice stacking), delay & echo layer
     const ballPly = isMultiball ? 2 : 1;
     const ballUnison = Math.min(3, effectiveBalls + (wideActive ? 1 : 0));
-    const targetMultiGain = isMultiball
-      ? Math.min(0.36, 0.16 + (effectiveBalls - 2) * 0.05)
-      : 0;
+    const targetMultiGain = isMultiball ? Math.min(0.36, 0.16 + (effectiveBalls - 2) * 0.05) : 0;
 
     let targetBallDetune = isMultiball ? Math.min(32, 10 + (effectiveBalls - 1) * 6) : 0;
-    let targetBallDelay = isMultiball
-      ? Math.min(0.74, 0.34 + (effectiveBalls - 2) * 0.12)
-      : 0.14;
+    let targetBallDelay = isMultiball ? Math.min(0.74, 0.34 + (effectiveBalls - 2) * 0.12) : 0.14;
     let targetBallDelayTime = 0.1875;
-    let targetBallDelayFb = isMultiball
-      ? Math.min(0.68, 0.42 + (effectiveBalls - 2) * 0.08)
-      : 0.22;
+    let targetBallDelayFb = isMultiball ? Math.min(0.68, 0.42 + (effectiveBalls - 2) * 0.08) : 0.22;
     let targetBallLpf = Math.min(
       5800,
       1550 + ballSpeedNorm * 1100 + combo * 160 + this._powerupBurst * 900
