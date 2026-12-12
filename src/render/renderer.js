@@ -39,6 +39,7 @@ export class GameRenderer {
     this._drawShield(ctx, game, colorGraph);
     this._drawBricks(ctx, game.bricks, colorGraph);
     this._drawPowerups(ctx, game.powerups, colorGraph);
+    this._drawAimGuide(ctx, game, colorGraph);
     this._drawPaddle(ctx, game.paddle, colorGraph);
     this._drawBalls(ctx, game.balls, game.boundaries, colorGraph);
     this._drawEffects(ctx, game.effects, colorGraph);
@@ -350,6 +351,54 @@ export class GameRenderer {
       ctx.fillText(p.label, p.x, p.y + 0.5);
       ctx.restore();
     }
+  }
+
+  _drawAimGuide(ctx, game, colorGraph) {
+    const mode = game.difficultyConfig?.aimGuide || 'none';
+    if (mode === 'none') return;
+    const stuckBall = game.balls.find((b) => b.stuck);
+    if (!stuckBall) return;
+
+    const steps = mode === 'full' ? 28 : 12;
+    const stepDt = 0.028;
+    const speed = game.difficultyConfig?.signatureLaunchSpeed || 500;
+    let px = stuckBall.x;
+    let py = stuckBall.y - stuckBall.radius - 2;
+    let vx = 0;
+    let vy = -speed;
+
+    ctx.save();
+    for (let i = 1; i <= steps; i++) {
+      const { ax, ay } = game.gravity.sample(px, py);
+      vx += ax * stepDt;
+      vy += ay * stepDt;
+      px += vx * stepDt;
+      py += vy * stepDt;
+
+      if (px < stuckBall.radius) {
+        if (game.boundaries.isWrapActive()) {
+          px += WORLD_WIDTH;
+        } else {
+          px = stuckBall.radius;
+          vx = Math.abs(vx);
+        }
+      } else if (px > WORLD_WIDTH - stuckBall.radius) {
+        if (game.boundaries.isWrapActive()) {
+          px -= WORLD_WIDTH;
+        } else {
+          px = WORLD_WIDTH - stuckBall.radius;
+          vx = -Math.abs(vx);
+        }
+      }
+      if (py < 48) break;
+
+      const frac = 1 - i / (steps + 1);
+      ctx.fillStyle = colorGraph.get('accent', 0.18 + frac * 0.52);
+      ctx.beginPath();
+      ctx.arc(px, py, 2.2 + frac * 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
   }
 
   _drawPaddle(ctx, paddle, colorGraph) {

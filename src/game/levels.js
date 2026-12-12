@@ -220,7 +220,7 @@ export function getLevelConfig(levelNumber, { classic = false } = {}) {
 /**
  * Instantiate brick entities from a level's ASCII layout.
  */
-export function buildLevelBricks(levelConfig) {
+export function buildLevelBricks(levelConfig, { maxBrickHp = 3 } = {}) {
   const rows = levelConfig.layout;
   const cols = rows[0].length;
   const marginX = 48;
@@ -247,11 +247,11 @@ export function buildLevelBricks(levelConfig) {
         slot = Number(ch) - 1;
       } else if (ch === 'A') {
         type = 'armored';
-        hp = 2;
+        hp = Math.min(2, maxBrickHp);
         slot = r % 6;
       } else if (ch === 'H') {
         type = 'armored';
-        hp = 3;
+        hp = Math.min(3, maxBrickHp);
         slot = (r + 3) % 6;
       } else if (ch === 'P') {
         type = 'prism';

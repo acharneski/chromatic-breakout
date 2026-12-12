@@ -29,13 +29,13 @@ export function rollPowerupType(hasGravity = false) {
   return POWERUP_TYPES[0];
 }
 
-export function createPowerupCapsule(x, y, typeDef) {
+export function createPowerupCapsule(x, y, typeDef, { fallSpeed = 175 } = {}) {
   return {
     x,
     y,
     w: 44,
     h: 22,
-    vy: 175,
+    vy: fallSpeed,
     type: typeDef.id,
     label: typeDef.label,
     name: typeDef.name,

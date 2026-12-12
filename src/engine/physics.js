@@ -83,7 +83,16 @@ export function reflectVelocity(ball, nx, ny) {
  * Compute paddle reflection angle based on hit offset + slight paddle velocity English.
  * In Classic Mode, uses pure flat-paddle angle reflection without velocity English.
  */
-export function resolvePaddleBounce(ball, paddle, { classic = false, speedFactor = 1.015 } = {}) {
+export function resolvePaddleBounce(
+  ball,
+  paddle,
+  {
+    classic = false,
+    speedFactor = 1.015,
+    minSpeed = MIN_BALL_SPEED,
+    maxSpeed = MAX_BALL_SPEED,
+  } = {}
+) {
   if (ball.vy <= 0) return null;
   const hit = intersectCircleRect(ball.x, ball.y, ball.radius, paddle);
   if (!hit) return null;
@@ -96,14 +105,11 @@ export function resolvePaddleBounce(ball, paddle, { classic = false, speedFactor
   const maxAngle = Math.PI * 0.37; // ~66 degrees
   const angle = offset * maxAngle;
 
-  const speed = Math.max(
-    MIN_BALL_SPEED,
-    Math.min(MAX_BALL_SPEED, Math.hypot(ball.vx, ball.vy) * speedFactor)
-  );
+  const speed = Math.max(minSpeed, Math.min(maxSpeed, Math.hypot(ball.vx, ball.vy) * speedFactor));
   ball.vx = Math.sin(angle) * speed + (classic ? 0 : paddle.vx * 0.12);
   ball.vy = -Math.cos(angle) * speed;
   ball.stallTimer = 0;
 
-  enforceBallVelocity(ball, MIN_BALL_SPEED, MAX_BALL_SPEED);
+  enforceBallVelocity(ball, minSpeed, maxSpeed);
   return { offset };
 }

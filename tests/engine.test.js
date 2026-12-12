@@ -29,6 +29,8 @@ import {
   updatePowerups,
 } from '../src/game/powerups.js';
 import { WORLD_WIDTH, WORLD_HEIGHT, DANGER_LINE_Y } from '../src/game/entities.js';
+import { DIFFICULTY_LEVELS } from '../src/difficultySync.js';
+import { getDifficultyConfig } from '../src/difficultyConfig.js';
 
 describe('OKLab color math', () => {
   it('parses oklch() and oklab() strings and falls back safely', () => {
@@ -251,5 +253,84 @@ describe('Levels, Formation & Powerups', () => {
     });
     assert.ok(collected);
     assert.equal(cap.alive, false);
+  });
+});
+
+describe('11-level difficulty calibration', () => {
+  it('preserves exact Normal baseline at grade-10', () => {
+    const normal = getDifficultyConfig('grade-10');
+    assert.equal(normal.id, 'grade-10');
+    assert.equal(normal.startingLives, 3);
+    assert.equal(normal.maxLives, 5);
+    assert.equal(normal.extraLifeScore, 5000);
+    assert.equal(normal.extraLifeStep, 7500);
+    assert.equal(normal.paddleWidth, 128);
+    assert.equal(normal.ballSpeedScale, 1);
+    assert.equal(normal.minBallSpeed, MIN_BALL_SPEED);
+    assert.equal(normal.maxBallSpeed, MAX_BALL_SPEED);
+    assert.equal(normal.signatureLaunchSpeed, 500);
+    assert.equal(normal.gravityScale, 1);
+    assert.equal(normal.advanceSpeedScale, 1);
+    assert.equal(normal.powerupDropScale, 1);
+    assert.equal(normal.powerupFallSpeed, 175);
+    assert.equal(normal.powerupDurationScale, 1);
+    assert.equal(normal.comboWindow, 3.5);
+    assert.equal(normal.maxBrickHp, 3);
+    assert.equal(normal.startWithShield, false);
+    assert.equal(normal.aimGuide, 'none');
+  });
+
+  it('produces valid, finite, monotonic parameters across all 11 levels', () => {
+    assert.equal(DIFFICULTY_LEVELS.length, 11);
+    const configs = DIFFICULTY_LEVELS.map((lvl) => getDifficultyConfig(lvl.id));
+
+    for (const cfg of configs) {
+      for (const [k, v] of Object.entries(cfg)) {
+        assert.notEqual(v, undefined, `${cfg.id}.${k} should be defined`);
+        if (typeof v === 'number') {
+          assert.ok(Number.isFinite(v), `${cfg.id}.${k} should be finite`);
+        }
+      }
+      assert.ok(cfg.startingLives >= 1);
+      assert.ok(cfg.paddleWidth >= 80);
+      assert.ok(cfg.minBallSpeed < cfg.maxBallSpeed);
+    }
+
+    for (let i = 1; i < configs.length; i++) {
+      const prev = configs[i - 1];
+      const cur = configs[i];
+      assert.ok(cur.ballSpeedScale > prev.ballSpeedScale);
+      assert.ok(cur.minBallSpeed > prev.minBallSpeed);
+      assert.ok(cur.maxBallSpeed > prev.maxBallSpeed);
+      assert.ok(cur.paddleWidth < prev.paddleWidth);
+      assert.ok(cur.startingLives <= prev.startingLives);
+      assert.ok(cur.extraLifeScore >= prev.extraLifeScore);
+      assert.ok(cur.gravityScale > prev.gravityScale);
+      assert.ok(cur.advanceSpeedScale > prev.advanceSpeedScale);
+      assert.ok(cur.powerupDropScale < prev.powerupDropScale);
+      assert.ok(cur.powerupFallSpeed > prev.powerupFallSpeed);
+      assert.ok(cur.powerupDurationScale < prev.powerupDurationScale);
+      assert.ok(cur.comboWindow < prev.comboWindow);
+      assert.ok(cur.paddleSpeedFactor > prev.paddleSpeedFactor);
+      assert.ok(cur.maxBrickHp >= prev.maxBrickHp);
+    }
+  });
+
+  it('scales gravity, formation speed, and heavy brick HP with difficulty options', () => {
+    const g = new GravityField(WORLD_WIDTH, WORLD_HEIGHT);
+    g.configure({ type: 'uniform', gx: 0, gy: 240 }, { strengthScale: 0.5 });
+    assert.deepEqual(g.sample(100, 100), { ax: 0, ay: 120 });
+
+    const fc = new FormationController();
+    fc.configure({ mode: 'creep', speed: 10 }, { speedScale: 1.5 });
+    const bricks = [
+      { baseX: 100, baseY: 200, x: 100, y: 200, w: 60, h: 32, alive: true, type: 'standard' },
+    ];
+    fc.update(1.0, bricks);
+    assert.ok(Math.abs(fc.offsetY - 15) < 1e-6);
+
+    const lvl7 = getLevelConfig(7); // contains 'H' (3 HP) bricks
+    const g3Bricks = buildLevelBricks(lvl7, { maxBrickHp: 2 });
+    assert.ok(g3Bricks.every((b) => b.type === 'bumper' || b.hp <= 2));
   });
 });

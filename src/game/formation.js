@@ -19,9 +19,10 @@ export class FormationController {
     this.stepTimer = 0;
     this.dangerLevel = 0;
     this.lastStepFlash = 0;
+    this.speedScale = 1;
   }
 
-  configure(config = { mode: 'none' }) {
+  configure(config = { mode: 'none' }, { speedScale = 1 } = {}) {
     this.config = config || { mode: 'none' };
     this.offsetY = 0;
     this.offsetX = 0;
@@ -29,6 +30,13 @@ export class FormationController {
     this.stepTimer = 0;
     this.dangerLevel = 0;
     this.lastStepFlash = 0;
+    this.speedScale = Number.isFinite(speedScale) && speedScale > 0 ? speedScale : 1;
+  }
+
+  setSpeedScale(scale) {
+    if (Number.isFinite(scale) && scale > 0) {
+      this.speedScale = scale;
+    }
   }
 
   /**
@@ -43,10 +51,10 @@ export class FormationController {
     let stepped = false;
 
     if (mode === 'creep') {
-      const speed = this.config.speed || 10;
+      const speed = (this.config.speed || 10) * this.speedScale;
       this.offsetY += speed * scaledDt;
     } else if (mode === 'step') {
-      const interval = this.config.stepInterval || 3.2;
+      const interval = Math.max(1.2, (this.config.stepInterval || 3.2) / this.speedScale);
       const stepSize = this.config.stepSize || 22;
       this.stepTimer += scaledDt;
       if (this.stepTimer >= interval) {

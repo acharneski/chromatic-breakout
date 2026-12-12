@@ -18,14 +18,16 @@ export class GravityField {
     this.time = 0;
     this.polarity = 1;
     this.dampenerTimer = 0;
+    this.strengthScale = 1;
     this.wells = [];
   }
 
-  configure(config = { type: 'none' }) {
+  configure(config = { type: 'none' }, { strengthScale = 1 } = {}) {
     this.config = config || { type: 'none' };
     this.time = 0;
     this.polarity = 1;
     this.dampenerTimer = 0;
+    this.strengthScale = Number.isFinite(strengthScale) ? strengthScale : 1;
     this.wells = (this.config.wells || []).map((w) => ({
       x: w.x * this.width,
       y: w.y * this.height,
@@ -45,6 +47,12 @@ export class GravityField {
 
   flipPolarity() {
     this.polarity *= -1;
+  }
+
+  setStrengthScale(scale) {
+    if (Number.isFinite(scale) && scale > 0) {
+      this.strengthScale = scale;
+    }
   }
 
   update(dt) {
@@ -118,7 +126,7 @@ export class GravityField {
       }
     }
 
-    return { ax, ay };
+    return { ax: ax * this.strengthScale, ay: ay * this.strengthScale };
   }
 
   /**

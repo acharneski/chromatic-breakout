@@ -4,8 +4,6 @@ import { BoundarySystem } from '../engine/boundaries.js';
 import {
   enforceBallVelocity,
   intersectCircleRect,
-  MAX_BALL_SPEED,
-  MIN_BALL_SPEED,
   reflectVelocity,
   resolvePaddleBounce,
 } from '../engine/physics.js';
@@ -13,16 +11,19 @@ import { FormationController } from './formation.js';
 import { createPowerupCapsule, rollPowerupType, updatePowerups } from './powerups.js';
 import { buildLevelBricks, getLevelConfig } from './levels.js';
 import { EffectsManager } from '../render/effects.js';
+import { getDifficultyConfig } from '../difficultyConfig.js';
 
 const HIGH_SCORE_KEY = 'chromatic-breakout-highscore-v1';
 const CLASSIC_HIGH_SCORE_KEY = 'chromatic-breakout-classic-highscore-v1';
 
 export class GameState {
-  constructor({ colorGraph, audio, onStateChange, classicMode = false }) {
+  constructor({ colorGraph, audio, onStateChange, classicMode = false, difficulty = 'grade-10' }) {
     this.colorGraph = colorGraph;
     this.audio = audio;
     this.onStateChange = onStateChange || (() => {});
     this.classicMode = Boolean(classicMode);
+    this.difficultyConfig = getDifficultyConfig(difficulty);
+    this.difficultyId = this.difficultyConfig.id;
 
     this.gravity = new GravityField(WORLD_WIDTH, WORLD_HEIGHT);
     this.boundaries = new BoundarySystem(WORLD_WIDTH, WORLD_HEIGHT);
@@ -34,13 +35,13 @@ export class GameState {
     this.levelConfig = getLevelConfig(1, { classic: this.classicMode });
     this.score = 0;
     this.highScore = this._loadHighScore();
-    this.lives = 3;
+    this.lives = this.difficultyConfig.startingLives;
     this.combo = 0;
     this.comboTimer = 0;
-    this.nextExtraLifeScore = 5000;
+    this.nextExtraLifeScore = this.difficultyConfig.extraLifeScore;
     this.classicBrickHits = 0;
 
-    this.paddle = createPaddle();
+    this.paddle = createPaddle(this.difficultyConfig.paddleWidth);
     this.balls = [];
     this.bricks = [];
     this.powerups = [];
@@ -92,15 +93,61 @@ export class GameState {
     }
   }
 
+  setDifficulty(levelOrId, { notify = true } = {}) {
+    const nextCfg = getDifficultyConfig(levelOrId);
+    if (this.difficultyId === nextCfg.id) return nextCfg;
+    this.difficultyConfig = nextCfg;
+    this.difficultyId = nextCfg.id;
+
+    this.gravity.setStrengthScale(nextCfg.gravityScale);
+    this.formation.setSpeedScale(nextCfg.advanceSpeedScale);
+
+    if (this.phase === 'title' || this.phase === 'gameOver') {
+      this.lives = nextCfg.startingLives;
+      this.nextExtraLifeScore = nextCfg.extraLifeScore;
+      this.loadLevel(this.levelNumber, this.phase);
+      return nextCfg;
+    }
+
+    // Mid-run change: apply pacing & physics live without abruptly ending the rally
+    const center = this.paddle.x + this.paddle.w * 0.5;
+    this.paddle.baseWidth = nextCfg.paddleWidth;
+    if (this.paddle.wideTimer <= 0) {
+      this.paddle.w = nextCfg.paddleWidth;
+      this.paddle.x = Math.max(
+        6,
+        Math.min(WORLD_WIDTH - this.paddle.w - 6, center - this.paddle.w * 0.5)
+      );
+    }
+    for (const ball of this.balls) {
+      if (!ball.stuck) {
+        enforceBallVelocity(ball, nextCfg.minBallSpeed, nextCfg.maxBallSpeed);
+      }
+    }
+    if (this.phase === 'playing') {
+      this.effects.spawnPopup(
+        WORLD_WIDTH * 0.5,
+        WORLD_HEIGHT * 0.58,
+        `DIFFICULTY: ${nextCfg.shortLabel.toUpperCase()}`,
+        'brand'
+      );
+    }
+    if (notify) {
+      this.onStateChange(this);
+    }
+    return nextCfg;
+  }
+
   _getClassicLaunchSpeed() {
-    return Math.min(660, 480 + (this.levelNumber - 1) * 28);
+    const base = Math.min(660, 480 + (this.levelNumber - 1) * 28);
+    return Math.round(base * this.difficultyConfig.ballSpeedScale);
   }
 
   startNewGame(startLevel = 1) {
     this.score = 0;
-    this.lives = 3;
+    this.lives = this.difficultyConfig.startingLives;
     this.combo = 0;
-    this.nextExtraLifeScore = 5000;
+    this.nextExtraLifeScore = this.difficultyConfig.extraLifeScore;
     this.audio.resetBallVoice?.();
     this.loadLevel(startLevel, 'levelIntro');
   }
@@ -108,20 +155,26 @@ export class GameState {
   loadLevel(levelNumber, nextPhase = 'levelIntro') {
     this.levelNumber = levelNumber;
     this.levelConfig = getLevelConfig(levelNumber, { classic: this.classicMode });
-    this.bricks = buildLevelBricks(this.levelConfig);
+    this.bricks = buildLevelBricks(this.levelConfig, {
+      maxBrickHp: this.difficultyConfig.maxBrickHp,
+    });
     this.powerups = [];
     this.effects.clear();
     this.classicBrickHits = 0;
 
-    this.paddle = createPaddle();
-    this.shieldActive = false;
+    this.paddle = createPaddle(this.difficultyConfig.paddleWidth);
+    this.shieldActive = !this.classicMode && this.difficultyConfig.startWithShield;
     this.slowTimer = 0;
     this.combo = 0;
     this.comboTimer = 0;
 
-    this.gravity.configure(this.levelConfig.gravity);
+    this.gravity.configure(this.levelConfig.gravity, {
+      strengthScale: this.difficultyConfig.gravityScale,
+    });
     this.boundaries.configure(this.levelConfig.walls);
-    this.formation.configure(this.levelConfig.advance);
+    this.formation.configure(this.levelConfig.advance, {
+      speedScale: this.difficultyConfig.advanceSpeedScale,
+    });
     this.colorGraph.setBiome(this.levelConfig.biome);
 
     this._resetBallOnPaddle();
@@ -133,7 +186,9 @@ export class GameState {
   _resetBallOnPaddle() {
     const bx = this.paddle.x + this.paddle.w * 0.5;
     const by = this.paddle.y - 10;
-    const speed = this.classicMode ? this._getClassicLaunchSpeed() : 490;
+    const speed = this.classicMode
+      ? this._getClassicLaunchSpeed()
+      : this.difficultyConfig.signatureRestSpeed;
     this.balls = [createBall(bx, by, 0, -speed, true)];
   }
 
@@ -148,7 +203,9 @@ export class GameState {
       if (!ball.stuck) continue;
       ball.stuck = false;
       const spread = (Math.random() - 0.5) * 0.45;
-      const speed = this.classicMode ? this._getClassicLaunchSpeed() : 500;
+      const speed = this.classicMode
+        ? this._getClassicLaunchSpeed()
+        : this.difficultyConfig.signatureLaunchSpeed;
       ball.vx = Math.sin(spread) * speed;
       ball.vy = -Math.cos(spread) * speed;
       this.audio.sfx.playPaddleBounce({
@@ -212,16 +269,16 @@ export class GameState {
     }
     if (this.paddle.wideTimer > 0) {
       this.paddle.wideTimer = Math.max(0, this.paddle.wideTimer - dt);
-      const targetW =
-        this.paddle.wideTimer > 0 ? this.paddle.baseWidth * 1.42 : this.paddle.baseWidth;
-      if (Math.abs(this.paddle.w - targetW) > 0.5) {
-        const center = this.paddle.x + this.paddle.w * 0.5;
-        this.paddle.w += (targetW - this.paddle.w) * Math.min(1, dt * 10);
-        this.paddle.x = Math.max(
-          6,
-          Math.min(WORLD_WIDTH - this.paddle.w - 6, center - this.paddle.w * 0.5)
-        );
-      }
+    }
+    const targetW =
+      this.paddle.wideTimer > 0 ? this.paddle.baseWidth * 1.42 : this.paddle.baseWidth;
+    if (Math.abs(this.paddle.w - targetW) > 0.5) {
+      const center = this.paddle.x + this.paddle.w * 0.5;
+      this.paddle.w += (targetW - this.paddle.w) * Math.min(1, dt * 10);
+      this.paddle.x = Math.max(
+        6,
+        Math.min(WORLD_WIDTH - this.paddle.w - 6, center - this.paddle.w * 0.5)
+      );
     }
     if (this.paddle.hitFlash > 0) this.paddle.hitFlash = Math.max(0, this.paddle.hitFlash - dt * 5);
 
@@ -283,10 +340,9 @@ export class GameState {
       ballXNorm = sumX / (trackedBalls.length * WORLD_WIDTH);
       ballYNorm = sumY / (trackedBalls.length * WORLD_HEIGHT);
       const avgSpd = sumSpd / trackedBalls.length;
-      ballSpeedNorm = Math.max(
-        0,
-        Math.min(1, (avgSpd - MIN_BALL_SPEED) / Math.max(1, MAX_BALL_SPEED - MIN_BALL_SPEED))
-      );
+      const cfgMin = this.difficultyConfig.minBallSpeed;
+      const cfgMax = this.difficultyConfig.maxBallSpeed;
+      ballSpeedNorm = Math.max(0, Math.min(1, (avgSpd - cfgMin) / Math.max(1, cfgMax - cfgMin)));
     }
     this.audio.update(dt, {
       combo: this.combo,
@@ -330,8 +386,10 @@ export class GameState {
   }
 
   _updateBalls(dt) {
-    const minSpd = this.slowTimer > 0 ? MIN_BALL_SPEED * 0.72 : MIN_BALL_SPEED;
-    const maxSpd = this.slowTimer > 0 ? MAX_BALL_SPEED * 0.75 : MAX_BALL_SPEED;
+    const baseMin = this.difficultyConfig.minBallSpeed;
+    const baseMax = this.difficultyConfig.maxBallSpeed;
+    const minSpd = this.slowTimer > 0 ? baseMin * 0.72 : baseMin;
+    const maxSpd = this.slowTimer > 0 ? baseMax * 0.75 : baseMax;
 
     for (let i = this.balls.length - 1; i >= 0; i--) {
       const ball = this.balls[i];
@@ -380,7 +438,11 @@ export class GameState {
         // Paddle bounce
         const padHit = resolvePaddleBounce(ball, this.paddle, {
           classic: this.classicMode,
-          speedFactor: this.classicMode ? 1.022 : 1.015,
+          speedFactor: this.classicMode
+            ? this.difficultyConfig.classicPaddleSpeedFactor
+            : this.difficultyConfig.paddleSpeedFactor,
+          minSpeed: minSpd,
+          maxSpeed: maxSpd,
         });
         if (padHit) {
           this.paddle.hitFlash = 1;
@@ -458,7 +520,7 @@ export class GameState {
     if (broken) {
       brick.alive = false;
       this.combo += 1;
-      this.comboTimer = 3.5;
+      this.comboTimer = this.difficultyConfig.comboWindow;
 
       const mult = Math.min(8, 1 + Math.floor((this.combo - 1) / 2));
       const pts = brick.points * mult;
@@ -503,7 +565,7 @@ export class GameState {
         if (this.classicBrickHits === 4 || this.classicBrickHits === 12 || brick.row <= 1) {
           const curSpeed = Math.hypot(ball.vx, ball.vy);
           const boost = brick.row <= 1 ? 1.012 : 1.05;
-          const targetSpeed = Math.min(MAX_BALL_SPEED, curSpeed * boost);
+          const targetSpeed = Math.min(this.difficultyConfig.maxBallSpeed, curSpeed * boost);
           if (curSpeed > 1) {
             const scale = targetSpeed / curSpeed;
             ball.vx *= scale;
@@ -512,10 +574,15 @@ export class GameState {
         }
       } else {
         // Chance to drop a powerup capsule (Signature mode)
-        const dropChance = brick.type === 'prism' ? 0.55 : 0.18;
+        const baseDrop = brick.type === 'prism' ? 0.55 : 0.18;
+        const dropChance = Math.min(0.85, baseDrop * this.difficultyConfig.powerupDropScale);
         if (Math.random() < dropChance) {
           const typeDef = rollPowerupType(this.gravity.config.type !== 'none');
-          this.powerups.push(createPowerupCapsule(cx, cy, typeDef));
+          this.powerups.push(
+            createPowerupCapsule(cx, cy, typeDef, {
+              fallSpeed: this.difficultyConfig.powerupFallSpeed,
+            })
+          );
         }
       }
     }
@@ -561,13 +628,14 @@ export class GameState {
     this.effects.spawnBurst(p.x, p.y, p.token, 14, 190);
     this.effects.spawnPopup(p.x, p.y - 16, p.name.toUpperCase(), p.token);
 
+    const durScale = this.difficultyConfig.powerupDurationScale;
     switch (p.type) {
       case 'MULTIBALL': {
         const existing = this.balls.slice();
         for (const b of existing) {
           if (this.balls.length >= 8) break;
           const baseAng = Math.atan2(b.vy, b.vx);
-          const spd = Math.max(MIN_BALL_SPEED, Math.hypot(b.vx, b.vy));
+          const spd = Math.max(this.difficultyConfig.minBallSpeed, Math.hypot(b.vx, b.vy));
           for (const delta of [-0.35, 0.35]) {
             if (this.balls.length >= 8) break;
             const ang = baseAng + delta;
@@ -577,19 +645,19 @@ export class GameState {
         break;
       }
       case 'WIDE':
-        this.paddle.wideTimer = 15;
+        this.paddle.wideTimer = 15 * durScale;
         break;
       case 'PIERCE':
-        for (const b of this.balls) b.pierceTimer = 8;
+        for (const b of this.balls) b.pierceTimer = 8 * durScale;
         break;
       case 'SHIELD':
         this.shieldActive = true;
         break;
       case 'ZERO_G':
-        this.gravity.activateDampener(10);
+        this.gravity.activateDampener(10 * durScale);
         break;
       case 'SLOW':
-        this.slowTimer = 10;
+        this.slowTimer = 10 * durScale;
         break;
     }
   }
@@ -597,8 +665,8 @@ export class GameState {
   _addScore(pts) {
     this.score += pts;
     if (this.score >= this.nextExtraLifeScore) {
-      this.lives = Math.min(5, this.lives + 1);
-      this.nextExtraLifeScore += 7500;
+      this.lives = Math.min(this.difficultyConfig.maxLives, this.lives + 1);
+      this.nextExtraLifeScore += this.difficultyConfig.extraLifeStep;
       this.effects.spawnPopup(WORLD_WIDTH * 0.5, 160, '+1 EXTRA LIFE!', 'success');
     }
     this._saveHighScore();

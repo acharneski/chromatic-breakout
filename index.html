@@ -24,6 +24,7 @@
       <div class="brand-group">
         <span id="hud-level" class="level-badge">1 · First Light</span>
         <span id="hud-classic-badge" class="classic-badge" hidden>CLASSIC</span>
+        <span id="hud-difficulty-badge" class="difficulty-badge" hidden>Normal</span>
       </div>
 
       <div class="stats-bar" aria-live="polite">
@@ -127,6 +128,14 @@
               </button>
             </div>
             <p id="mode-desc" class="mode-desc"></p>
+            <div id="difficulty-picker" class="difficulty-picker">
+              <label for="select-difficulty" class="difficulty-label">Difficulty</label>
+              <select
+                id="select-difficulty"
+                class="difficulty-select"
+                aria-label="Difficulty"
+              ></select>
+            </div>
             <p id="overlay-meta" class="overlay-meta"></p>
             <div class="overlay-actions">
               <button id="btn-primary" type="button" class="btn-primary">Play Campaign</button>

@@ -4,6 +4,7 @@ import { createThemeSync } from './color/themeSync.js';
 import { AudioManager } from './audio/audioManager.js';
 import { createAudioSync } from './audio/audioSync.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY, normalizeDifficulty } from './difficultySync.js';
 import { GameLoop } from './engine/loop.js';
 import { GameRenderer } from './render/renderer.js';
 import { GameState } from './game/state.js';
@@ -18,6 +19,7 @@ const highEl = document.getElementById('hud-high');
 const livesEl = document.getElementById('hud-lives');
 const levelEl = document.getElementById('hud-level');
 const classicBadge = document.getElementById('hud-classic-badge');
+const difficultyBadge = document.getElementById('hud-difficulty-badge');
 const comboEl = document.getElementById('hud-combo');
 const pillGravity = document.getElementById('pill-gravity');
 const pillWalls = document.getElementById('pill-walls');
@@ -34,6 +36,8 @@ const modeSwitcher = document.getElementById('mode-switcher');
 const btnModeSignature = document.getElementById('btn-mode-signature');
 const btnModeClassic = document.getElementById('btn-mode-classic');
 const modeDesc = document.getElementById('mode-desc');
+const difficultyPicker = document.getElementById('difficulty-picker');
+const difficultySelect = document.getElementById('select-difficulty');
 const primaryBtn = document.getElementById('btn-primary');
 const overlaySecondaryRow = document.querySelector('.overlay-secondary-row');
 const overlayMenuBtn = document.getElementById('btn-overlay-menu');
@@ -63,7 +67,7 @@ const audioSync = createAudioSync({
   },
 });
 
-// Linkable URL settings (`?classic=1`, `?level=`, `?lockTheme=1`)
+// Linkable URL settings (`?classic=1`, `?level=`, `?lockTheme=1`, `?difficulty=`)
 const urlSettings = createUrlSettings({
   schema: {
     classic: {
@@ -80,6 +84,11 @@ const urlSettings = createUrlSettings({
       parse: parsers.bool,
       serialize: (v) => (v ? '1' : null),
     },
+    difficulty: {
+      default: DEFAULT_DIFFICULTY,
+      parse: (raw) => normalizeDifficulty(raw),
+      serialize: (v) => (v === DEFAULT_DIFFICULTY ? null : v),
+    },
   },
 });
 const rawSearchParams = new URLSearchParams(window.location.search);
@@ -90,12 +99,46 @@ const shouldAutostart =
 let configuredStartLevel = initialUrlSettings.level;
 let urlSyncReady = false;
 
+// Site-wide 11-level difficulty sync (`cognotik:difficulty`, `cognotik:difficultychange`, `?difficulty=`)
+let game = null;
+function syncDifficultyUi(info) {
+  if (difficultySelect && difficultySelect.value !== info.id) {
+    difficultySelect.value = info.id;
+  }
+  if (difficultyBadge) {
+    const isNormal = info.id === DEFAULT_DIFFICULTY;
+    difficultyBadge.hidden = isNormal;
+    difficultyBadge.textContent = info.label;
+    difficultyBadge.title = `Difficulty: ${info.label}`;
+  }
+}
+
+const difficultySync = createDifficultySync({
+  onApply(info, { source }) {
+    syncDifficultyUi(info);
+    if (game) {
+      game.setDifficulty(info.id);
+    }
+    if (urlSyncReady && (source === 'game' || source === 'bar' || source === 'storage')) {
+      urlSettings.write({ difficulty: info.id });
+    }
+  },
+});
+
+if (difficultySelect) {
+  difficultySync.populateSelect(difficultySelect);
+  difficultySelect.addEventListener('change', (e) => {
+    difficultySync.set(e.target.value);
+  });
+}
+
 // Respect prefers-reduced-motion
 const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
-const game = new GameState({
+game = new GameState({
   colorGraph,
   audio,
   classicMode: initialClassicMode,
+  difficulty: difficultySync.get(),
   onStateChange: syncOverlay,
 });
 game.effects.reducedMotion = motionMedia.matches;
@@ -204,6 +247,9 @@ urlSettings.onNavigate((next) => {
   if (next.level !== game.levelNumber) {
     game.loadLevel(next.level, game.phase === 'playing' ? 'playing' : 'title');
   }
+  if (next.difficulty !== difficultySync.get()) {
+    difficultySync.set(next.difficulty);
+  }
 });
 
 // Help modal controls
@@ -263,6 +309,7 @@ function syncOverlay(state = game) {
     overlayMeta.textContent = `Best (${classicMode ? 'Classic' : 'Signature'}): ${highScore.toLocaleString()}  •  Move: Mouse / Touch / A-D / ←-→  •  Launch: Click or Space`;
     modeSwitcher.hidden = false;
     modeDesc.hidden = false;
+    difficultyPicker.hidden = false;
     primaryBtn.textContent = classicMode ? 'Play Classic' : 'Play Campaign';
     primaryBtn.hidden = false;
     overlaySecondaryRow.hidden = false;
@@ -274,6 +321,7 @@ function syncOverlay(state = game) {
     overlayMeta.textContent = `${state.gravity.getLabel()}  •  ${state.boundaries.getLabel()}  •  ${state.formation.getLabel()}`;
     modeSwitcher.hidden = true;
     modeDesc.hidden = true;
+    difficultyPicker.hidden = true;
     primaryBtn.hidden = true;
     overlaySecondaryRow.hidden = true;
   } else if (phase === 'paused') {
@@ -282,6 +330,7 @@ function syncOverlay(state = game) {
     overlayMeta.textContent = `Score: ${score.toLocaleString()}  •  High: ${highScore.toLocaleString()}`;
     modeSwitcher.hidden = true;
     modeDesc.hidden = true;
+    difficultyPicker.hidden = true;
     primaryBtn.textContent = 'Resume';
     primaryBtn.hidden = false;
     overlaySecondaryRow.hidden = false;
@@ -296,6 +345,7 @@ function syncOverlay(state = game) {
     overlayMeta.textContent = `Score: ${score.toLocaleString()}`;
     modeSwitcher.hidden = true;
     modeDesc.hidden = true;
+    difficultyPicker.hidden = true;
     primaryBtn.hidden = true;
     overlaySecondaryRow.hidden = true;
   } else if (phase === 'gameOver') {
@@ -304,6 +354,7 @@ function syncOverlay(state = game) {
     overlayMeta.textContent = `Final Score: ${score.toLocaleString()}  •  Best: ${highScore.toLocaleString()}`;
     modeSwitcher.hidden = false;
     modeDesc.hidden = false;
+    difficultyPicker.hidden = false;
     primaryBtn.textContent = 'Play Again';
     primaryBtn.hidden = false;
     overlaySecondaryRow.hidden = false;
@@ -514,4 +565,12 @@ if (shouldAutostart) {
 loop.start();
 
 // Expose state for automated Playwright testing and inspection
-window.__chromatic = { game, colorGraph, audio, themeSync, audioSync, urlSettings };
+window.__chromatic = {
+  game,
+  colorGraph,
+  audio,
+  themeSync,
+  audioSync,
+  difficultySync,
+  urlSettings,
+};

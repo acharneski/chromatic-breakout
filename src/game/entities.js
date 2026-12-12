@@ -7,8 +7,7 @@ export const WORLD_HEIGHT = 960;
 export const DANGER_LINE_Y = 790;
 export const PADDLE_Y = 875;
 
-export function createPaddle() {
-  const baseWidth = 128;
+export function createPaddle(baseWidth = 128) {
   return {
     x: (WORLD_WIDTH - baseWidth) * 0.5,
     y: PADDLE_Y,
