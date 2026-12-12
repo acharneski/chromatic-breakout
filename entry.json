@@ -1,6 +1,9 @@
 {
   "id": "chromatic-breakout",
   "title": "Chromatic Breakout",
+  "tags": [
+    "Arcade & Rhythm"
+  ],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
