@@ -3,36 +3,45 @@
   "slug": "04-invaders-and-powerups",
   "title": "Episode 4 — Advancing Formations & Powerups",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-17T03:50:26.867Z",
-  "clockOriginEpochMs": 1797479389150,
+  "generatedAt": "2026-12-17T13:27:06.691Z",
+  "clockOriginEpochMs": 1797513962086,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 37717
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 60360,
+    "rawVideoDurationMs": 59840
   },
   "segments": {
     "introSplash": {
-      "startMs": 10,
-      "endMs": 2553,
-      "durationMs": 2543,
+      "startMs": 4,
+      "endMs": 2500,
+      "durationMs": 2496,
       "label": "Advancing Formations & Powerups"
     },
     "gameplay": {
-      "startMs": 2553,
-      "endMs": 37717,
-      "durationMs": 35164,
+      "startMs": 2500,
+      "endMs": 54781,
+      "durationMs": 52281,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 54781,
+      "endMs": 58850,
+      "durationMs": 4069,
+      "label": "Explore Chromatic Breakout"
+    },
     "sections": [
       {
         "title": "Episode 4: Invader march, Nova explosions, Multi-Ball powerups, and reactive gravity",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 34089,
-        "durationMs": 34198
+        "endMs": 58851,
+        "durationMs": 58915
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Advancing Formations & Powerups",
-      "startMs": 10,
-      "endMs": 2553,
+      "startMs": 4,
+      "endMs": 2500,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.8,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 4",
@@ -65,26 +74,26 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2543
+      "durationMs": 2496
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 3647,
-      "endMs": 4058,
+      "startMs": 3805,
+      "endMs": 4213,
       "point": {
         "x": 720,
-        "y": 557.1,
+        "y": 617.6,
         "normX": 0.5,
-        "normY": 0.5571
+        "normY": 0.6176
       },
       "box": {
         "x": 647.5,
-        "y": 537.1,
+        "y": 597.6,
         "width": 144.9,
         "height": 40,
         "normX": 0.4497,
-        "normY": 0.5371,
+        "normY": 0.5976,
         "normWidth": 0.1007,
         "normHeight": 0.04
       },
@@ -96,10 +105,156 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2724
+        "glideStartMs": 2695
       },
       "id": 2,
-      "durationMs": 411
+      "durationMs": 408
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4300,
+      "endMs": 13820,
+      "durationMs": 9520,
+      "data": {
+        "cueIndex": 1,
+        "text": "Later arenas fuse Breakout with Space Invaders: brick formations sway and march toward the danger line while special bricks and powerups raise the stakes.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 14284,
+      "endMs": 24764,
+      "durationMs": 10480,
+      "data": {
+        "cueIndex": 2,
+        "text": "In Level 4, March of Prisms, the entire wall steps downward on a rhythmic timer. Break Nova bricks to trigger three-by-three chain explosions that clear space fast.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "screenshot",
+      "label": "level-4-invader-march",
+      "startMs": 25271,
+      "endMs": 25510,
+      "data": {
+        "slug": "level-4-invader-march",
+        "narrative": "Level 4: March of Prisms with stepping invader formation and Nova chain blast.",
+        "imageRelPath": "screenshots/01-level-4-invader-march.png",
+        "index": 1
+      },
+      "id": 5,
+      "durationMs": 239
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 25510,
+      "endMs": 34790,
+      "durationMs": 9280,
+      "data": {
+        "cueIndex": 3,
+        "text": "Destroyed bricks drop capsules like Multi-Ball, Wide Paddle, Prism Pierce, and Phase Shield. Stack them to unleash chaotic high-combo clears.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "screenshot",
+      "label": "powerup-frenzy",
+      "startMs": 35272,
+      "endMs": 35500,
+      "data": {
+        "slug": "powerup-frenzy",
+        "narrative": "Multi-Ball, Wide Paddle, and Phase Shield active simultaneously.",
+        "imageRelPath": "screenshots/02-powerup-frenzy.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 228
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 35500,
+      "endMs": 44380,
+      "durationMs": 8880,
+      "data": {
+        "cueIndex": 4,
+        "text": "In Level 9, Invasion Cascade, breaking a Prism brick flips gravity polarity in real time while the armored swarm continues its descent.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "screenshot",
+      "label": "level-9-invasion-cascade",
+      "startMs": 45077,
+      "endMs": 45896,
+      "data": {
+        "slug": "level-9-invasion-cascade",
+        "narrative": "Level 9: Invasion Cascade with reactive gravity polarity and armored swarm.",
+        "imageRelPath": "screenshots/03-level-9-invasion-cascade.png",
+        "index": 3
+      },
+      "id": 9,
+      "durationMs": 819
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 45896,
+      "endMs": 54056,
+      "durationMs": 8160,
+      "data": {
+        "cueIndex": 5,
+        "text": "Clear all ten curated stages to unlock the Endless Chromatic Loop, where descent speed and tactical pressure escalate indefinitely.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Chromatic Breakout",
+      "startMs": 54781,
+      "endMs": 58850,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Chromatic Breakout",
+        "repoUrl": "https://games.cognotik.com/games/chromatic-breakout/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 950.2,
+          "y": 368.7,
+          "width": 254,
+          "height": 280.8,
+          "normX": 0.6599,
+          "normY": 0.3687,
+          "normWidth": 0.1764,
+          "normHeight": 0.2808
+        }
+      },
+      "id": 11,
+      "durationMs": 4069
     }
   ]
 }

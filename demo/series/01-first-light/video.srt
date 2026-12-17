@@ -1,20 +1,20 @@
 1
-00:00:02,887 --> 00:00:11,607
+00:00:02,898 --> 00:00:11,618
 Welcome to Chromatic Breakout, a Breakout remix driven by perceptual OKLab color graphs, adaptive synth audio, and evolving physics rules.
 
 2
-00:00:12,446 --> 00:00:21,726
+00:00:12,383 --> 00:00:21,663
 Click Play Campaign to launch Level 1, First Light — a classic zero-G arena with standard bounce walls and a six-color hexagonal brick chord.
 
 3
-00:00:22,458 --> 00:00:31,418
+00:00:22,416 --> 00:00:31,376
 Press Space to launch the ball. As the paddle returns each volley, combos build up and gently steer the arena through neighboring ThemeCAD palettes.
 
 4
-00:00:32,348 --> 00:00:39,388
+00:00:32,162 --> 00:00:39,202
 Press P or click Pause at any time to freeze the playfield, inspect your score, and resume right where you left off.
 
 5
-00:00:42,042 --> 00:00:48,522
+00:00:41,376 --> 00:00:47,856
 With crisp controls and live chromatic feedback, First Light sets the stage for the ten-level campaign ahead.
 

@@ -3,36 +3,45 @@
   "slug": "05-adaptive-audio-and-docs",
   "title": "Episode 5 — Adaptive Tartlet Synth & Architecture Docs",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-17T03:51:05.520Z",
-  "clockOriginEpochMs": 1797479427970,
+  "generatedAt": "2026-12-17T13:28:13.640Z",
+  "clockOriginEpochMs": 1797514026798,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 37550
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 61760,
+    "rawVideoDurationMs": 61240
   },
   "segments": {
     "introSplash": {
-      "startMs": 10,
-      "endMs": 2550,
-      "durationMs": 2540,
+      "startMs": 2,
+      "endMs": 2494,
+      "durationMs": 2492,
       "label": "Adaptive Tartlet Synth & Docs"
     },
     "gameplay": {
-      "startMs": 2550,
-      "endMs": 37550,
-      "durationMs": 35000,
+      "startMs": 2494,
+      "endMs": 57376,
+      "durationMs": 54882,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 57376,
+      "endMs": 61266,
+      "durationMs": 3890,
+      "label": "Explore Chromatic Breakout"
+    },
     "sections": [
       {
         "title": "Episode 5: Live Tartlet Synth drawer, Sound mute toggle, and interactive Docs guide",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 34034,
-        "durationMs": 34150
+        "endMs": 61268,
+        "durationMs": 61334
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Adaptive Tartlet Synth & Docs",
-      "startMs": 10,
-      "endMs": 2550,
+      "startMs": 2,
+      "endMs": 2494,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.7,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 5",
@@ -65,26 +74,26 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2540
+      "durationMs": 2492
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 3594,
-      "endMs": 4011,
+      "startMs": 3720,
+      "endMs": 4126,
       "point": {
         "x": 720,
-        "y": 557.1,
+        "y": 617.6,
         "normX": 0.5,
-        "normY": 0.5571
+        "normY": 0.6176
       },
       "box": {
         "x": 647.5,
-        "y": 537.1,
+        "y": 597.6,
         "width": 144.9,
         "height": 40,
         "normX": 0.4497,
-        "normY": 0.5371,
+        "normY": 0.5976,
         "normWidth": 0.1007,
         "normHeight": 0.04
       },
@@ -96,10 +105,374 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2727
+        "glideStartMs": 2683
       },
       "id": 2,
-      "durationMs": 417
+      "durationMs": 406
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4215,
+      "endMs": 11815,
+      "durationMs": 7600,
+      "data": {
+        "cueIndex": 1,
+        "text": "Chromatic Breakout pairs its live color graph with a zero-asset adaptive soundtrack and procedural sound effects powered by Tartlet.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12282,
+      "endMs": 23322,
+      "durationMs": 11040,
+      "data": {
+        "cueIndex": 2,
+        "text": "Click Synth in the top bar to open the live Tartlet drawer. Parameters like cutoff, energy, space, and tension morph continuously as your combo and danger level evolve.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "btn-audio-drawer",
+      "startMs": 13213,
+      "endMs": 13885,
+      "point": {
+        "x": 953.3,
+        "y": 30.1,
+        "normX": 0.662,
+        "normY": 0.0301
+      },
+      "box": {
+        "x": 924.3,
+        "y": 15.6,
+        "width": 58.1,
+        "height": 29,
+        "normX": 0.6419,
+        "normY": 0.0156,
+        "normWidth": 0.0403,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-audio-drawer",
+        "className": "btn-subtle",
+        "text": "Synth"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12282
+      },
+      "id": 5,
+      "durationMs": 672
+    },
+    {
+      "kind": "screenshot",
+      "label": "tartlet-synth-drawer",
+      "startMs": 23818,
+      "endMs": 24044,
+      "data": {
+        "slug": "tartlet-synth-drawer",
+        "narrative": "Live Tartlet Adaptive Soundtrack drawer beneath the active arena.",
+        "imageRelPath": "screenshots/01-tartlet-synth-drawer.png",
+        "index": 1
+      },
+      "id": 6,
+      "durationMs": 226
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24044,
+      "endMs": 32764,
+      "durationMs": 8720,
+      "data": {
+        "cueIndex": 3,
+        "text": "Use the Sound toggle or press M at any time to mute or unmute both the adaptive soundtrack and the procedural Web Audio effects.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "click",
+      "label": "btn-mute",
+      "startMs": 24981,
+      "endMs": 25544,
+      "point": {
+        "x": 872.4,
+        "y": 30.1,
+        "normX": 0.6058,
+        "normY": 0.0301
+      },
+      "box": {
+        "x": 828.5,
+        "y": 15.6,
+        "width": 87.7,
+        "height": 29,
+        "normX": 0.5754,
+        "normY": 0.0156,
+        "normWidth": 0.0609,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-mute",
+        "className": "btn-subtle",
+        "text": "Sound: On"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24045
+      },
+      "id": 8,
+      "durationMs": 563
+    },
+    {
+      "kind": "click",
+      "label": "btn-mute",
+      "startMs": 27096,
+      "endMs": 27649,
+      "point": {
+        "x": 872.5,
+        "y": 30.1,
+        "normX": 0.6059,
+        "normY": 0.0301
+      },
+      "box": {
+        "x": 828.8,
+        "y": 15.6,
+        "width": 87.5,
+        "height": 29,
+        "normX": 0.5756,
+        "normY": 0.0156,
+        "normWidth": 0.0608,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-mute",
+        "className": "btn-subtle",
+        "text": "Sound: Off"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 26191
+      },
+      "id": 9,
+      "durationMs": 553
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 33277,
+      "endMs": 41037,
+      "durationMs": 7760,
+      "data": {
+        "cueIndex": 4,
+        "text": "Click Docs to open the interactive architecture guide, which documents every ThemeCAD color constraint and Tartlet parameter formula.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "click",
+      "label": "link-docs",
+      "startMs": 34168,
+      "endMs": 34857,
+      "point": {
+        "x": 1113.9,
+        "y": 30.1,
+        "normX": 0.7736,
+        "normY": 0.0301
+      },
+      "box": {
+        "x": 1085.9,
+        "y": 13,
+        "width": 56.1,
+        "height": 34.3,
+        "normX": 0.7541,
+        "normY": 0.013,
+        "normWidth": 0.039,
+        "normHeight": 0.0343
+      },
+      "target": {
+        "tag": "a",
+        "id": "link-docs",
+        "className": "btn-subtle btn-link",
+        "text": "Docs"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33277
+      },
+      "id": 11,
+      "durationMs": 689
+    },
+    {
+      "kind": "screenshot",
+      "label": "architecture-docs",
+      "startMs": 41510,
+      "endMs": 41916,
+      "data": {
+        "slug": "architecture-docs",
+        "narrative": "Interactive ThemeCAD & Tartlet architecture documentation page.",
+        "imageRelPath": "screenshots/02-architecture-docs.png",
+        "index": 2
+      },
+      "id": 12,
+      "durationMs": 406
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 41916,
+      "endMs": 49356,
+      "durationMs": 7440,
+      "data": {
+        "cueIndex": 5,
+        "text": "Even the documentation page shares the exact same ThemeCAD tokens, letting you preview all nine palettes right inside the guide.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 13
+    },
+    {
+      "kind": "select",
+      "label": "doc-theme-select",
+      "startMs": 41916,
+      "endMs": 43365,
+      "point": {
+        "x": 966.2,
+        "y": 31,
+        "normX": 0.671,
+        "normY": 0.031
+      },
+      "box": {
+        "x": 879.7,
+        "y": 16.5,
+        "width": 173,
+        "height": 29,
+        "normX": 0.6109,
+        "normY": 0.0165,
+        "normWidth": 0.1201,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "select",
+        "id": "doc-theme-select",
+        "className": "doc-theme-select",
+        "ariaLabel": "Preview ThemeCAD theme",
+        "text": "Main Menu (dark) New Game (light) Hardcore Mode (dark) Synthwave (dark) Hydro Zo"
+      },
+      "data": {
+        "value": "hydroZone"
+      },
+      "id": 14,
+      "durationMs": 1449
+    },
+    {
+      "kind": "select",
+      "label": "doc-theme-select",
+      "startMs": 44173,
+      "endMs": 45438,
+      "point": {
+        "x": 966.2,
+        "y": 31,
+        "normX": 0.671,
+        "normY": 0.031
+      },
+      "box": {
+        "x": 879.7,
+        "y": 16.5,
+        "width": 173,
+        "height": 29,
+        "normX": 0.6109,
+        "normY": 0.0165,
+        "normWidth": 0.1201,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "select",
+        "id": "doc-theme-select",
+        "className": "doc-theme-select",
+        "ariaLabel": "Preview ThemeCAD theme",
+        "text": "Main Menu (dark) New Game (light) Hardcore Mode (dark) Synthwave (dark) Hydro Zo"
+      },
+      "data": {
+        "value": "solstice"
+      },
+      "id": 15,
+      "durationMs": 1265
+    },
+    {
+      "kind": "screenshot",
+      "label": "docs-solstice-theme",
+      "startMs": 49828,
+      "endMs": 50269,
+      "data": {
+        "slug": "docs-solstice-theme",
+        "narrative": "Architecture guide previewed in the Solstice ThemeCAD palette.",
+        "imageRelPath": "screenshots/03-docs-solstice-theme.png",
+        "index": 3
+      },
+      "id": 16,
+      "durationMs": 441
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 50269,
+      "endMs": 56909,
+      "durationMs": 6640,
+      "data": {
+        "cueIndex": 6,
+        "text": "Everything runs client-side with zero build step and zero audio assets. Ready to play Chromatic Breakout?",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 17
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Chromatic Breakout",
+      "startMs": 57376,
+      "endMs": 61266,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Chromatic Breakout",
+        "repoUrl": "https://games.cognotik.com/games/chromatic-breakout/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "solstice",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 18,
+      "durationMs": 3890
     }
   ]
 }
