@@ -3,55 +3,21 @@
   "slug": "02-chromatic-spectrum",
   "title": "Episode 2 — ThemeCAD Perceptual Color Graph",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-10T19:28:03.173Z",
+  "generatedAt": "2026-12-17T03:49:09.248Z",
   "stats": {
     "sectionsTotal": 1,
-    "sectionsPassed": 1,
-    "sectionsFailed": 0,
-    "screenshots": 4
+    "sectionsPassed": 0,
+    "sectionsFailed": 1,
+    "screenshots": 0
   },
-  "video": {
-    "videoRelPath": "video.mp4",
-    "srtRelPath": "video.srt",
-    "vttRelPath": "video.vtt",
-    "ttsProvider": "elevenlabs",
-    "ttsVoice": "eVbXsk380msCd98VvvmQ",
-    "ttsModel": "eleven_v4",
-    "durationSec": 64.68,
-    "cueCount": 6
-  },
+  "video": null,
   "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 2: Spectrum menu, Lock Theme, light/high-contrast presets, and Prism drift",
-      "status": "passed",
-      "entries": [
-        {
-          "kind": "screenshot",
-          "text": "Spectrum dropdown showing all 9 ThemeCAD palettes with swatches.",
-          "imageRelPath": "screenshots/01-spectrum-menu.png",
-          "alt": "Spectrum dropdown showing all 9 ThemeCAD palettes with swatches."
-        },
-        {
-          "kind": "screenshot",
-          "text": "Locked Matcha light theme preserving crisp contrast across the arena.",
-          "imageRelPath": "screenshots/02-matcha-locked.png",
-          "alt": "Locked Matcha light theme preserving crisp contrast across the arena."
-        },
-        {
-          "kind": "screenshot",
-          "text": "High Contrast accessibility preset locked in the Spectrum menu.",
-          "imageRelPath": "screenshots/03-high-contrast.png",
-          "alt": "High Contrast accessibility preset locked in the Spectrum menu."
-        },
-        {
-          "kind": "screenshot",
-          "text": "Live Prism brick impact triggering a smooth OKLab spectrum transition.",
-          "imageRelPath": "screenshots/04-prism-chromatic-wave.png",
-          "alt": "Live Prism brick impact triggering a smooth OKLab spectrum transition."
-        }
-      ],
-      "durationMs": 63302
+      "status": "failed",
+      "entries": [],
+      "durationMs": 34163
     }
   ]
 }

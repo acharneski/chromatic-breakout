@@ -195,8 +195,11 @@ function buildThemePicker() {
 }
 buildThemePicker();
 
-function syncClassicModeUi() {
-  const isClassic = game.classicMode;
+function syncClassicModeUi(classicModeOverride) {
+  const isClassic =
+    typeof classicModeOverride === 'boolean'
+      ? classicModeOverride
+      : Boolean(game?.classicMode);
   classicBadge.hidden = !isClassic;
   btnModeSignature.classList.toggle('active', !isClassic);
   btnModeSignature.setAttribute('aria-pressed', String(!isClassic));
@@ -290,7 +293,7 @@ overlayMenuBtn.addEventListener('click', () => {
 // Overlay management
 function syncOverlay(state = game) {
   const { phase, levelConfig, score, highScore, classicMode } = state;
-  syncClassicModeUi();
+  syncClassicModeUi(classicMode);
   if (urlSyncReady) {
     urlSettings.write({ level: state.levelNumber, classic: classicMode });
   }
