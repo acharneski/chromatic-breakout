@@ -7,7 +7,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const STANDALONE = process.env.STANDALONE === '1';
 
-const RUNTIME_DIRS = ['src', 'audio', 'vendor'];
+const RUNTIME_DIRS = ['src', 'audio', 'vendor', 'docs'];
 const RUNTIME_FILES = [
   'index.html',
   'style.css',
