@@ -29,19 +29,19 @@
         {
           "kind": "screenshot",
           "text": "Live Tartlet Adaptive Soundtrack drawer beneath the active arena.",
-          "imageRelPath": "screenshots/01-tartlet-synth-drawer.png",
+          "imageRelPath": "screenshots/01-tartlet-synth-drawer.webp",
           "alt": "Live Tartlet Adaptive Soundtrack drawer beneath the active arena."
         },
         {
           "kind": "screenshot",
           "text": "Interactive ThemeCAD & Tartlet architecture documentation page.",
-          "imageRelPath": "screenshots/02-architecture-docs.png",
+          "imageRelPath": "screenshots/02-architecture-docs.webp",
           "alt": "Interactive ThemeCAD & Tartlet architecture documentation page."
         },
         {
           "kind": "screenshot",
           "text": "Architecture guide previewed in the Solstice ThemeCAD palette.",
-          "imageRelPath": "screenshots/03-docs-solstice-theme.png",
+          "imageRelPath": "screenshots/03-docs-solstice-theme.webp",
           "alt": "Architecture guide previewed in the Solstice ThemeCAD palette."
         }
       ],

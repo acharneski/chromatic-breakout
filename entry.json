@@ -10,12 +10,12 @@
   "video": "demo/demo.mp4",
   "thumbnail": "logo.svg",
   "screenshots": [
-    "demo/series/01-first-light/screenshots/03-live-rally.png",
-    "demo/series/04-invaders-and-powerups/screenshots/02-powerup-frenzy.png",
-    "demo/series/03-physics-and-portals/screenshots/02-level-5-singularity.png",
-    "demo/series/03-physics-and-portals/screenshots/03-level-8-vortex.png",
-    "demo/series/02-chromatic-spectrum/screenshots/04-prism-chromatic-wave.png",
-    "demo/series/04-invaders-and-powerups/screenshots/03-level-9-invasion-cascade.png"
+    "demo/series/01-first-light/screenshots/03-live-rally.webp",
+    "demo/series/04-invaders-and-powerups/screenshots/02-powerup-frenzy.webp",
+    "demo/series/03-physics-and-portals/screenshots/02-level-5-singularity.webp",
+    "demo/series/03-physics-and-portals/screenshots/03-level-8-vortex.webp",
+    "demo/series/02-chromatic-spectrum/screenshots/04-prism-chromatic-wave.webp",
+    "demo/series/04-invaders-and-powerups/screenshots/03-level-9-invasion-cascade.webp"
   ],
   "display": "catalog-display.js",
   "order": 15,

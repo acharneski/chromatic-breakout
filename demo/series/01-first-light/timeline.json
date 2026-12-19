@@ -98,7 +98,7 @@
       "data": {
         "slug": "title-screen",
         "narrative": "Title overlay with live rendered canvas and top HUD bar.",
-        "imageRelPath": "screenshots/01-title-screen.png",
+        "imageRelPath": "screenshots/01-title-screen.webp",
         "index": 1
       },
       "id": 3,
@@ -160,7 +160,7 @@
       "data": {
         "slug": "level-1-intro",
         "narrative": "Level 1: First Light intro card displaying active physics rules.",
-        "imageRelPath": "screenshots/02-level-1-intro.png",
+        "imageRelPath": "screenshots/02-level-1-intro.webp",
         "index": 2
       },
       "id": 6,
@@ -188,7 +188,7 @@
       "data": {
         "slug": "live-rally",
         "narrative": "Active Level 1 rally with brick impacts, score updates, and combo tracking.",
-        "imageRelPath": "screenshots/03-live-rally.png",
+        "imageRelPath": "screenshots/03-live-rally.webp",
         "index": 3
       },
       "id": 8,
@@ -250,7 +250,7 @@
       "data": {
         "slug": "paused-overlay",
         "narrative": "Paused overlay showing current level, score, and high score.",
-        "imageRelPath": "screenshots/04-paused-overlay.png",
+        "imageRelPath": "screenshots/04-paused-overlay.webp",
         "index": 4
       },
       "id": 11,

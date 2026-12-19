@@ -29,19 +29,19 @@
         {
           "kind": "screenshot",
           "text": "Level 2: Wrap Horizon with active toroidal side portals.",
-          "imageRelPath": "screenshots/01-level-2-wrap-horizon.png",
+          "imageRelPath": "screenshots/01-level-2-wrap-horizon.webp",
           "alt": "Level 2: Wrap Horizon with active toroidal side portals."
         },
         {
           "kind": "screenshot",
           "text": "Level 5: Singularity central gravity well curving the ball trajectory.",
-          "imageRelPath": "screenshots/02-level-5-singularity.png",
+          "imageRelPath": "screenshots/02-level-5-singularity.webp",
           "alt": "Level 5: Singularity central gravity well curving the ball trajectory."
         },
         {
           "kind": "screenshot",
           "text": "Level 8: Chromatic Vortex with rotational currents, bumpers, and phased walls.",
-          "imageRelPath": "screenshots/03-level-8-vortex.png",
+          "imageRelPath": "screenshots/03-level-8-vortex.webp",
           "alt": "Level 8: Chromatic Vortex with rotational currents, bumpers, and phased walls."
         }
       ],

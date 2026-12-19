@@ -146,7 +146,7 @@
       "data": {
         "slug": "level-4-invader-march",
         "narrative": "Level 4: March of Prisms with stepping invader formation and Nova chain blast.",
-        "imageRelPath": "screenshots/01-level-4-invader-march.png",
+        "imageRelPath": "screenshots/01-level-4-invader-march.webp",
         "index": 1
       },
       "id": 5,
@@ -174,7 +174,7 @@
       "data": {
         "slug": "powerup-frenzy",
         "narrative": "Multi-Ball, Wide Paddle, and Phase Shield active simultaneously.",
-        "imageRelPath": "screenshots/02-powerup-frenzy.png",
+        "imageRelPath": "screenshots/02-powerup-frenzy.webp",
         "index": 2
       },
       "id": 7,
@@ -202,7 +202,7 @@
       "data": {
         "slug": "level-9-invasion-cascade",
         "narrative": "Level 9: Invasion Cascade with reactive gravity polarity and armored swarm.",
-        "imageRelPath": "screenshots/03-level-9-invasion-cascade.png",
+        "imageRelPath": "screenshots/03-level-9-invasion-cascade.webp",
         "index": 3
       },
       "id": 9,

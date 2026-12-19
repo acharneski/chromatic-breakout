@@ -29,25 +29,25 @@
         {
           "kind": "screenshot",
           "text": "Spectrum dropdown showing all 9 ThemeCAD palettes with swatches.",
-          "imageRelPath": "screenshots/01-spectrum-menu.png",
+          "imageRelPath": "screenshots/01-spectrum-menu.webp",
           "alt": "Spectrum dropdown showing all 9 ThemeCAD palettes with swatches."
         },
         {
           "kind": "screenshot",
           "text": "Locked Matcha light theme preserving crisp contrast across the arena.",
-          "imageRelPath": "screenshots/02-matcha-locked.png",
+          "imageRelPath": "screenshots/02-matcha-locked.webp",
           "alt": "Locked Matcha light theme preserving crisp contrast across the arena."
         },
         {
           "kind": "screenshot",
           "text": "High Contrast accessibility preset locked in the Spectrum menu.",
-          "imageRelPath": "screenshots/03-high-contrast.png",
+          "imageRelPath": "screenshots/03-high-contrast.webp",
           "alt": "High Contrast accessibility preset locked in the Spectrum menu."
         },
         {
           "kind": "screenshot",
           "text": "Live Prism brick impact triggering a smooth OKLab spectrum transition.",
-          "imageRelPath": "screenshots/04-prism-chromatic-wave.png",
+          "imageRelPath": "screenshots/04-prism-chromatic-wave.webp",
           "alt": "Live Prism brick impact triggering a smooth OKLab spectrum transition."
         }
       ],

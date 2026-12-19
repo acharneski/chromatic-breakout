@@ -7,7 +7,7 @@
 
 > **Bounce a glowing ball off your paddle to smash walls of bricks while live OKLab colors and procedural music shift with your combos, gravity wells, wrap-around portals, and marching brick waves.**
 
-![Chromatic Breakout screenshot](demo/series/01-first-light/screenshots/03-live-rally.png)
+![Chromatic Breakout screenshot](demo/series/01-first-light/screenshots/03-live-rally.webp)
 
 ## Play Online
 

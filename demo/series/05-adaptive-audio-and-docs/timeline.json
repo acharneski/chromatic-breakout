@@ -180,7 +180,7 @@
       "data": {
         "slug": "tartlet-synth-drawer",
         "narrative": "Live Tartlet Adaptive Soundtrack drawer beneath the active arena.",
-        "imageRelPath": "screenshots/01-tartlet-synth-drawer.png",
+        "imageRelPath": "screenshots/01-tartlet-synth-drawer.webp",
         "index": 1
       },
       "id": 6,
@@ -324,7 +324,7 @@
       "data": {
         "slug": "architecture-docs",
         "narrative": "Interactive ThemeCAD & Tartlet architecture documentation page.",
-        "imageRelPath": "screenshots/02-architecture-docs.png",
+        "imageRelPath": "screenshots/02-architecture-docs.webp",
         "index": 2
       },
       "id": 12,
@@ -420,7 +420,7 @@
       "data": {
         "slug": "docs-solstice-theme",
         "narrative": "Architecture guide previewed in the Solstice ThemeCAD palette.",
-        "imageRelPath": "screenshots/03-docs-solstice-theme.png",
+        "imageRelPath": "screenshots/03-docs-solstice-theme.webp",
         "index": 3
       },
       "id": 16,

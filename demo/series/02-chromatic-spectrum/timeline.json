@@ -179,7 +179,7 @@
       "data": {
         "slug": "spectrum-menu",
         "narrative": "Spectrum dropdown showing all 9 ThemeCAD palettes with swatches.",
-        "imageRelPath": "screenshots/01-spectrum-menu.png",
+        "imageRelPath": "screenshots/01-spectrum-menu.webp",
         "index": 1
       },
       "id": 6,
@@ -305,7 +305,7 @@
       "data": {
         "slug": "matcha-locked",
         "narrative": "Locked Matcha light theme preserving crisp contrast across the arena.",
-        "imageRelPath": "screenshots/02-matcha-locked.png",
+        "imageRelPath": "screenshots/02-matcha-locked.webp",
         "index": 2
       },
       "id": 11,
@@ -366,7 +366,7 @@
       "data": {
         "slug": "high-contrast",
         "narrative": "High Contrast accessibility preset locked in the Spectrum menu.",
-        "imageRelPath": "screenshots/03-high-contrast.png",
+        "imageRelPath": "screenshots/03-high-contrast.webp",
         "index": 3
       },
       "id": 14,
@@ -492,7 +492,7 @@
       "data": {
         "slug": "prism-chromatic-wave",
         "narrative": "Live Prism brick impact triggering a smooth OKLab spectrum transition.",
-        "imageRelPath": "screenshots/04-prism-chromatic-wave.png",
+        "imageRelPath": "screenshots/04-prism-chromatic-wave.webp",
         "index": 4
       },
       "id": 19,

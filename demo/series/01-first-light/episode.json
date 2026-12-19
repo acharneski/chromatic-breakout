@@ -29,25 +29,25 @@
         {
           "kind": "screenshot",
           "text": "Title overlay with live rendered canvas and top HUD bar.",
-          "imageRelPath": "screenshots/01-title-screen.png",
+          "imageRelPath": "screenshots/01-title-screen.webp",
           "alt": "Title overlay with live rendered canvas and top HUD bar."
         },
         {
           "kind": "screenshot",
           "text": "Level 1: First Light intro card displaying active physics rules.",
-          "imageRelPath": "screenshots/02-level-1-intro.png",
+          "imageRelPath": "screenshots/02-level-1-intro.webp",
           "alt": "Level 1: First Light intro card displaying active physics rules."
         },
         {
           "kind": "screenshot",
           "text": "Active Level 1 rally with brick impacts, score updates, and combo tracking.",
-          "imageRelPath": "screenshots/03-live-rally.png",
+          "imageRelPath": "screenshots/03-live-rally.webp",
           "alt": "Active Level 1 rally with brick impacts, score updates, and combo tracking."
         },
         {
           "kind": "screenshot",
           "text": "Paused overlay showing current level, score, and high score.",
-          "imageRelPath": "screenshots/04-paused-overlay.png",
+          "imageRelPath": "screenshots/04-paused-overlay.webp",
           "alt": "Paused overlay showing current level, score, and high score."
         }
       ],
