@@ -197,9 +197,7 @@ buildThemePicker();
 
 function syncClassicModeUi(classicModeOverride) {
   const isClassic =
-    typeof classicModeOverride === 'boolean'
-      ? classicModeOverride
-      : Boolean(game?.classicMode);
+    typeof classicModeOverride === 'boolean' ? classicModeOverride : Boolean(game?.classicMode);
   classicBadge.hidden = !isClassic;
   btnModeSignature.classList.toggle('active', !isClassic);
   btnModeSignature.setAttribute('aria-pressed', String(!isClassic));
