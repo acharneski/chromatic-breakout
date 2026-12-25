@@ -1,24 +1,24 @@
 1
-00:00:04,243 --> 00:00:14,243
+00:00:04,498 --> 00:00:14,498
 Color in Chromatic Breakout is live gameplay feedback. Nine ThemeCAD-solved palettes form a connected color graph interpolated in perceptual OKLab space.
 
 2
-00:00:14,709 --> 00:00:23,029
+00:00:14,970 --> 00:00:23,290
 Open the Spectrum menu in the top bar to view all nine palettes, from Synthwave and Blueprint to light themes like Terracotta and Matcha.
 
 3
-00:00:23,741 --> 00:00:33,421
+00:00:24,388 --> 00:00:34,068
 Toggle Lock Theme to hold a single palette, then switch to Terracotta or Matcha. Notice how contrast and brick legibility remain balanced across every surface.
 
 4
-00:00:34,153 --> 00:00:42,473
+00:00:35,135 --> 00:00:43,455
 For maximum accessibility, High Contrast locks crisp luminance separation across paddles, balls, bricks, and HUD controls.
 
 5
-00:00:43,182 --> 00:00:51,262
+00:00:44,680 --> 00:00:52,760
 Unlock the theme and break a Prism brick in live play to trigger a smooth chromatic glide and color-wave ripple across the entire arena.
 
 6
-00:00:51,934 --> 00:00:58,334
+00:00:54,047 --> 00:01:00,447
 Every transition stays readable mid-flight because the entire palette graph is constraint-solved by ThemeCAD.
 

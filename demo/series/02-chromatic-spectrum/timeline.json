@@ -3,8 +3,8 @@
   "slug": "02-chromatic-spectrum",
   "title": "Episode 2 — ThemeCAD Perceptual Color Graph",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-17T13:24:56.660Z",
-  "clockOriginEpochMs": 1797513828319,
+  "generatedAt": "2026-12-25T02:34:48.783Z",
+  "clockOriginEpochMs": 1798166015363,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 64280,
-    "rawVideoDurationMs": 63760
+    "durationMs": 66440,
+    "rawVideoDurationMs": 65920
   },
   "segments": {
     "introSplash": {
-      "startMs": 1,
-      "endMs": 2497,
-      "durationMs": 2496,
+      "startMs": 2,
+      "endMs": 2502,
+      "durationMs": 2500,
       "label": "ThemeCAD Perceptual Color Graph"
     },
     "gameplay": {
-      "startMs": 2497,
-      "endMs": 58858,
-      "durationMs": 56361,
+      "startMs": 2502,
+      "endMs": 60991,
+      "durationMs": 58489,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 58858,
-      "endMs": 62803,
-      "durationMs": 3945,
+      "startMs": 60991,
+      "endMs": 64950,
+      "durationMs": 3959,
       "label": "Explore Chromatic Breakout"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Spectrum menu, Lock Theme, light/high-contrast presets, and Prism drift",
         "status": "passed",
         "startMs": 0,
-        "endMs": 62804,
-        "durationMs": 62872
+        "endMs": 64951,
+        "durationMs": 65032
       }
     ]
   },
@@ -49,12 +49,12 @@
     {
       "kind": "splash_intro",
       "label": "ThemeCAD Perceptual Color Graph",
-      "startMs": 1,
-      "endMs": 2497,
+      "startMs": 2,
+      "endMs": 2502,
       "box": {
         "x": 166.1,
         "y": 311,
-        "width": 1107.7,
+        "width": 1107.8,
         "height": 404.3,
         "normX": 0.1154,
         "normY": 0.311,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2496
+      "durationMs": 2500
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 3751,
-      "endMs": 4157,
+      "startMs": 3897,
+      "endMs": 4411,
       "point": {
         "x": 720,
         "y": 617.6,
@@ -105,16 +105,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2699
+        "glideStartMs": 2710
       },
       "id": 2,
-      "durationMs": 406
+      "durationMs": 514
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4243,
-      "endMs": 14243,
+      "startMs": 4498,
+      "endMs": 14498,
       "durationMs": 10000,
       "data": {
         "cueIndex": 1,
@@ -127,8 +127,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14709,
-      "endMs": 23029,
+      "startMs": 14970,
+      "endMs": 23290,
       "durationMs": 8320,
       "data": {
         "cueIndex": 2,
@@ -141,8 +141,8 @@
     {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 15966,
-      "endMs": 16612,
+      "startMs": 15990,
+      "endMs": 16577,
       "point": {
         "x": 1034.1,
         "y": 30.1,
@@ -166,16 +166,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14709
+        "glideStartMs": 14970
       },
       "id": 5,
-      "durationMs": 646
+      "durationMs": 587
     },
     {
       "kind": "screenshot",
       "label": "spectrum-menu",
-      "startMs": 23542,
-      "endMs": 23741,
+      "startMs": 23778,
+      "endMs": 24388,
       "data": {
         "slug": "spectrum-menu",
         "narrative": "Spectrum dropdown showing all 9 ThemeCAD palettes with swatches.",
@@ -183,13 +183,13 @@
         "index": 1
       },
       "id": 6,
-      "durationMs": 199
+      "durationMs": 610
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23741,
-      "endMs": 33421,
+      "startMs": 24388,
+      "endMs": 34068,
       "durationMs": 9680,
       "data": {
         "cueIndex": 3,
@@ -202,8 +202,8 @@
     {
       "kind": "click",
       "label": "toggle-lock-theme",
-      "startMs": 24599,
-      "endMs": 25189,
+      "startMs": 25211,
+      "endMs": 25693,
       "point": {
         "x": 875.4,
         "y": 77.8,
@@ -226,16 +226,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23742
+        "glideStartMs": 24388
       },
       "id": 8,
-      "durationMs": 590
+      "durationMs": 482
     },
     {
       "kind": "click",
       "label": "Quest Log",
-      "startMs": 26051,
-      "endMs": 26893,
+      "startMs": 26489,
+      "endMs": 27318,
       "point": {
         "x": 962.9,
         "y": 291.8,
@@ -259,16 +259,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25189
+        "glideStartMs": 25693
       },
       "id": 9,
-      "durationMs": 842
+      "durationMs": 829
     },
     {
       "kind": "click",
       "label": "Power Up",
-      "startMs": 28665,
-      "endMs": 29500,
+      "startMs": 29054,
+      "endMs": 29857,
       "point": {
         "x": 962.9,
         "y": 320.8,
@@ -292,16 +292,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27815
+        "glideStartMs": 28228
       },
       "id": 10,
-      "durationMs": 835
+      "durationMs": 803
     },
     {
       "kind": "screenshot",
       "label": "matcha-locked",
-      "startMs": 33916,
-      "endMs": 34153,
+      "startMs": 34549,
+      "endMs": 35135,
       "data": {
         "slug": "matcha-locked",
         "narrative": "Locked Matcha light theme preserving crisp contrast across the arena.",
@@ -309,13 +309,13 @@
         "index": 2
       },
       "id": 11,
-      "durationMs": 237
+      "durationMs": 586
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 34153,
-      "endMs": 42473,
+      "startMs": 35135,
+      "endMs": 43455,
       "durationMs": 8320,
       "data": {
         "cueIndex": 4,
@@ -328,8 +328,8 @@
     {
       "kind": "click",
       "label": "Hardcore Mode",
-      "startMs": 34943,
-      "endMs": 35684,
+      "startMs": 35922,
+      "endMs": 36637,
       "point": {
         "x": 962.9,
         "y": 175.8,
@@ -353,16 +353,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34153
+        "glideStartMs": 35135
       },
       "id": 13,
-      "durationMs": 741
+      "durationMs": 715
     },
     {
       "kind": "screenshot",
       "label": "high-contrast",
-      "startMs": 42988,
-      "endMs": 43182,
+      "startMs": 43950,
+      "endMs": 44680,
       "data": {
         "slug": "high-contrast",
         "narrative": "High Contrast accessibility preset locked in the Spectrum menu.",
@@ -370,13 +370,13 @@
         "index": 3
       },
       "id": 14,
-      "durationMs": 194
+      "durationMs": 730
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 43182,
-      "endMs": 51262,
+      "startMs": 44680,
+      "endMs": 52760,
       "durationMs": 8080,
       "data": {
         "cueIndex": 5,
@@ -389,8 +389,8 @@
     {
       "kind": "click",
       "label": "toggle-lock-theme",
-      "startMs": 44013,
-      "endMs": 44484,
+      "startMs": 45651,
+      "endMs": 46142,
       "point": {
         "x": 875.4,
         "y": 77.8,
@@ -413,16 +413,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43182
+        "glideStartMs": 44680
       },
       "id": 16,
-      "durationMs": 471
+      "durationMs": 491
     },
     {
       "kind": "click",
       "label": "Synthwave",
-      "startMs": 45361,
-      "endMs": 45830,
+      "startMs": 47122,
+      "endMs": 47655,
       "point": {
         "x": 962.9,
         "y": 204.8,
@@ -446,16 +446,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44484
+        "glideStartMs": 46142
       },
       "id": 17,
-      "durationMs": 469
+      "durationMs": 533
     },
     {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 46592,
-      "endMs": 47006,
+      "startMs": 48610,
+      "endMs": 49070,
       "point": {
         "x": 1034.1,
         "y": 30.1,
@@ -479,16 +479,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45830
+        "glideStartMs": 47655
       },
       "id": 18,
-      "durationMs": 414
+      "durationMs": 460
     },
     {
       "kind": "screenshot",
       "label": "prism-chromatic-wave",
-      "startMs": 51761,
-      "endMs": 51934,
+      "startMs": 53285,
+      "endMs": 54047,
       "data": {
         "slug": "prism-chromatic-wave",
         "narrative": "Live Prism brick impact triggering a smooth OKLab spectrum transition.",
@@ -496,13 +496,13 @@
         "index": 4
       },
       "id": 19,
-      "durationMs": 173
+      "durationMs": 762
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 51934,
-      "endMs": 58334,
+      "startMs": 54047,
+      "endMs": 60447,
       "durationMs": 6400,
       "data": {
         "cueIndex": 6,
@@ -515,12 +515,12 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Breakout",
-      "startMs": 58858,
-      "endMs": 62803,
+      "startMs": 60991,
+      "endMs": 64950,
       "box": {
         "x": 166.1,
         "y": 239.9,
-        "width": 1107.7,
+        "width": 1107.8,
         "height": 546.4,
         "normX": 0.1154,
         "normY": 0.2399,
@@ -533,18 +533,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "synthwave",
         "qrBox": {
-          "x": 949.5,
-          "y": 373.2,
-          "width": 253.2,
-          "height": 279.9,
-          "normX": 0.6593,
-          "normY": 0.3732,
-          "normWidth": 0.1758,
-          "normHeight": 0.2799
+          "x": 950.2,
+          "y": 368.7,
+          "width": 254,
+          "height": 280.8,
+          "normX": 0.6599,
+          "normY": 0.3687,
+          "normWidth": 0.1764,
+          "normHeight": 0.2808
         }
       },
       "id": 21,
-      "durationMs": 3945
+      "durationMs": 3959
     }
   ]
 }

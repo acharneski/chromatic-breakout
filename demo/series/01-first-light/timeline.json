@@ -3,8 +3,8 @@
   "slug": "01-first-light",
   "title": "Episode 1 — First Light & Core Gameplay",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-17T13:23:48.208Z",
-  "clockOriginEpochMs": 1797513770806,
+  "generatedAt": "2026-12-25T02:33:35.226Z",
+  "clockOriginEpochMs": 1798165952809,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 53840,
-    "rawVideoDurationMs": 53320
+    "durationMs": 56760,
+    "rawVideoDurationMs": 56240
   },
   "segments": {
     "introSplash": {
-      "startMs": 10,
-      "endMs": 2557,
-      "durationMs": 2547,
+      "startMs": 15,
+      "endMs": 2585,
+      "durationMs": 2570,
       "label": "First Light & Core Gameplay"
     },
     "gameplay": {
-      "startMs": 2557,
-      "endMs": 48392,
-      "durationMs": 45835,
+      "startMs": 2585,
+      "endMs": 51245,
+      "durationMs": 48660,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 48392,
-      "endMs": 52436,
-      "durationMs": 4044,
+      "startMs": 51245,
+      "endMs": 55235,
+      "durationMs": 3990,
       "label": "Explore Chromatic Breakout"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Title screen, launching Level 1, live rally, and pause flow",
         "status": "passed",
         "startMs": 0,
-        "endMs": 52437,
-        "durationMs": 52549
+        "endMs": 55236,
+        "durationMs": 55364
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "First Light & Core Gameplay",
-      "startMs": 10,
-      "endMs": 2557,
+      "startMs": 15,
+      "endMs": 2585,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.8,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 1",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2547
+      "durationMs": 2570
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2898,
-      "endMs": 11618,
+      "startMs": 2907,
+      "endMs": 11627,
       "durationMs": 8720,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "title-screen",
-      "startMs": 12089,
-      "endMs": 12383,
+      "startMs": 12093,
+      "endMs": 12668,
       "data": {
         "slug": "title-screen",
         "narrative": "Title overlay with live rendered canvas and top HUD bar.",
@@ -102,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 294
+      "durationMs": 575
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12383,
-      "endMs": 21663,
+      "startMs": 12669,
+      "endMs": 21949,
       "durationMs": 9280,
       "data": {
         "cueIndex": 2,
@@ -121,8 +121,8 @@
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 13465,
-      "endMs": 14076,
+      "startMs": 13677,
+      "endMs": 14318,
       "point": {
         "x": 720,
         "y": 617.6,
@@ -147,16 +147,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12383
+        "glideStartMs": 12669
       },
       "id": 5,
-      "durationMs": 611
+      "durationMs": 641
     },
     {
       "kind": "screenshot",
       "label": "level-1-intro",
-      "startMs": 22162,
-      "endMs": 22416,
+      "startMs": 22454,
+      "endMs": 23153,
       "data": {
         "slug": "level-1-intro",
         "narrative": "Level 1: First Light intro card displaying active physics rules.",
@@ -164,13 +164,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 254
+      "durationMs": 699
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22416,
-      "endMs": 31376,
+      "startMs": 23153,
+      "endMs": 32113,
       "durationMs": 8960,
       "data": {
         "cueIndex": 3,
@@ -183,8 +183,8 @@
     {
       "kind": "screenshot",
       "label": "live-rally",
-      "startMs": 31879,
-      "endMs": 32162,
+      "startMs": 32665,
+      "endMs": 33412,
       "data": {
         "slug": "live-rally",
         "narrative": "Active Level 1 rally with brick impacts, score updates, and combo tracking.",
@@ -192,13 +192,13 @@
         "index": 3
       },
       "id": 8,
-      "durationMs": 283
+      "durationMs": 747
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 32162,
-      "endMs": 39202,
+      "startMs": 33412,
+      "endMs": 40452,
       "durationMs": 7040,
       "data": {
         "cueIndex": 4,
@@ -211,8 +211,8 @@
     {
       "kind": "click",
       "label": "btn-pause",
-      "startMs": 33043,
-      "endMs": 33594,
+      "startMs": 34689,
+      "endMs": 35220,
       "point": {
         "x": 789.6,
         "y": 30.1,
@@ -237,16 +237,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32163
+        "glideStartMs": 33412
       },
       "id": 10,
-      "durationMs": 551
+      "durationMs": 531
     },
     {
       "kind": "screenshot",
       "label": "paused-overlay",
-      "startMs": 39677,
-      "endMs": 39892,
+      "startMs": 40925,
+      "endMs": 41839,
       "data": {
         "slug": "paused-overlay",
         "narrative": "Paused overlay showing current level, score, and high score.",
@@ -254,13 +254,13 @@
         "index": 4
       },
       "id": 11,
-      "durationMs": 215
+      "durationMs": 914
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 40865,
-      "endMs": 41328,
+      "startMs": 43340,
+      "endMs": 44114,
       "point": {
         "x": 720,
         "y": 525.9,
@@ -285,16 +285,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 39892
+        "glideStartMs": 41839
       },
       "id": 12,
-      "durationMs": 463
+      "durationMs": 774
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 41376,
-      "endMs": 47856,
+      "startMs": 44165,
+      "endMs": 50645,
       "durationMs": 6480,
       "data": {
         "cueIndex": 5,
@@ -307,17 +307,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Chromatic Breakout",
-      "startMs": 48392,
-      "endMs": 52436,
+      "startMs": 51245,
+      "endMs": 55235,
       "box": {
-        "x": 165.1,
-        "y": 237.3,
-        "width": 1109.7,
-        "height": 547.4,
-        "normX": 0.1147,
-        "normY": 0.2373,
-        "normWidth": 0.7706,
-        "normHeight": 0.5474
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
       },
       "data": {
         "heading": "Explore Chromatic Breakout",
@@ -325,18 +325,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 951.2,
-          "y": 363,
-          "width": 255.1,
-          "height": 282,
-          "normX": 0.6606,
-          "normY": 0.363,
-          "normWidth": 0.1772,
-          "normHeight": 0.282
+          "x": 949.5,
+          "y": 373.2,
+          "width": 253.2,
+          "height": 279.9,
+          "normX": 0.6593,
+          "normY": 0.3732,
+          "normWidth": 0.1758,
+          "normHeight": 0.2799
         }
       },
       "id": 14,
-      "durationMs": 4044
+      "durationMs": 3990
     }
   ]
 }

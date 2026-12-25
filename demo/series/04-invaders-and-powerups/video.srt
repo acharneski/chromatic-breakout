@@ -1,20 +1,20 @@
 1
-00:00:04,300 --> 00:00:13,820
+00:00:04,115 --> 00:00:13,635
 Later arenas fuse Breakout with Space Invaders: brick formations sway and march toward the danger line while special bricks and powerups raise the stakes.
 
 2
-00:00:14,284 --> 00:00:24,764
+00:00:14,112 --> 00:00:24,592
 In Level 4, March of Prisms, the entire wall steps downward on a rhythmic timer. Break Nova bricks to trigger three-by-three chain explosions that clear space fast.
 
 3
-00:00:25,510 --> 00:00:34,790
+00:00:25,705 --> 00:00:34,985
 Destroyed bricks drop capsules like Multi-Ball, Wide Paddle, Prism Pierce, and Phase Shield. Stack them to unleash chaotic high-combo clears.
 
 4
-00:00:35,500 --> 00:00:44,380
+00:00:36,154 --> 00:00:45,034
 In Level 9, Invasion Cascade, breaking a Prism brick flips gravity polarity in real time while the armored swarm continues its descent.
 
 5
-00:00:45,896 --> 00:00:54,056
+00:00:46,669 --> 00:00:54,829
 Clear all ten curated stages to unlock the Endless Chromatic Loop, where descent speed and tactical pressure escalate indefinitely.
 

@@ -3,7 +3,7 @@
   "slug": "02-chromatic-spectrum",
   "title": "Episode 2 — ThemeCAD Perceptual Color Graph",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-17T13:24:56.662Z",
+  "generatedAt": "2026-12-25T02:34:48.786Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 64.28,
+    "durationSec": 66.44,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -51,7 +51,7 @@
           "alt": "Live Prism brick impact triggering a smooth OKLab spectrum transition."
         }
       ],
-      "durationMs": 62872
+      "durationMs": 65032
     }
   ]
 }

@@ -3,7 +3,7 @@
   "slug": "03-physics-and-portals",
   "title": "Episode 3 — Gravity Fields & Wrap Portals",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-17T13:26:01.981Z",
+  "generatedAt": "2026-12-25T02:35:56.423Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 60.92,
+    "durationSec": 63.08,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -45,7 +45,7 @@
           "alt": "Level 8: Chromatic Vortex with rotational currents, bumpers, and phased walls."
         }
       ],
-      "durationMs": 59514
+      "durationMs": 61696
     }
   ]
 }

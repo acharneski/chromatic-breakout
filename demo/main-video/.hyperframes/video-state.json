@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "783aaa61-d3d1-4365-8aeb-d8d368e3702e",
-  "currentRevision": "bc916532-eebe-495c-af31-7c7b16c3db7c",
+  "currentRevision": "4f1fe55c-8476-47b7-b416-3a5f544cd045",
   "pendingChanges": false,
   "files": {
     "build-composition.mjs": {
@@ -61,8 +61,8 @@
       "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/a4/a442c41c367aeeb42b7710b6b7fd4531788e7175150561035a67a61e6459c771"
     },
     "index.html": {
-      "hash": "0d259f7d331ea027168c59ccdc864fce59a84d608ecb68e700ab3bf95cc39955",
-      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/0d/0d259f7d331ea027168c59ccdc864fce59a84d608ecb68e700ab3bf95cc39955"
+      "hash": "f5ef003c24c7b5ff408d8514267f327b4f6e337907f1a328f2ae59efb7a7918b",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/f5/f5ef003c24c7b5ff408d8514267f327b4f6e337907f1a328f2ae59efb7a7918b"
     },
     "render.sh": {
       "hash": "cf11979c68eedffd8db6c96bf31e6d705b4e26a89cd553c4f06002eb9bc092da",
@@ -73,24 +73,24 @@
       "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/03/0345334a024c8017ee9ccbaa7c0cf7bb8d5c97e6f52b9da1804ec6b055859af6"
     },
     "assets/clips/01-first-light.mp4": {
-      "hash": "2608a3d097a705c400bf14f9881448802826af9532774622246f86492f24ac46",
-      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/26/2608a3d097a705c400bf14f9881448802826af9532774622246f86492f24ac46"
+      "hash": "6499cfca3f1294da77dbe098cabb10f8c89934cca33f6539e963599035c7542a",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/64/6499cfca3f1294da77dbe098cabb10f8c89934cca33f6539e963599035c7542a"
     },
     "assets/clips/02-chromatic-spectrum.mp4": {
-      "hash": "19c75acc9dbda62b1da89f5cb9adb8faad4a17559dbdef54f34f52fcf37aaf61",
-      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/19/19c75acc9dbda62b1da89f5cb9adb8faad4a17559dbdef54f34f52fcf37aaf61"
+      "hash": "b2554950c2d4f9efff6a67821e4952cc24321e4ca38262eb0edfd0d864fed8b9",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/b2/b2554950c2d4f9efff6a67821e4952cc24321e4ca38262eb0edfd0d864fed8b9"
     },
     "assets/clips/03-physics-and-portals.mp4": {
-      "hash": "bea8532ffe4d6e355b97e30e759835aeb5dac275d255496e7cd23dcdec59a2b2",
-      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/be/bea8532ffe4d6e355b97e30e759835aeb5dac275d255496e7cd23dcdec59a2b2"
+      "hash": "f6dac6570bb2e88923bdeebdb1288752506c3c5a5596b8f3d9fab7d70300cc5a",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/f6/f6dac6570bb2e88923bdeebdb1288752506c3c5a5596b8f3d9fab7d70300cc5a"
     },
     "assets/clips/04-invaders-and-powerups.mp4": {
-      "hash": "beedc5c3fa6f60ca2cc36021dfc5758e30bfe671d6072534f604caf7f95b39f2",
-      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/be/beedc5c3fa6f60ca2cc36021dfc5758e30bfe671d6072534f604caf7f95b39f2"
+      "hash": "4b199cc047bb417b3403f9e659b04b0aa7b5fa7c3239912863fd5c3a7742d80f",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/4b/4b199cc047bb417b3403f9e659b04b0aa7b5fa7c3239912863fd5c3a7742d80f"
     },
     "assets/clips/05-adaptive-audio-and-docs.mp4": {
-      "hash": "2af26008e7eadde022cbb21afa2fb9da4e25844c03a586874c47dc798419273c",
-      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/2a/2af26008e7eadde022cbb21afa2fb9da4e25844c03a586874c47dc798419273c"
+      "hash": "d5776ef34d558c659d8f79bb165dfc9c6a55ae963c2cc627cc981e328082f41d",
+      "content": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/d5/d5776ef34d558c659d8f79bb165dfc9c6a55ae963c2cc627cc981e328082f41d"
     }
   },
   "revisions": {
@@ -321,12 +321,47 @@
           "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/0d/0d259f7d331ea027168c59ccdc864fce59a84d608ecb68e700ab3bf95cc39955"
         }
       }
+    },
+    "4f1fe55c-8476-47b7-b416-3a5f544cd045": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798173291077,
+      "endedAt": 1798173291500,
+      "files": {
+        "assets/clips/01-first-light.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/26/2608a3d097a705c400bf14f9881448802826af9532774622246f86492f24ac46",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/64/6499cfca3f1294da77dbe098cabb10f8c89934cca33f6539e963599035c7542a"
+        },
+        "assets/clips/02-chromatic-spectrum.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/19/19c75acc9dbda62b1da89f5cb9adb8faad4a17559dbdef54f34f52fcf37aaf61",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/b2/b2554950c2d4f9efff6a67821e4952cc24321e4ca38262eb0edfd0d864fed8b9"
+        },
+        "assets/clips/03-physics-and-portals.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/be/bea8532ffe4d6e355b97e30e759835aeb5dac275d255496e7cd23dcdec59a2b2",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/f6/f6dac6570bb2e88923bdeebdb1288752506c3c5a5596b8f3d9fab7d70300cc5a"
+        },
+        "assets/clips/04-invaders-and-powerups.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/be/beedc5c3fa6f60ca2cc36021dfc5758e30bfe671d6072534f604caf7f95b39f2",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/4b/4b199cc047bb417b3403f9e659b04b0aa7b5fa7c3239912863fd5c3a7742d80f"
+        },
+        "assets/clips/05-adaptive-audio-and-docs.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/2a/2af26008e7eadde022cbb21afa2fb9da4e25844c03a586874c47dc798419273c",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/d5/d5776ef34d558c659d8f79bb165dfc9c6a55ae963c2cc627cc981e328082f41d"
+        },
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/0d/0d259f7d331ea027168c59ccdc864fce59a84d608ecb68e700ab3bf95cc39955",
+          "after": "/home/andrew/.cache/hyperframes/history/783aaa61-d3d1-4365-8aeb-d8d368e3702e/blobs/f5/f5ef003c24c7b5ff408d8514267f327b4f6e337907f1a328f2ae59efb7a7918b"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "bc916532-eebe-495c-af31-7c7b16c3db7c",
-      "id": "2f38643f-4447-4c50-acdc-0356a855dd18"
+      "revision": "4f1fe55c-8476-47b7-b416-3a5f544cd045",
+      "id": "f90893fc-b4b2-49f6-8f85-cb98cd2ef246"
     },
     "revisions": {
       "86b4abe0-5643-4885-a7ff-8eaa05dae9c2": [
@@ -445,7 +480,6 @@
         {
           "id": "6d5cc746-1e6e-4d07-b1a0-608340db0471",
           "scope": "project",
-          "report": "/home/andrew/code/cognotik-sites/Games/games/chromatic-breakout/demo/main-video/.hyperframes/artifacts/checks/6d5cc746-1e6e-4d07-b1a0-608340db0471.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -475,7 +509,9 @@
           "revision": "3478df5b-8d7a-46b8-97ff-200a0c7f978a",
           "inputFingerprint": "d383d72dbe687db4dc3dadc9fdfe1a6e347b1dfb63c3ddaf049b2198d7b22e11",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "6894fc9e-cdd7-4b0c-8060-ad3eb233e7d8"
         }
       ],
       "bc916532-eebe-495c-af31-7c7b16c3db7c": [
@@ -511,6 +547,43 @@
           "contentHash": "5c134034622d9e4c746103ff82f754b267172efc98fafb1e69a1e61a1b3ed658",
           "revision": "bc916532-eebe-495c-af31-7c7b16c3db7c",
           "inputFingerprint": "98a58b3238babe74f6ac589084947a9c416f47dcb5e043b77b67c942e0d3c45e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "4f1fe55c-8476-47b7-b416-3a5f544cd045": [
+        {
+          "id": "f90893fc-b4b2-49f6-8f85-cb98cd2ef246",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/chromatic-breakout/demo/main-video/.hyperframes/artifacts/checks/f90893fc-b4b2-49f6-8f85-cb98cd2ef246.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798173299978,
+          "contentHash": "5c134034622d9e4c746103ff82f754b267172efc98fafb1e69a1e61a1b3ed658",
+          "revision": "4f1fe55c-8476-47b7-b416-3a5f544cd045",
+          "inputFingerprint": "f344a190804996a04f8dae26bddd2aefc063f180d74ceaf3728e90bd333c9428",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -667,15 +740,15 @@
   },
   "renders": {
     "latest": {
-      "id": "cb36a140-f7cb-471c-a9bf-b9aeccbc6186",
-      "completedAt": 1797514141262,
+      "id": "6894fc9e-cdd7-4b0c-8060-ad3eb233e7d8",
+      "completedAt": 1798173399103,
       "output": "/home/andrew/code/cognotik-sites/Games/games/chromatic-breakout/demo/demo.mp4",
       "status": "completed",
-      "revision": "bc916532-eebe-495c-af31-7c7b16c3db7c"
+      "revision": "4f1fe55c-8476-47b7-b416-3a5f544cd045"
     },
     "retainedRevisions": [
-      "bc916532-eebe-495c-af31-7c7b16c3db7c",
-      "3478df5b-8d7a-46b8-97ff-200a0c7f978a"
+      "4f1fe55c-8476-47b7-b416-3a5f544cd045",
+      "bc916532-eebe-495c-af31-7c7b16c3db7c"
     ]
   },
   "pendingArtifactCleanup": []

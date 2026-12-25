@@ -3,7 +3,7 @@
   "slug": "05-adaptive-audio-and-docs",
   "title": "Episode 5 — Adaptive Tartlet Synth & Architecture Docs",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-17T13:28:13.642Z",
+  "generatedAt": "2026-12-25T02:38:15.034Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 61.76,
+    "durationSec": 64.32,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -45,7 +45,7 @@
           "alt": "Architecture guide previewed in the Solstice ThemeCAD palette."
         }
       ],
-      "durationMs": 61334
+      "durationMs": 63901
     }
   ]
 }

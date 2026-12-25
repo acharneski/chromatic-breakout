@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:04.215 --> 00:00:11.815
+00:00:04.368 --> 00:00:11.968
 Chromatic Breakout pairs its live color graph with a zero-asset adaptive soundtrack and procedural sound effects powered by Tartlet.
 
 2
-00:00:12.282 --> 00:00:23.322
+00:00:12.451 --> 00:00:23.491
 Click Synth in the top bar to open the live Tartlet drawer. Parameters like cutoff, energy, space, and tension morph continuously as your combo and danger level evolve.
 
 3
-00:00:24.044 --> 00:00:32.764
+00:00:24.635 --> 00:00:33.355
 Use the Sound toggle or press M at any time to mute or unmute both the adaptive soundtrack and the procedural Web Audio effects.
 
 4
-00:00:33.277 --> 00:00:41.037
+00:00:33.850 --> 00:00:41.610
 Click Docs to open the interactive architecture guide, which documents every ThemeCAD color constraint and Tartlet parameter formula.
 
 5
-00:00:41.916 --> 00:00:49.356
+00:00:43.504 --> 00:00:50.944
 Even the documentation page shares the exact same ThemeCAD tokens, letting you preview all nine palettes right inside the guide.
 
 6
-00:00:50.269 --> 00:00:56.909
+00:00:52.846 --> 00:00:59.486
 Everything runs client-side with zero build step and zero audio assets. Ready to play Chromatic Breakout?
 
