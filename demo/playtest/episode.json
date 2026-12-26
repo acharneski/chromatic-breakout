@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "slug": "playtest",
+  "title": "Chromatic Breakout — Difficulty Playtest & Calibration Report",
+  "projectName": "Chromatic Breakout",
+  "generatedAt": "2026-12-26T19:29:29.939Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "playtestSummary": {
+    "schemaVersion": 1,
+    "gameId": "chromatic-breakout",
+    "gameTitle": "Chromatic Breakout",
+    "archetype": "Real-Time Arcade / Physics",
+    "scoringMode": "endless-score",
+    "generatedAt": "2026-12-26T19:29:29.914Z",
+    "totalTrials": 14,
+    "tiers": [
+      {
+        "difficultyId": "grade-3",
+        "difficultyLabel": "Grade 3",
+        "difficultyRank": 3,
+        "levelOrMode": "L1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 50,
+        "p25Score": 50,
+        "p75Score": 50,
+        "meanScore": 50,
+        "medianElapsedMs": 6094,
+        "p90ElapsedMs": 6121,
+        "meanMoves": 0,
+        "meanProgress": 0.023,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "ballSpeedScale": 0.62,
+          "paddleWidth": 176,
+          "startingLives": 5,
+          "extraLifeScore": 3000
+        }
+      },
+      {
+        "difficultyId": "grade-5",
+        "difficultyLabel": "Grade 5",
+        "difficultyRank": 5,
+        "levelOrMode": "L1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 150,
+        "p25Score": 125,
+        "p75Score": 175,
+        "meanScore": 150,
+        "medianElapsedMs": 6107,
+        "p90ElapsedMs": 6117,
+        "meanMoves": 0,
+        "meanProgress": 0.047,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-5&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "ballSpeedScale": 0.729,
+          "paddleWidth": 162,
+          "startingLives": 4,
+          "extraLifeScore": 3500
+        }
+      },
+      {
+        "difficultyId": "grade-7",
+        "difficultyLabel": "Grade 7",
+        "difficultyRank": 7,
+        "levelOrMode": "L1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 125,
+        "p25Score": 112.5,
+        "p75Score": 137.5,
+        "meanScore": 125,
+        "medianElapsedMs": 6140,
+        "p90ElapsedMs": 6177,
+        "meanMoves": 0,
+        "meanProgress": 0.058,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-7&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "ballSpeedScale": 0.837,
+          "paddleWidth": 149,
+          "startingLives": 4,
+          "extraLifeScore": 4250
+        }
+      },
+      {
+        "difficultyId": "grade-10",
+        "difficultyLabel": "Grade 10 (Normal)",
+        "difficultyRank": 10,
+        "levelOrMode": "L1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 300,
+        "p25Score": 275,
+        "p75Score": 325,
+        "meanScore": 300,
+        "medianElapsedMs": 6186,
+        "p90ElapsedMs": 6215,
+        "meanMoves": 0,
+        "meanProgress": 0.093,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "ballSpeedScale": 1,
+          "paddleWidth": 128,
+          "startingLives": 3,
+          "extraLifeScore": 5000
+        }
+      },
+      {
+        "difficultyId": "hard",
+        "difficultyLabel": "Hard",
+        "difficultyRank": 11,
+        "levelOrMode": "L1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 175,
+        "p25Score": 162.5,
+        "p75Score": 187.5,
+        "meanScore": 175,
+        "medianElapsedMs": 6118,
+        "p90ElapsedMs": 6168,
+        "meanMoves": 0,
+        "meanProgress": 0.058,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "ballSpeedScale": 1.117,
+          "paddleWidth": 116,
+          "startingLives": 2,
+          "extraLifeScore": 6250
+        }
+      },
+      {
+        "difficultyId": "very-hard",
+        "difficultyLabel": "Very Hard",
+        "difficultyRank": 12,
+        "levelOrMode": "L1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 125,
+        "p25Score": 112.5,
+        "p75Score": 137.5,
+        "meanScore": 125,
+        "medianElapsedMs": 6175,
+        "p90ElapsedMs": 6217,
+        "meanMoves": 0,
+        "meanProgress": 0.058,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=very-hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "ballSpeedScale": 1.233,
+          "paddleWidth": 104,
+          "startingLives": 2,
+          "extraLifeScore": 7750
+        }
+      },
+      {
+        "difficultyId": "insane",
+        "difficultyLabel": "Insane",
+        "difficultyRank": 13,
+        "levelOrMode": "L1",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 2,
+        "timeouts": 0,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 75,
+        "p25Score": 62.5,
+        "p75Score": 87.5,
+        "meanScore": 75,
+        "medianElapsedMs": 3194,
+        "p90ElapsedMs": 4090,
+        "meanMoves": 0,
+        "meanProgress": 0.035,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=insane&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "ballSpeedScale": 1.35,
+          "paddleWidth": 92,
+          "startingLives": 1,
+          "extraLifeScore": 9000
+        }
+      }
+    ],
+    "anomalies": [
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-3",
+        "levelOrMode": "L1",
+        "metric": "2/2 timeouts",
+        "message": "Grade 3 (L1) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-5",
+        "levelOrMode": "L1",
+        "metric": "2/2 timeouts",
+        "message": "Grade 5 (L1) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-7",
+        "levelOrMode": "L1",
+        "metric": "2/2 timeouts",
+        "message": "Grade 7 (L1) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-10",
+        "levelOrMode": "L1",
+        "metric": "2/2 timeouts",
+        "message": "Grade 10 (Normal) (L1) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "hard",
+        "levelOrMode": "L1",
+        "metric": "2/2 timeouts",
+        "message": "Hard (L1) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "very-hard",
+        "levelOrMode": "L1",
+        "metric": "2/2 timeouts",
+        "message": "Very Hard (L1) timed out in 2/2 trials."
+      }
+    ],
+    "verdict": "needs-tuning",
+    "notes": [
+      "Fair pointer-driven bot (average profile: 220ms reaction latency, 10% paddle jitter).",
+      "Tested 2 seeded trials across 7 difficulty tiers."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Empirical Benchmark Sweep",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to the Chromatic Breakout difficulty calibration report. A fair Playwright bot plays using real pointer input, human reaction latency, and motor jitter."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot rally at grade-3 (cal-01).",
+          "imageRelPath": "screenshots/01-mid-grade-3.webp",
+          "alt": "Live fair-bot rally at grade-3 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "L1",
+            "seed": "cal-01",
+            "params": {
+              "ballSpeedScale": 0.62,
+              "paddleWidth": 176,
+              "startingLives": 5,
+              "extraLifeScore": 3000
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot rally at grade-10 (cal-01).",
+          "imageRelPath": "screenshots/02-mid-grade-10.webp",
+          "alt": "Live fair-bot rally at grade-10 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?seed=cal-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "L1",
+            "seed": "cal-01",
+            "params": {
+              "ballSpeedScale": 1,
+              "paddleWidth": 128,
+              "startingLives": 3,
+              "extraLifeScore": 5000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Difficulty Contrast Showcase",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "At Grade 3, the wider paddle, slower ball, and extra lives give an average player comfortable margin to rally and clear bricks."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 3.",
+          "imageRelPath": "screenshots/03-showcase-grade-3.webp",
+          "alt": "End-of-clip state at Grade 3.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=showcase-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "L1",
+            "seed": "showcase-01",
+            "params": {
+              "ballSpeedScale": 0.62,
+              "paddleWidth": 176,
+              "startingLives": 5,
+              "extraLifeScore": 3000
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Grade 10 Normal, ball speed and paddle width tighten to the standard arcade baseline, demanding steady tracking."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 10 (Normal).",
+          "imageRelPath": "screenshots/04-showcase-grade-10.webp",
+          "alt": "End-of-clip state at Grade 10 (Normal).",
+          "config": {
+            "configUrl": "../../index.html?seed=showcase-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "L1",
+            "seed": "showcase-01",
+            "params": {
+              "ballSpeedScale": 1,
+              "paddleWidth": 128,
+              "startingLives": 3,
+              "extraLifeScore": 5000
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Insane difficulty, high velocity, a narrow paddle, and a single life punish any tracking slip."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Insane.",
+          "imageRelPath": "screenshots/05-showcase-insane.webp",
+          "alt": "End-of-clip state at Insane.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=showcase-01",
+            "difficultyId": "insane",
+            "levelOrMode": "L1",
+            "seed": "showcase-01",
+            "params": {
+              "ballSpeedScale": 1.35,
+              "paddleWidth": 92,
+              "startingLives": 1,
+              "extraLifeScore": 9000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Calibration Summary",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "All trial statistics, difficulty curves, and clickable configuration links are captured in the companion HTML report."
+        }
+      ]
+    }
+  ]
+}

@@ -575,3 +575,71 @@ window.__chromatic = {
   difficultySync,
   urlSettings,
 };
+
+// Standardized read-only playtest observation adapter (visible state only; no cheating)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: 'chromatic-breakout',
+  getConfig() {
+    const diffId = game.difficultyId || difficultySync.get();
+    const params = new URLSearchParams();
+    if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+    if (game.classicMode) params.set('classic', '1');
+    if (game.levelNumber && game.levelNumber !== 1) params.set('level', String(game.levelNumber));
+    const seed = new URLSearchParams(window.location.search).get('seed');
+    if (seed) params.set('seed', seed);
+    const qs = params.toString();
+    const cfg = game.difficultyConfig || {};
+    return {
+      difficultyId: diffId,
+      levelOrMode: game.classicMode ? `classic-L${game.levelNumber}` : `L${game.levelNumber}`,
+      seed: seed || undefined,
+      params: {
+        ballSpeedScale: cfg.ballSpeedScale,
+        paddleWidth: cfg.paddleWidth,
+        startingLives: cfg.startingLives,
+        extraLifeScore: cfg.extraLifeScore,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (game.phase === 'levelClear' || game.phase === 'victory') return 'won';
+    if (game.phase === 'gameOver') return 'lost';
+    if (game.phase === 'paused') return 'paused';
+    if (game.phase === 'title') return 'title';
+    return 'playing';
+  },
+  getMetrics() {
+    const totalBricks = game.bricks.filter((b) => !b.indestructible).length;
+    const remaining = game.bricks.filter((b) => b.alive && !b.indestructible).length;
+    const progress = totalBricks > 0 ? (totalBricks - remaining) / totalBricks : 0;
+    const startLives = game.difficultyConfig?.startingLives ?? 3;
+    return {
+      score: game.score,
+      elapsedMs: Math.round((game.levelTime ?? 0) * 1000),
+      lives: game.lives,
+      moves: game.paddleHits ?? 0,
+      progress: Math.max(0, Math.min(1, progress)),
+      mistakes: Math.max(0, startLives - game.lives),
+      custom: { level: game.levelNumber, bricksRemaining: remaining, combo: game.combo },
+    };
+  },
+  getVisibleState() {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      worldWidth: WORLD_WIDTH,
+      canvasRect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      paddle: { x: game.paddle.x, y: game.paddle.y, w: game.paddle.w },
+      balls: game.balls.map((b) => ({
+        x: b.x,
+        y: b.y,
+        vx: b.vx,
+        vy: b.vy,
+        stuck: Boolean(b.stuck),
+      })),
+      powerups: game.powerups.filter((p) => p.alive).map((p) => ({ x: p.x, y: p.y, type: p.type })),
+      bricksRemaining: game.bricks.filter((b) => b.alive && !b.indestructible).length,
+    };
+  },
+});

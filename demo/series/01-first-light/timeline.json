@@ -3,126 +3,54 @@
   "slug": "01-first-light",
   "title": "Episode 1 — First Light & Core Gameplay",
   "projectName": "Chromatic Breakout",
-  "generatedAt": "2026-12-25T02:33:35.226Z",
-  "clockOriginEpochMs": 1798165952809,
+  "generatedAt": "2026-12-26T19:23:52.858Z",
+  "clockOriginEpochMs": 1798313029413,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "videoRelPath": "video.mp4",
-    "srtRelPath": "video.srt",
-    "vttRelPath": "video.vtt",
-    "durationMs": 56760,
-    "rawVideoDurationMs": 56240
+    "durationMs": 3445
   },
   "segments": {
-    "introSplash": {
-      "startMs": 15,
-      "endMs": 2585,
-      "durationMs": 2570,
-      "label": "First Light & Core Gameplay"
-    },
+    "introSplash": null,
     "gameplay": {
-      "startMs": 2585,
-      "endMs": 51245,
-      "durationMs": 48660,
+      "startMs": 0,
+      "endMs": 3445,
+      "durationMs": 3445,
       "label": "gameplay"
     },
-    "outroSplash": {
-      "startMs": 51245,
-      "endMs": 55235,
-      "durationMs": 3990,
-      "label": "Explore Chromatic Breakout"
-    },
+    "outroSplash": null,
     "sections": [
       {
         "title": "Episode 1: Title screen, launching Level 1, live rally, and pause flow",
         "status": "passed",
         "startMs": 0,
-        "endMs": 55236,
-        "durationMs": 55364
+        "endMs": 3418,
+        "durationMs": 3510
       }
     ]
   },
   "events": [
     {
-      "kind": "splash_intro",
-      "label": "First Light & Core Gameplay",
-      "startMs": 15,
-      "endMs": 2585,
-      "box": {
-        "x": 166.1,
-        "y": 311,
-        "width": 1107.8,
-        "height": 404.3,
-        "normX": 0.1154,
-        "normY": 0.311,
-        "normWidth": 0.7693,
-        "normHeight": 0.4043
-      },
-      "data": {
-        "badge": "Episode 1",
-        "title": "First Light & Core Gameplay",
-        "subtitle": "Explore the HUD, launch into Level 1, build combos, and test pause controls.",
-        "commands": [
-          "Play Campaign",
-          "Launch Ball",
-          "Combo Rally",
-          "Pause & Resume"
-        ],
-        "theme": "system"
-      },
-      "id": 1,
-      "durationMs": 2570
-    },
-    {
-      "kind": "narration",
-      "label": "cue-1",
-      "startMs": 2907,
-      "endMs": 11627,
-      "durationMs": 8720,
-      "data": {
-        "cueIndex": 1,
-        "text": "Welcome to Chromatic Breakout, a Breakout remix driven by perceptual OKLab color graphs, adaptive synth audio, and evolving physics rules.",
-        "mode": "say",
-        "provider": "elevenlabs"
-      },
-      "id": 2
-    },
-    {
       "kind": "screenshot",
       "label": "title-screen",
-      "startMs": 12093,
-      "endMs": 12668,
+      "startMs": 294,
+      "endMs": 839,
       "data": {
         "slug": "title-screen",
         "narrative": "Title overlay with live rendered canvas and top HUD bar.",
         "imageRelPath": "screenshots/01-title-screen.webp",
         "index": 1
       },
-      "id": 3,
-      "durationMs": 575
-    },
-    {
-      "kind": "narration",
-      "label": "cue-2",
-      "startMs": 12669,
-      "endMs": 21949,
-      "durationMs": 9280,
-      "data": {
-        "cueIndex": 2,
-        "text": "Click Play Campaign to launch Level 1, First Light — a classic zero-G arena with standard bounce walls and a six-color hexagonal brick chord.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 4
+      "id": 1,
+      "durationMs": 545
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 13677,
-      "endMs": 14318,
+      "startMs": 847,
+      "endMs": 1084,
       "point": {
         "x": 720,
         "y": 617.6,
@@ -146,73 +74,44 @@
         "text": "Play Campaign"
       },
       "data": {
-        "button": "left",
-        "glideStartMs": 12669
+        "button": "left"
       },
-      "id": 5,
-      "durationMs": 641
+      "id": 2,
+      "durationMs": 237
     },
     {
       "kind": "screenshot",
       "label": "level-1-intro",
-      "startMs": 22454,
-      "endMs": 23153,
+      "startMs": 1098,
+      "endMs": 1743,
       "data": {
         "slug": "level-1-intro",
         "narrative": "Level 1: First Light intro card displaying active physics rules.",
         "imageRelPath": "screenshots/02-level-1-intro.webp",
         "index": 2
       },
-      "id": 6,
-      "durationMs": 699
-    },
-    {
-      "kind": "narration",
-      "label": "cue-3",
-      "startMs": 23153,
-      "endMs": 32113,
-      "durationMs": 8960,
-      "data": {
-        "cueIndex": 3,
-        "text": "Press Space to launch the ball. As the paddle returns each volley, combos build up and gently steer the arena through neighboring ThemeCAD palettes.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 7
+      "id": 3,
+      "durationMs": 645
     },
     {
       "kind": "screenshot",
       "label": "live-rally",
-      "startMs": 32665,
-      "endMs": 33412,
+      "startMs": 2011,
+      "endMs": 2537,
       "data": {
         "slug": "live-rally",
         "narrative": "Active Level 1 rally with brick impacts, score updates, and combo tracking.",
         "imageRelPath": "screenshots/03-live-rally.webp",
         "index": 3
       },
-      "id": 8,
-      "durationMs": 747
-    },
-    {
-      "kind": "narration",
-      "label": "cue-4",
-      "startMs": 33412,
-      "endMs": 40452,
-      "durationMs": 7040,
-      "data": {
-        "cueIndex": 4,
-        "text": "Press P or click Pause at any time to freeze the playfield, inspect your score, and resume right where you left off.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 9
+      "id": 4,
+      "durationMs": 526
     },
     {
       "kind": "click",
       "label": "btn-pause",
-      "startMs": 34689,
-      "endMs": 35220,
+      "startMs": 2542,
+      "endMs": 2716,
       "point": {
         "x": 789.6,
         "y": 30.1,
@@ -236,31 +135,30 @@
         "text": "Pause"
       },
       "data": {
-        "button": "left",
-        "glideStartMs": 33412
+        "button": "left"
       },
-      "id": 10,
-      "durationMs": 531
+      "id": 5,
+      "durationMs": 174
     },
     {
       "kind": "screenshot",
       "label": "paused-overlay",
-      "startMs": 40925,
-      "endMs": 41839,
+      "startMs": 2738,
+      "endMs": 3273,
       "data": {
         "slug": "paused-overlay",
         "narrative": "Paused overlay showing current level, score, and high score.",
         "imageRelPath": "screenshots/04-paused-overlay.webp",
         "index": 4
       },
-      "id": 11,
-      "durationMs": 914
+      "id": 6,
+      "durationMs": 535
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 43340,
-      "endMs": 44114,
+      "startMs": 3279,
+      "endMs": 3407,
       "point": {
         "x": 720,
         "y": 525.9,
@@ -284,59 +182,10 @@
         "text": "Resume"
       },
       "data": {
-        "button": "left",
-        "glideStartMs": 41839
+        "button": "left"
       },
-      "id": 12,
-      "durationMs": 774
-    },
-    {
-      "kind": "narration",
-      "label": "cue-5",
-      "startMs": 44165,
-      "endMs": 50645,
-      "durationMs": 6480,
-      "data": {
-        "cueIndex": 5,
-        "text": "With crisp controls and live chromatic feedback, First Light sets the stage for the ten-level campaign ahead.",
-        "mode": "say",
-        "provider": "elevenlabs"
-      },
-      "id": 13
-    },
-    {
-      "kind": "splash_outro",
-      "label": "Explore Chromatic Breakout",
-      "startMs": 51245,
-      "endMs": 55235,
-      "box": {
-        "x": 168.4,
-        "y": 245.9,
-        "width": 1103.2,
-        "height": 544.2,
-        "normX": 0.1169,
-        "normY": 0.2459,
-        "normWidth": 0.7661,
-        "normHeight": 0.5442
-      },
-      "data": {
-        "heading": "Explore Chromatic Breakout",
-        "repoUrl": "https://games.cognotik.com/games/chromatic-breakout/",
-        "installCmd": "python3 -m http.server 8766",
-        "theme": "newGame",
-        "qrBox": {
-          "x": 949.5,
-          "y": 373.2,
-          "width": 253.2,
-          "height": 279.9,
-          "normX": 0.6593,
-          "normY": 0.3732,
-          "normWidth": 0.1758,
-          "normHeight": 0.2799
-        }
-      },
-      "id": 14,
-      "durationMs": 3990
+      "id": 7,
+      "durationMs": 128
     }
   ]
 }
